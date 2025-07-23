@@ -1,0 +1,10 @@
+#sidebar-top{
+    width: 100%;
+    font-size: 25px;
+    text-align: center;
+    text-wrap: wrap;
+    border-bottom: 1px white solid;
+}
+#infinities{
+    padding: 10px;
+}

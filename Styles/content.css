@@ -1,0 +1,8 @@
+#close-open{
+    border: white 1px solid;
+    background-color: rgb(32, 32, 32);
+    position: relative;
+    height: fit-content;
+    float: left;
+    margin-right: 25px;
+}
