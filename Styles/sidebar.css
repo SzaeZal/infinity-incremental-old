@@ -16,16 +16,6 @@
     }
 }
 
-#sidebar-top{
-    width: 100%;
-    font-size: 25px;
-    text-align: center;
-    text-wrap: wrap;
-    border-bottom: 1px white solid;
-}
-#infinities{
-    padding: 10px;
-}
 .openSidebar{
     animation: sidebarOpen 0.5s;
     width: 250px;
@@ -35,3 +25,38 @@
     width: 0px;
 }
 
+#sidebar-top{
+    width: 250px;
+    font-size: 25px;
+    text-align: center;
+    text-wrap: wrap;
+    border-bottom: 1px white solid;
+}
+#infinities{
+    padding: 10px;
+}
+#misc-menuItems{
+    width: 250px;
+    margin: auto;
+    font-size: 25px;
+    text-align: center;
+    border-bottom: 1px white solid;
+    display: flex;
+    flex-direction: column;
+    align-self: center;
+}
+.menuTitle{
+    width: 250px;
+    text-align: center;
+    font-size: large;
+    background-color: gray;
+    border: rgb(120, 120, 120) 1px solid;
+    color: white;
+}
+.menuItem{
+    padding: 15px;
+    border: 1px rgb(78, 78, 78) solid;
+}
+.menuItem:hover{
+    background-color: rgb(100, 100, 100);
+}

@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="./Styles/sidebar.css">
     <link rel="stylesheet" href="./Styles/content.css">
     <script src="Scripts/sidebar.js"></script>
+    <script src="Scripts/navigation.js"></script>
 </head>
 <body id="body" class="theme-dark">
     <div class="container row">
@@ -18,15 +19,27 @@
                     (x total)
                 </p>    
             </div>
+            <div class="misc-menu">
+                <div class="menuTitle">
+                    Miscellaneous
+                </div>
+                <div id="misc-menuItems">
+                    <div class="menuItem" id="options">
+                        Options
+                    </div>
+                    <div class="menuItem" id="information">
+                        Information
+                    </div>
+                </div>
+            </div>
         </div>
         <div class="content">
             <div id="close-open">
-                <!--close-->
-                <svg xmlns="http://www.w3.org/2000/svg" height="75px" viewBox="0 -960 960 960" width="75px" fill="#e3e3e3"><path d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"/></svg>
-                <!--open
-                <svg xmlns="http://www.w3.org/2000/svg" height="75px" viewBox="0 -960 960 960" width="75px" fill="#e3e3e3"><path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/></svg>-->
+                <svg xmlns="http://www.w3.org/2000/svg" height="50px" viewBox="0 -960 960 960" width="50px" fill="#e3e3e3"><path d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"/></svg>
             </div>
-            c
+            <div id="view">
+                <iframe src="Views/options.html" frameborder="0"></iframe>
+            </div>
         </div>
     </div>
 

@@ -6,12 +6,12 @@ window.addEventListener("load", () => {
     if(isSidebarOpen){
       sidebar.classList.remove("openSidebar")
       sidebar.classList.add("closeSidebar")
-      closeOpenButton.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" height="75px" viewBox="0 -960 960 960" width="75px" fill="#e3e3e3"><path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/></svg>'
+      closeOpenButton.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" height="50px" viewBox="0 -960 960 960" width="50px" fill="#e3e3e3"><path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/></svg>'
     }
     else{
       sidebar.classList.remove("closeSidebar")
       sidebar.classList.add("openSidebar")
-      closeOpenButton.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" height="75px" viewBox="0 -960 960 960" width="75px" fill="#e3e3e3"><path d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"/></svg>'
+      closeOpenButton.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" height="50px" viewBox="0 -960 960 960" width="50px" fill="#e3e3e3"><path d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"/></svg>'
     }
     isSidebarOpen=!isSidebarOpen
   })
