@@ -2,6 +2,8 @@ window.addEventListener("load", () => {
   let isSidebarOpen=true;
   let sidebar=document.getElementById("sidebar")
   let closeOpenButton=document.getElementById("close-open")
+  let information=document.getElementById("information")
+  let informationSubMenu=document.getElementById("informationSubMenu")
   document.getElementById("close-open").addEventListener("click", ()=>{
     if(isSidebarOpen){
       sidebar.classList.remove("openSidebar")
@@ -14,5 +16,11 @@ window.addEventListener("load", () => {
       closeOpenButton.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" height="50px" viewBox="0 -960 960 960" width="50px" fill="#e3e3e3"><path d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"/></svg>'
     }
     isSidebarOpen=!isSidebarOpen
+  })
+  information.addEventListener("mouseover", ()=>{
+    informationSubMenu.classList.remove("hidden")
+  })
+  information.addEventListener("mouseleave", ()=>{
+    informationSubMenu.classList.add("hidden")
   })
 });
