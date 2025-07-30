@@ -1,3 +1,21 @@
+@keyframes sidebarClose{
+    from{
+        width: 250px;
+    }
+    to{
+        width: 0px;
+    }
+}
+
+@keyframes sidebarOpen{
+    from{
+        width: 0px;
+    }
+    to{
+        width: 250px;
+    }
+}
+
 #sidebar-top{
     width: 100%;
     font-size: 25px;
@@ -8,3 +26,12 @@
 #infinities{
     padding: 10px;
 }
+.openSidebar{
+    animation: sidebarOpen 0.5s;
+    width: 250px;
+}
+.closeSidebar{
+    animation: sidebarClose 0.5s;
+    width: 0px;
+}
+

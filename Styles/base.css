@@ -15,11 +15,12 @@
     flex-direction: row;
 }
 #sidebar{
-    width: 250px;
+    max-width: 250px;
     height: 100%;
     border-right: 1px solid white;
     z-index: 2;
     overflow-y: auto;
+    overflow-x: hidden;
 }
 .content{
     height: 100%;
