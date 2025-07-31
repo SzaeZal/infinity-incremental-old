@@ -78,15 +78,42 @@ window.addEventListener("load", () => {
         break;
       default:
         console.log("Options navigation broke")
+        break;
     }
   }
 
   function GoToUIOptions(){
-    view.innerHTML="UI options"
+    view.innerHTML=`
+      <div class="subMenuInView">
+          <div class="subMenuItemInView selectedSubMenuItemInView">
+              UI Options
+          </div>
+          <div class="subMenuItemInView" id="saveOptionsMenuItemInView">
+              Save Options
+          </div>
+      </div>
+    `
+    document.getElementById("saveOptionsMenuItemInView").addEventListener("click", ()=>{
+      subMenuIndex[0]=1;
+      GoToSaveOptions();
+    })
   }
 
   function GoToSaveOptions(){
-    view.innerHTML="Save Options"
+    view.innerHTML=`
+      <div class="subMenuInView">
+          <div class="subMenuItemInView" id="UIOptionsMenuItemInView">
+              UI Options
+          </div>
+          <div class="subMenuItemInView selectedSubMenuItemInView" >
+              Save Options
+          </div>
+      </div>
+    `
+    document.getElementById("UIOptionsMenuItemInView").addEventListener("click", ()=>{
+      subMenuIndex[0]=0;
+      GoToUIOptions();
+    })    
   }
 
   function GoToInformation(){
@@ -99,14 +126,41 @@ window.addEventListener("load", () => {
         break;
       default:
         console.log("Options navigation broke")
+        break;
     }
   }
 
   function GoToNormalInformation(){
-    view.innerHTML="information"
+    view.innerHTML=`
+      <div class="subMenuInView">
+          <div class="subMenuItemInView selectedSubMenuItemInView" >
+              Information
+          </div>
+          <div class="subMenuItemInView" id="changelogMenuItemInView">
+              Changelog
+          </div>
+      </div>
+    `
+    document.getElementById("changelogMenuItemInView").addEventListener("click", ()=>{
+      subMenuIndex[1]=1;
+      GoToChangelog();
+    }) 
   }
 
   function GoToChangelog(){
-    view.innerHTML="Changelog"
+    view.innerHTML=`
+      <div class="subMenuInView">
+          <div class="subMenuItemInView" id="normalInformationMenuItemInView">
+              Information
+          </div>
+          <div class="subMenuItemInView selectedSubMenuItemInView" >
+              Changelog
+          </div>
+      </div>
+    `
+    document.getElementById("normalInformationMenuItemInView").addEventListener("click", ()=>{
+      subMenuIndex[1]=0;
+      GoToNormalInformation();
+    }) 
   }
 });

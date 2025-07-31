@@ -5,3 +5,28 @@
     height: fit-content;
     float: left;
 }
+.subMenuInView{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    vertical-align: middle;
+}
+.subMenuItemInView{
+    border: 1px gray solid;
+    width: 100%;
+    padding: 13px;
+    font-size: x-large;
+    text-align: center;
+    vertical-align: middle;
+}
+.subMenuItemInView:hover{
+    border: 1px rgb(160, 160, 160) solid;
+}
+.selectedSubMenuItemInView{
+    border: 1px white solid;
+}
+.selectedSubMenuItemInView:hover{
+    font-size: x-large;
+    border: 1px white solid;
+    padding: 13px;
+}

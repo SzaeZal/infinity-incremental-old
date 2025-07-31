@@ -32,6 +32,7 @@
 #sidebar-top{
     width: 250px;
     font-size: 25px;
+    padding: 1px;
     text-align: center;
     text-wrap: wrap;
     border-bottom: 1px white solid;
@@ -42,6 +43,7 @@
 #misc-menuItems{
     width: 250px;
     font-size: 25px;
+    padding-bottom: 2px;
     text-align: center;
     border-bottom: 1px white solid;
     display: flex;
