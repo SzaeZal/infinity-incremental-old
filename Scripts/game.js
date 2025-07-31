@@ -1,8 +1,8 @@
 window.addEventListener("load", () => {
+  //#region Nagigation
   let mainMenuIndex=0;
   let subMenuIndex=[0, 0];
   let subMenuLimits=[1, 1];
-  let menuCallbacks=["GoToOptions()", "GoToInformation()"];
   let view=document.getElementById("view");
   document.getElementById("options").addEventListener("click", ()=>{
     GoToOptions();
@@ -163,4 +163,5 @@ window.addEventListener("load", () => {
       GoToNormalInformation();
     }) 
   }
+  //#endregion
 });
