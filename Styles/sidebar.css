@@ -19,6 +19,7 @@
 
 }
 
+
 .openSidebar{
     animation: sidebarOpen 0.35s;
     width: 250px;
@@ -41,7 +42,7 @@
     padding: 10px;
 }
 #misc-menuItems{
-    width: 250px;
+    width: 252px;
     font-size: 25px;
     padding-bottom: 2px;
     text-align: center;
@@ -50,7 +51,6 @@
     flex-direction: column;
 }
 .menuTitle{
-    width: 250px;
     text-align: center;
     font-size: large;
     background-color: gray;
@@ -63,7 +63,7 @@
     padding: 15px;
     border: 1px rgb(78, 78, 78) solid;
 }
-.menuItemTitle:hover, .subMenuItem:hover{
+.menuItemTitle:hover, .subMenuItem:hover, .layerMenuItemTitle:hover{
     background-color: rgb(100, 100, 100);
 }
 .hasSubMenu, .subMenuItems{
@@ -75,6 +75,66 @@
 .subMenuItem{
     width: 58px;
     height: 58px;
+    border: 1px rgb(78, 78, 78) solid;
+}
+.main-menu{
+    width: 251px;
+    font-size: 25px;
+    padding-bottom: 2px;
+    border-bottom: 1px white solid;
+    flex: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: row;
+}
+#realms{
+    width: 30%;
+    border-right: 1px rgb(78, 78, 78) solid;
+}
+#realmMenuItems{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 15px;
+    gap: 20px;
+}
+.realmMenuItem{
+    background-color: blue;
+    border-radius: 5px;
+    padding: 10px 15px 10px 15px;
+    width: fit-content;
+    position: relative;
+}
+.realmMenuItem:hover{
+    background-color: rgb(0, 0, 200);
+}
+.realmMenuItem::before{
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    padding: 5px;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    background-color: rgb(0, 0, 200);
+    border-radius: 5px;
+    z-index: -1;
+}
+#layers{
+    width: 70%;
+}
+#layerMenuItems{
+    width: 174px;
+    font-size: 25px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+.layerMenuItemTitle{
+    min-width: 144px;
+    height: 28px;
+    padding: 15px;
     border: 1px rgb(78, 78, 78) solid;
 }
 .hidden{

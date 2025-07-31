@@ -7,9 +7,7 @@
     <link rel="stylesheet" href="./Styles/base.css">
     <link rel="stylesheet" href="./Styles/sidebar.css">
     <link rel="stylesheet" href="./Styles/content.css">
-    <script src="Scripts/sidebar.js"></script>
-    <script src="Scripts/navigation.js"> </script>
-    <script src="Scripts/player.js"> </script>
+    <script src="Scripts/game.js"> </script>
 </head>
 <body id="body" class="theme-dark">
     <div class="container row">
@@ -59,13 +57,49 @@
                     </div>
                 </div>
             </div>
+            <div class="main-menu">
+                <div id="realms">
+                    <div class="menuTitle">
+                        Realms
+                    </div>
+                    <div id="realmMenuItems">
+                        <div class="realmMenuItem">
+                            1
+                        </div>
+                    </div>
+                </div>
+                <div id="layers">
+                    <div class="menuTitle">
+                        Layers
+                    </div>
+                    <div id="layerMenuItems">
+                        <div class="menuItem hasSubMenu" id="points">
+                            <div class="layerMenuItemTitle">
+                                <p>Points</p>
+                            </div>
+                            <div class="subMenuItems hidden" id="pointsSubMenu">
+                                <svg height="58" width="30" xmlns="http://www.w3.org/2000/svg">
+                                    <polygon points="0,29 30,0 30,58" style="fill:white;" />
+                                </svg>
+                                <div class="subMenuItem" id="pointUpgradesMenuItem">
+                                    <svg xmlns="http://www.w3.org/2000/svg" height="58px" viewBox="0 -960 960 960" width="50px" fill="#e3e3e3"><path d="M320-120v-320H120l360-440 360 440H640v320H320Zm80-80h160v-320h111L480-754 289-520h111v320Zm80-320Z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
         <div class="content">
             <div id="close-open">
                 <svg xmlns="http://www.w3.org/2000/svg" height="50px" viewBox="0 -960 960 960" width="50px" fill="#e3e3e3"><path d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"/></svg>
             </div>
             <div id="view">
-                
+                <div class="subMenuInView">
+                    <div class="subMenuItemInView selectedSubMenuItemInView">
+                        Upgrades
+                    </div>
+                </div>
             </div>
         </div>
     </div>

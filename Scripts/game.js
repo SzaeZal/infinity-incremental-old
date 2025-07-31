@@ -1,75 +1,148 @@
+/*good luck reading through this (sorry)*/
 window.addEventListener("load", () => {
+  let player = {
+    stats: {
+      points: {
+        current: 0,
+        gain: {
+          base: 1,
+          baseAdd: 0,
+          baseMult: 1,
+          Add: 0,
+          Mult: 1,
+          Pow: 1,
+        },
+      },
+    },
+    options: {
+      ui: {},
+      save: {},
+    },
+  };
+  //#region sidebar
+  let isSidebarOpen=true;
+  let sidebar=document.getElementById("sidebar")
+  let closeOpenButton=document.getElementById("close-open")
+  let options=document.getElementById("options")
+  let optionsSubMenu=document.getElementById("optionsSubMenu")
+  let information=document.getElementById("information")
+  let informationSubMenu=document.getElementById("informationSubMenu")
+  let points=document.getElementById("points")
+  let pointsSubMenu=document.getElementById("pointsSubMenu")
+  document.getElementById("close-open").addEventListener("click", ()=>{
+    if(isSidebarOpen){
+      sidebar.classList.remove("openSidebar")
+      sidebar.classList.add("closeSidebar")
+      closeOpenButton.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" height="50px" viewBox="0 -960 960 960" width="50px" fill="#e3e3e3"><path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/></svg>'
+    }
+    else{
+      sidebar.classList.remove("closeSidebar")
+      sidebar.classList.add("openSidebar")
+      closeOpenButton.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" height="50px" viewBox="0 -960 960 960" width="50px" fill="#e3e3e3"><path d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"/></svg>'
+    }
+    isSidebarOpen=!isSidebarOpen
+  })
+  options.addEventListener("mouseover", ()=>{
+    optionsSubMenu.classList.remove("hidden")
+  })
+  options.addEventListener("mouseleave", ()=>{
+    optionsSubMenu.classList.add("hidden")
+  })
+  information.addEventListener("mouseover", ()=>{
+    informationSubMenu.classList.remove("hidden")
+  })
+  information.addEventListener("mouseleave", ()=>{
+    informationSubMenu.classList.add("hidden")
+  })
+  points.addEventListener("mouseover", ()=>{
+    pointsSubMenu.classList.remove("hidden")
+  })
+  points.addEventListener("mouseleave", ()=>{
+    pointsSubMenu.classList.add("hidden")
+  })
+  //#endregion
   //#region Nagigation
-  let mainMenuIndex=0;
-  let subMenuIndex=[0, 0];
-  let subMenuLimits=[1, 1];
-  let view=document.getElementById("view");
-  document.getElementById("options").addEventListener("click", ()=>{
+  let mainMenuIndex = 2;
+  let subMenuIndex = [0, 0, 0];
+  let subMenuLimits = [1, 1, 0];
+  let view = document.getElementById("view");
+  options.addEventListener("click", () => {
+    mainMenuIndex=0;
     GoToOptions();
-  })
-  document.getElementById("GeneralOptionsMenuItem").addEventListener("click", ()=>{
-    subMenuIndex[0]=0;
-    GoToUIOptions();
-  })
-  document.getElementById("SaveOptionsMenuItem").addEventListener("click", ()=>{
-    subMenuIndex[0]=1;
-    GoToSaveOptions();
-  })
-  document.getElementById("information").addEventListener("click", ()=>{
-    GoToInformation()
-  })
-  document.getElementById("NormalInformationMenuItem").addEventListener("click", ()=>{
-    subMenuIndex[1]=0;
-    GoToNormalInformation();
-  })
-  document.getElementById("ChangelogMenuItem").addEventListener("click", ()=>{
-    subMenuIndex[1]=1;
+  });
+  document
+    .getElementById("GeneralOptionsMenuItem")
+    .addEventListener("click", () => {
+      subMenuIndex[0] = 0;
+      GoToUIOptions();
+    });
+  document
+    .getElementById("SaveOptionsMenuItem")
+    .addEventListener("click", () => {
+      subMenuIndex[0] = 1;
+      GoToSaveOptions();
+    });
+  information.addEventListener("click", () => {
+    GoToInformation();
+  });
+  document
+    .getElementById("NormalInformationMenuItem")
+    .addEventListener("click", () => {
+      subMenuIndex[1] = 0;
+      GoToNormalInformation();
+    });
+  document.getElementById("ChangelogMenuItem").addEventListener("click", () => {
+    subMenuIndex[1] = 1;
     GoToChangelog();
+  });
+  points.addEventListener("click", ()=>{
+    mainMenuIndex=2
+    GoToPoints();
   })
-  window.addEventListener("keydown", (e)=>{
-    if(e.key === "s" || e.key === "ArrowDown"){
-        mainMenuIndex++
-        if(mainMenuIndex==subMenuIndex.length){
-            mainMenuIndex=0;
-        }
-    }
-    else if (e.key === "w" || e.key === "ArrowUp"){
-        mainMenuIndex--
-        if(mainMenuIndex==-1){
-            mainMenuIndex=subMenuIndex.length-1;
-        }
-    }
-    else if (e.key === "a" || e.key === "ArrowLeft"){
-      subMenuIndex[mainMenuIndex]--
-      if(subMenuIndex[mainMenuIndex]==-1){
-        subMenuIndex[mainMenuIndex]=subMenuLimits[mainMenuIndex]
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "s" || e.key === "ArrowDown") {
+      mainMenuIndex++;
+      if (mainMenuIndex == subMenuIndex.length) {
+        mainMenuIndex = 0;
+      }
+    } else if (e.key === "w" || e.key === "ArrowUp") {
+      mainMenuIndex--;
+      if (mainMenuIndex == -1) {
+        mainMenuIndex = subMenuIndex.length - 1;
+      }
+    } else if (e.key === "a" || e.key === "ArrowLeft") {
+      subMenuIndex[mainMenuIndex]--;
+      if (subMenuIndex[mainMenuIndex] == -1) {
+        subMenuIndex[mainMenuIndex] = subMenuLimits[mainMenuIndex];
+      }
+    } else if (e.key === "d" || e.key === "ArrowRight") {
+      subMenuIndex[mainMenuIndex]++;
+      if (subMenuIndex[mainMenuIndex] > subMenuLimits[mainMenuIndex]) {
+        subMenuIndex[mainMenuIndex] = 0;
       }
     }
-    else if (e.key === "d" || e.key === "ArrowRight"){
-      subMenuIndex[mainMenuIndex]++
-      if(subMenuIndex[mainMenuIndex]>subMenuLimits[mainMenuIndex]){
-        subMenuIndex[mainMenuIndex]=0
-      }
-    }
-    NavigateMainMenu()
-  })
+    NavigateMainMenu();
+  });
 
-  function NavigateMainMenu(){
-    switch(mainMenuIndex){
-        case 0:
-            GoToOptions();
-            break;
-        case 1:
-            GoToInformation();
-            break;
-        default:
-            console.log("navigation broke");
-            break;
+  function NavigateMainMenu() {
+    switch (mainMenuIndex) {
+      case 0:
+        GoToOptions();
+        break;
+      case 1:
+        GoToInformation();
+        break;
+      case 2:
+        GoToPoints();
+        break;
+      default:
+        console.log("navigation broke");
+        break;
     }
   }
 
-  function GoToOptions(){
-    switch(subMenuIndex[0]){
+  function GoToOptions() {
+    switch (subMenuIndex[0]) {
       case 0:
         GoToUIOptions();
         break;
@@ -77,13 +150,13 @@ window.addEventListener("load", () => {
         GoToSaveOptions();
         break;
       default:
-        console.log("Options navigation broke")
+        console.log("Options navigation broke");
         break;
     }
   }
 
-  function GoToUIOptions(){
-    view.innerHTML=`
+  function GoToUIOptions() {
+    view.innerHTML = `
       <div class="subMenuInView">
           <div class="subMenuItemInView selectedSubMenuItemInView">
               UI Options
@@ -92,15 +165,17 @@ window.addEventListener("load", () => {
               Save Options
           </div>
       </div>
-    `
-    document.getElementById("saveOptionsMenuItemInView").addEventListener("click", ()=>{
-      subMenuIndex[0]=1;
-      GoToSaveOptions();
-    })
+    `;
+    document
+      .getElementById("saveOptionsMenuItemInView")
+      .addEventListener("click", () => {
+        subMenuIndex[0] = 1;
+        GoToSaveOptions();
+      });
   }
 
-  function GoToSaveOptions(){
-    view.innerHTML=`
+  function GoToSaveOptions() {
+    view.innerHTML = `
       <div class="subMenuInView">
           <div class="subMenuItemInView" id="UIOptionsMenuItemInView">
               UI Options
@@ -109,15 +184,17 @@ window.addEventListener("load", () => {
               Save Options
           </div>
       </div>
-    `
-    document.getElementById("UIOptionsMenuItemInView").addEventListener("click", ()=>{
-      subMenuIndex[0]=0;
-      GoToUIOptions();
-    })    
+    `;
+    document
+      .getElementById("UIOptionsMenuItemInView")
+      .addEventListener("click", () => {
+        subMenuIndex[0] = 0;
+        GoToUIOptions();
+      });
   }
 
-  function GoToInformation(){
-    switch(subMenuIndex[1]){
+  function GoToInformation() {
+    switch (subMenuIndex[1]) {
       case 0:
         GoToNormalInformation();
         break;
@@ -125,13 +202,13 @@ window.addEventListener("load", () => {
         GoToChangelog();
         break;
       default:
-        console.log("Options navigation broke")
+        console.log("Options navigation broke");
         break;
     }
   }
 
-  function GoToNormalInformation(){
-    view.innerHTML=`
+  function GoToNormalInformation() {
+    view.innerHTML = `
       <div class="subMenuInView">
           <div class="subMenuItemInView selectedSubMenuItemInView" >
               Information
@@ -140,15 +217,17 @@ window.addEventListener("load", () => {
               Changelog
           </div>
       </div>
-    `
-    document.getElementById("changelogMenuItemInView").addEventListener("click", ()=>{
-      subMenuIndex[1]=1;
-      GoToChangelog();
-    }) 
+    `;
+    document
+      .getElementById("changelogMenuItemInView")
+      .addEventListener("click", () => {
+        subMenuIndex[1] = 1;
+        GoToChangelog();
+      });
   }
 
-  function GoToChangelog(){
-    view.innerHTML=`
+  function GoToChangelog() {
+    view.innerHTML = `
       <div class="subMenuInView">
           <div class="subMenuItemInView" id="normalInformationMenuItemInView">
               Information
@@ -157,11 +236,23 @@ window.addEventListener("load", () => {
               Changelog
           </div>
       </div>
-    `
-    document.getElementById("normalInformationMenuItemInView").addEventListener("click", ()=>{
-      subMenuIndex[1]=0;
-      GoToNormalInformation();
-    }) 
+    `;
+    document
+      .getElementById("normalInformationMenuItemInView")
+      .addEventListener("click", () => {
+        subMenuIndex[1] = 0;
+        GoToNormalInformation();
+      });
+  }
+
+  function GoToPoints(){
+    view.innerHTML = `
+      <div class="subMenuInView">
+          <div class="subMenuItemInView selectedSubMenuItemInView">
+              Upgrades
+          </div>
+      </div>
+    `;
   }
   //#endregion
 });
