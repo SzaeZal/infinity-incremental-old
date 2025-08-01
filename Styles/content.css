@@ -5,6 +5,9 @@
     height: fit-content;
     float: left;
 }
+#view{
+    height: 100%;
+}
 .subMenuInView{
     display: flex;
     flex-direction: row;
@@ -22,6 +25,7 @@
 .subMenuItemInView:hover{
     border: 1px rgb(160, 160, 160) solid;
 }
+
 .selectedSubMenuItemInView{
     border: 1px white solid;
 }
@@ -29,4 +33,15 @@
     font-size: x-large;
     border: 1px white solid;
     padding: 13px;
+}
+.mainView{
+    padding: 20px;
+    margin: auto;
+    width: fit-content;
+}
+#currencyView{
+    font-size: x-large;
+    margin-bottom: 25px;
+    text-align: center;
+    line-height: 150%;
 }

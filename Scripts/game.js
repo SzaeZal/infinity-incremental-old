@@ -12,6 +12,7 @@ window.addEventListener("load", () => {
           Mult: 1,
           Pow: 1,
         },
+        upgrades: [0, 0]
       },
     },
     options: {
@@ -19,6 +20,7 @@ window.addEventListener("load", () => {
       save: {},
     },
   };
+  let currenyDisplay=document.getElementById("currencyView");;
   //#region sidebar
   let isSidebarOpen=true;
   let sidebar=document.getElementById("sidebar")
@@ -252,7 +254,34 @@ window.addEventListener("load", () => {
               Upgrades
           </div>
       </div>
+      <div class="mainView">
+        <div id="currencyView">
+          ${FormatCurrency(player.stats.points.current)}
+        </div>
+      </div>
     `;
+    currenyDisplay=document.getElementById("currencyView");
   }
   //#endregion
+
+  let gain=setInterval(()=>{
+    if(player.stats.points.current!=Infinity){
+      player.stats.points.current+=Math.pow(
+        (((player.stats.points.gain.base+player.stats.points.gain.baseAdd)*player.stats.points.gain.baseMult)+player.stats.points.gain.Add)*player.stats.points.gain.Mult
+      ,player.stats.points.gain.Pow)/10;
+      currenyDisplay.innerHTML=
+      `${FormatCurrency(player.stats.points.current)} points <br>
+      You are gaining ${FormatCurrency(Math.pow(
+        (((player.stats.points.gain.base+player.stats.points.gain.baseAdd)*player.stats.points.gain.baseMult)+player.stats.points.gain.Add)*player.stats.points.gain.Mult
+      ,player.stats.points.gain.Pow))} points every second`;
+    }
+  }, 100)
+
+  function FormatCurrency(currencyToFormat){
+    let result=Math.floor(currencyToFormat).toString();
+    if(currencyToFormat > 1000000){
+      result= Math.floor(Math.pow(10, Math.log10(currencyToFormat)-Math.floor(Math.log10(currencyToFormat)))*100)/100+"e"+Math.floor(Math.log10(currencyToFormat));
+    }
+    return result;
+  }
 });
