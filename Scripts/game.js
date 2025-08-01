@@ -12,7 +12,15 @@ window.addEventListener("load", () => {
           Mult: 1,
           Pow: 1,
         },
-        upgrades: [0, 0]
+        upgrades: {
+          upgrade1:{
+            cost: 10,
+            amount: 0,
+            effect:{
+              effectMult: 2
+            }
+          }
+        }
       },
     },
     options: {
@@ -258,12 +266,33 @@ window.addEventListener("load", () => {
         <div id="currencyView">
           ${FormatCurrency(player.stats.points.current)}
         </div>
+        <div class="pointUpgrades">
+            <div class="pointUpgrade" id="pointUpgrade1">                            
+                <div class="upgradeText">
+                    <div class="UpgradeTitle">
+                        Upgrade 1
+                    </div>
+                    <div class="upgradeDescription" >
+                        Multiplies your point gain by 2
+                    </div>
+                    <div id="pointUpgrade1Effect">
+                        Effect: x1 points
+                    </div>
+                    <div id="pointUpgrade1Cost">
+                        Cost: 10 points
+                    </div>
+                </div>
+                <div class="buyUpgrade">
+                  <div class="buyUpgradeItem buyOne" id="upgrade1BuyOne">Buy 1</div>
+                  <div class="buyUpgradeItem buyMax" id="upgrade1BuyMax">Buy Max</div>
+                </div>
+            </div>
+        </div>
       </div>
     `;
     currenyDisplay=document.getElementById("currencyView");
   }
   //#endregion
-
   let gain=setInterval(()=>{
     if(player.stats.points.current!=Infinity){
       player.stats.points.current+=Math.pow(
@@ -284,4 +313,15 @@ window.addEventListener("load", () => {
     }
     return result;
   }
+
+  document.getElementById("upgrade1BuyOne").addEventListener("click", ()=>{
+    if(player.stats.points.current>=player.stats.points.upgrades.upgrade1.cost){
+      player.stats.points.current-=player.stats.points.upgrades.upgrade1.cost;
+      player.stats.points.upgrades.upgrade1.amount++;
+      player.stats.points.upgrades.upgrade1.cost*=3*Math.pow(2, Math.log2(player.stats.points.upgrades.upgrade1.amount));
+      player.stats.points.gain.Mult*=player.stats.points.upgrades.upgrade1.effect.effectMult;
+      document.getElementById("pointUpgrade1Effect").innerHTML="Effect: x"+ FormatCurrency(player.stats.points.upgrades.upgrade1.effect.effectMult)+" points"
+      document.getElementById("pointUpgrade1Cost").innerHTML="Cost: "+ FormatCurrency(player.stats.points.upgrades.upgrade1.cost)+" points"
+    }
+  })
 });
