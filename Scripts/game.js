@@ -6,78 +6,82 @@ window.addEventListener("load", () => {
         current: 0,
         upgrades: {
           upgrade1Amount: 0,
-          upgrade2Amount: 0
-        }
+          upgrade2Amount: 0,
+        },
       },
     },
     options: {
       ui: {
-
+        subMenuPosition: "Top",
       },
       save: {},
     },
   };
-  let playerStatsCalculated={
-    points:{
-      gain:{
+  let playerStatsCalculated = {
+    points: {
+      gain: {
         base: 1,
-        baseAdd:0,
-        baseMult:1,
-        Add:0,
-        Mult:1,
-        Pow:1
+        baseAdd: 0,
+        baseMult: 1,
+        Add: 0,
+        Mult: 1,
+        Pow: 1,
       },
-      upgrades:{
-        upgrade1:{
+      upgrades: {
+        upgrade1: {
           cost: 5,
           effectForPoints: {
             currentEffect: 1,
-            effectBase: 2
-          }
+            effectBase: 2,
+          },
         },
-        upgrade2:{
+        upgrade2: {
           cost: 10,
           effectForPoints: {
             currentEffect: 1,
-            effectBase: 1
-          }
-        }
-      }
-    }
+            effectBase: 1,
+          },
+        },
+      },
+    },
   };
-  const Load=()=>{
-    for(let i=1; i<=player.stats.points.upgrades.upgrade1Amount;i++){
-      UpgradePointUpgrade1(i)
+  const Load = () => {
+    for (let i = 1; i <= player.stats.points.upgrades.upgrade1Amount; i++) {
+      UpgradePointUpgrade1(i);
     }
     CalculatePlayerPointGainBoosts();
-  }
-  const CalculatePlayerPointGainBoosts = ()=>{
-    playerStatsCalculated.points.gain.Mult=playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.currentEffect
-                                           *playerStatsCalculated.points.upgrades.upgrade2.effectForPoints.currentEffect
-                                           *10;//temp
-  }
-  let purchaseableUpgrades=[];
-  let currenyDisplay=document.getElementById("currencyView");;
+  };
+  const CalculatePlayerPointGainBoosts = () => {
+    playerStatsCalculated.points.gain.Mult =
+      playerStatsCalculated.points.upgrades.upgrade1.effectForPoints
+        .currentEffect *
+      playerStatsCalculated.points.upgrades.upgrade2.effectForPoints
+        .currentEffect;
+    /*10;*/
+  };
+  let purchaseableUpgrades = [];
+  let currenyDisplay = document.getElementById("currencyView");
   //#region sidebar
-  let isSidebarOpen=true;
-  let sidebar=document.getElementById("sidebar")
-  let closeOpenButton=document.getElementById("close-open")
-  let options=document.getElementById("options")
-  let information=document.getElementById("information")
-  let points=document.getElementById("points")
-  document.getElementById("close-open").addEventListener("click", ()=>{
-    if(isSidebarOpen){
-      sidebar.classList.remove("openSidebar")
-      sidebar.classList.add("closeSidebar")
-      closeOpenButton.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" height="50px" viewBox="0 -960 960 960" width="50px" fill="#e3e3e3"><path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/></svg>'
+  let isSidebarOpen = true;
+  let sidebar = document.getElementById("sidebar");
+  let closeOpenButton = document.getElementById("close-open");
+  let options = document.getElementById("options");
+  let information = document.getElementById("information");
+  let points = document.getElementById("points");
+  document.getElementById("close-open").addEventListener("click", () => {
+    if (isSidebarOpen) {
+      sidebar.classList.remove("openSidebar");
+      sidebar.classList.add("closeSidebar");
+      closeOpenButton.innerHTML =
+        '<svg xmlns="http://www.w3.org/2000/svg" height="50px" viewBox="0 -960 960 960" width="50px" fill="#e3e3e3"><path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/></svg>';
+    } else {
+      sidebar.classList.remove("closeSidebar");
+      sidebar.classList.add("openSidebar");
+      closeOpenButton.innerHTML =
+        '<svg xmlns="http://www.w3.org/2000/svg" height="50px" viewBox="0 -960 960 960" width="50px" fill="#e3e3e3"><path d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"/></svg>';
     }
-    else{
-      sidebar.classList.remove("closeSidebar")
-      sidebar.classList.add("openSidebar")
-      closeOpenButton.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" height="50px" viewBox="0 -960 960 960" width="50px" fill="#e3e3e3"><path d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"/></svg>'
-    }
-    isSidebarOpen=!isSidebarOpen
-  })
+    isSidebarOpen = !isSidebarOpen;
+  });
   //#endregion
   //#region Nagigation
   let mainMenuIndex = -1;
@@ -85,16 +89,16 @@ window.addEventListener("load", () => {
   let subMenuLimits = [1, 1, 0];
   let view = document.getElementById("view");
   options.addEventListener("click", () => {
-    mainMenuIndex=0;
+    mainMenuIndex = 0;
     GoToOptions();
   });
   information.addEventListener("click", () => {
     GoToInformation();
   });
-  points.addEventListener("click", ()=>{
-    mainMenuIndex=2
+  points.addEventListener("click", () => {
+    mainMenuIndex = 2;
     GoToPoints();
-  })
+  });
   window.addEventListener("keydown", (e) => {
     if (e.key === "s" || e.key === "ArrowDown") {
       mainMenuIndex++;
@@ -153,7 +157,7 @@ window.addEventListener("load", () => {
 
   function GoToUIOptions() {
     view.innerHTML = `
-      <div class="subMenuInView">
+      <div id="subMenuInView">
           <div class="subMenuItemInView selectedSubMenuItemInView">
               UI Options
           </div>
@@ -162,22 +166,74 @@ window.addEventListener("load", () => {
           </div>
       </div>
       <div class="mainView">
-        <div class="settingView">
-          
+        <div class="settingsView">
+          <div class="setting">
+            <div class="settingTitle">
+              Sub menu items position
+            </div>
+            <div class="settingOptions">
+              <div class="option" id="subMenuPositionTop">
+                Top
+              </div>
+              <div class="option" id="subMenuPositionBottom">
+                Bottom
+              </div>
+              <div class="option" id="subMenuPositionHidden">
+                Hidden
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     `;
-    document
-      .getElementById("saveOptionsMenuItemInView")
-      .addEventListener("click", () => {
-        subMenuIndex[0] = 1;
-        GoToSaveOptions();
-      });
+
+    if (player.options.ui.subMenuPosition == "Bottom") {
+      document.getElementById("subMenuInView").classList.add("fixed-bottom");
+    } else if (player.options.ui.subMenuPosition == "Hidden") {
+      document.getElementById("subMenuInView").classList.add("subMenuHidden");
+    }
+
+    if (player.options.ui.subMenuPosition != "Hidden") {
+      document
+        .getElementById("saveOptionsMenuItemInView")
+        .addEventListener("click", () => {
+          subMenuIndex[0] = 1;
+          GoToSaveOptions();
+        });
+    }
+    let subMenuPositionTop = document.getElementById("subMenuPositionTop");
+    let subMenuPositionBottom = document.getElementById(
+      "subMenuPositionBottom"
+    );
+    let subMenuPositionHidden = document.getElementById(
+      "subMenuPositionHidden"
+    );
+
+    if (player.options.ui.subMenuPosition == "Top") {
+      subMenuPositionTop.classList.add("selectedOption");
+    } else if (player.options.ui.subMenuPosition == "Bottom") {
+      subMenuPositionBottom.classList.add("selectedOption");
+    } else {
+      subMenuPositionHidden.classList.add("selectedOption");
+    }
+
+    subMenuPositionTop.addEventListener("click", () => {
+      player.options.ui.subMenuPosition = "Top";
+      GoToUIOptions();
+    });
+    subMenuPositionBottom.addEventListener("click", () => {
+      player.options.ui.subMenuPosition = "Bottom";
+      GoToUIOptions();
+    });
+    subMenuPositionHidden.addEventListener("click", () => {
+      player.options.ui.subMenuPosition = "Hidden";
+      GoToUIOptions();
+    });
   }
 
   function GoToSaveOptions() {
     view.innerHTML = `
-      <div class="subMenuInView">
+      <div id="subMenuInView">
           <div class="subMenuItemInView" id="UIOptionsMenuItemInView">
               UI Options
           </div>
@@ -186,14 +242,24 @@ window.addEventListener("load", () => {
           </div>
       </div>
       <div class="mainView">
+        Save options
       </div>
     `;
-    document
-      .getElementById("UIOptionsMenuItemInView")
-      .addEventListener("click", () => {
-        subMenuIndex[0] = 0;
-        GoToUIOptions();
-      });
+
+    if (player.options.ui.subMenuPosition == "Bottom") {
+      document.getElementById("subMenuInView").classList.add("fixed-bottom");
+    } else if (player.options.ui.subMenuPosition == "Hidden") {
+      document.getElementById("subMenuInView").classList.add("subMenuHidden");
+    }
+
+    if (player.options.ui.subMenuPosition != "Hidden") {
+      document
+        .getElementById("UIOptionsMenuItemInView")
+        .addEventListener("click", () => {
+          subMenuIndex[0] = 0;
+          GoToUIOptions();
+        });
+    }
   }
 
   function GoToInformation() {
@@ -212,7 +278,7 @@ window.addEventListener("load", () => {
 
   function GoToNormalInformation() {
     view.innerHTML = `
-      <div class="subMenuInView">
+      <div id="subMenuInView">
           <div class="subMenuItemInView selectedSubMenuItemInView" >
               Information
           </div>
@@ -220,18 +286,30 @@ window.addEventListener("load", () => {
               Changelog
           </div>
       </div>
+      <div class="mainView">
+        Normal Information
+      </div>
     `;
-    document
-      .getElementById("changelogMenuItemInView")
-      .addEventListener("click", () => {
-        subMenuIndex[1] = 1;
-        GoToChangelog();
-      });
+
+    if (player.options.ui.subMenuPosition == "Bottom") {
+      document.getElementById("subMenuInView").classList.add("fixed-bottom");
+    } else if (player.options.ui.subMenuPosition == "Hidden") {
+      document.getElementById("subMenuInView").classList.add("subMenuHidden");
+    }
+
+    if (player.options.ui.subMenuPosition != "Hidden") {
+      document
+        .getElementById("changelogMenuItemInView")
+        .addEventListener("click", () => {
+          subMenuIndex[1] = 1;
+          GoToChangelog();
+        });
+    }
   }
 
   function GoToChangelog() {
     view.innerHTML = `
-      <div class="subMenuInView">
+      <div id="subMenuInView">
           <div class="subMenuItemInView" id="normalInformationMenuItemInView">
               Information
           </div>
@@ -239,18 +317,24 @@ window.addEventListener("load", () => {
               Changelog
           </div>
       </div>
+      <div class="mainView">
+        Changelog
+      </div>
     `;
-    document
-      .getElementById("normalInformationMenuItemInView")
-      .addEventListener("click", () => {
-        subMenuIndex[1] = 0;
-        GoToNormalInformation();
-      });
+
+    if (player.options.ui.subMenuPosition != "Hidden") {
+      document
+        .getElementById("normalInformationMenuItemInView")
+        .addEventListener("click", () => {
+          subMenuIndex[1] = 0;
+          GoToNormalInformation();
+        });
+    }
   }
 
-  function GoToPoints(){
+  function GoToPoints() {
     view.innerHTML = `
-      <div class="subMenuInView">
+      <div id="subMenuInView">
           <div class="subMenuItemInView selectedSubMenuItemInView">
               Upgrades
           </div>
@@ -269,10 +353,15 @@ window.addEventListener("load", () => {
                         Multiplies your point gain by 2
                     </div>
                     <div id="pointUpgrade1Effect">
-                        Effect: x${FormatCurrency(playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.currentEffect)} points
+                        Effect: x${FormatCurrency(
+                          playerStatsCalculated.points.upgrades.upgrade1
+                            .effectForPoints.currentEffect
+                        )} points
                     </div>
                     <div id="pointUpgrade1Cost">
-                        Cost: ${FormatCurrency(playerStatsCalculated.points.upgrades.upgrade1.cost)} points
+                        Cost: ${FormatCurrency(
+                          playerStatsCalculated.points.upgrades.upgrade1.cost
+                        )} points
                     </div>
                 </div>
                 <div class="buyUpgrade">
@@ -289,10 +378,15 @@ window.addEventListener("load", () => {
                         Multiplies your point gain by +x1
                     </div>
                     <div id="pointUpgrade2Effect">
-                        Effect: x${FormatCurrency(playerStatsCalculated.points.upgrades.upgrade2.effectForPoints.currentEffect)} points
+                        Effect: x${FormatCurrency(
+                          playerStatsCalculated.points.upgrades.upgrade2
+                            .effectForPoints.currentEffect
+                        )} points
                     </div>
                     <div id="pointUpgrade2Cost">
-                        Cost: ${FormatCurrency(playerStatsCalculated.points.upgrades.upgrade2.cost)} points
+                        Cost: ${FormatCurrency(
+                          playerStatsCalculated.points.upgrades.upgrade2.cost
+                        )} points
                     </div>
                 </div>
                 <div class="buyUpgrade">
@@ -303,86 +397,177 @@ window.addEventListener("load", () => {
         </div>
       </div>
     `;
-    currenyDisplay=document.getElementById("currencyView");
-    purchaseableUpgrades=[[document.getElementById("upgrade1BuyOne"), document.getElementById("upgrade1BuyMax")]]
-    document.getElementById("upgrade1BuyOne").addEventListener("click", ()=>{
-      if(player.stats.points.current>=playerStatsCalculated.points.upgrades.upgrade1.cost && player.stats.points.upgrades.upgrade1Amount<250){
-        player.stats.points.current-=playerStatsCalculated.points.upgrades.upgrade1.cost;
+
+    if (player.options.ui.subMenuPosition == "Bottom") {
+      document.getElementById("subMenuInView").classList.add("fixed-bottom");
+    } else if (player.options.ui.subMenuPosition == "Hidden") {
+      document.getElementById("subMenuInView").classList.add("subMenuHidden");
+    }
+
+    currenyDisplay = document.getElementById("currencyView");
+    document.getElementById("upgrade1BuyOne").addEventListener("click", () => {
+      if (
+        player.stats.points.current >=
+          playerStatsCalculated.points.upgrades.upgrade1.cost &&
+        player.stats.points.upgrades.upgrade1Amount < 250
+      ) {
+        player.stats.points.current -=
+          playerStatsCalculated.points.upgrades.upgrade1.cost;
         player.stats.points.upgrades.upgrade1Amount++;
         UpgradePointUpgrade1(player.stats.points.upgrades.upgrade1Amount);
         CalculatePlayerPointGainBoosts();
-        document.getElementById("pointUpgrade1Effect").innerHTML="Effect: x"+ FormatCurrency(playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.currentEffect)+" points"
-        document.getElementById("pointUpgrade1Cost").innerHTML="Cost: "+ FormatCurrency(playerStatsCalculated.points.upgrades.upgrade1.cost)+" points"
+        document.getElementById("pointUpgrade1Effect").innerHTML =
+          "Effect: x" +
+          FormatCurrency(
+            playerStatsCalculated.points.upgrades.upgrade1.effectForPoints
+              .currentEffect
+          ) +
+          " points";
+        document.getElementById("pointUpgrade1Cost").innerHTML =
+          "Cost: " +
+          FormatCurrency(playerStatsCalculated.points.upgrades.upgrade1.cost) +
+          " points";
       }
-   })
+    });
 
-    document.getElementById("upgrade1BuyMax").addEventListener("click", ()=>{
-      while(player.stats.points.current>=playerStatsCalculated.points.upgrades.upgrade1.cost && player.stats.points.upgrades.upgrade1Amount<250){
-        player.stats.points.current-=playerStatsCalculated.points.upgrades.upgrade1.cost;
+    document.getElementById("upgrade1BuyMax").addEventListener("click", () => {
+      while (
+        player.stats.points.current >=
+          playerStatsCalculated.points.upgrades.upgrade1.cost &&
+        player.stats.points.upgrades.upgrade1Amount < 250
+      ) {
+        player.stats.points.current -=
+          playerStatsCalculated.points.upgrades.upgrade1.cost;
         player.stats.points.upgrades.upgrade1Amount++;
         UpgradePointUpgrade1(player.stats.points.upgrades.upgrade1Amount);
       }
       CalculatePlayerPointGainBoosts();
-      document.getElementById("pointUpgrade1Effect").innerHTML="Effect: x"+ FormatCurrency(playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.currentEffect)+" points"
-      document.getElementById("pointUpgrade1Cost").innerHTML="Cost: "+ FormatCurrency(playerStatsCalculated.points.upgrades.upgrade1.cost)+" points"
-    })
+      document.getElementById("pointUpgrade1Effect").innerHTML =
+        "Effect: x" +
+        FormatCurrency(
+          playerStatsCalculated.points.upgrades.upgrade1.effectForPoints
+            .currentEffect
+        ) +
+        " points";
+      document.getElementById("pointUpgrade1Cost").innerHTML =
+        "Cost: " +
+        FormatCurrency(playerStatsCalculated.points.upgrades.upgrade1.cost) +
+        " points";
+    });
 
-    document.getElementById("upgrade2BuyOne").addEventListener("click", ()=>{
-      if(player.stats.points.current>=playerStatsCalculated.points.upgrades.upgrade2.cost && player.stats.points.upgrades.upgrade2Amount<250){
-        player.stats.points.current-=playerStatsCalculated.points.upgrades.upgrade2.cost;
+    document.getElementById("upgrade2BuyOne").addEventListener("click", () => {
+      if (
+        player.stats.points.current >=
+          playerStatsCalculated.points.upgrades.upgrade2.cost &&
+        player.stats.points.upgrades.upgrade2Amount < 250
+      ) {
+        player.stats.points.current -=
+          playerStatsCalculated.points.upgrades.upgrade2.cost;
         player.stats.points.upgrades.upgrade2Amount++;
         UpgradePointUpgrade2(player.stats.points.upgrades.upgrade2Amount);
         CalculatePlayerPointGainBoosts();
-        document.getElementById("pointUpgrade2Effect").innerHTML="Effect: x"+ FormatCurrency(playerStatsCalculated.points.upgrades.upgrade2.effectForPoints.currentEffect)+" points"
-        document.getElementById("pointUpgrade2Cost").innerHTML="Cost: "+ FormatCurrency(playerStatsCalculated.points.upgrades.upgrade2.cost)+" points"
+        document.getElementById("pointUpgrade2Effect").innerHTML =
+          "Effect: x" +
+          FormatCurrency(
+            playerStatsCalculated.points.upgrades.upgrade2.effectForPoints
+              .currentEffect
+          ) +
+          " points";
+        document.getElementById("pointUpgrade2Cost").innerHTML =
+          "Cost: " +
+          FormatCurrency(playerStatsCalculated.points.upgrades.upgrade2.cost) +
+          " points";
       }
-   })
+    });
 
-    document.getElementById("upgrade2BuyMax").addEventListener("click", ()=>{
-      while(player.stats.points.current>=playerStatsCalculated.points.upgrades.upgrade2.cost && player.stats.points.upgrades.upgrade2Amount<250){
-        player.stats.points.current-=playerStatsCalculated.points.upgrades.upgrade2.cost;
+    document.getElementById("upgrade2BuyMax").addEventListener("click", () => {
+      while (
+        player.stats.points.current >=
+          playerStatsCalculated.points.upgrades.upgrade2.cost &&
+        player.stats.points.upgrades.upgrade2Amount < 250
+      ) {
+        player.stats.points.current -=
+          playerStatsCalculated.points.upgrades.upgrade2.cost;
         player.stats.points.upgrades.upgrade2Amount++;
         UpgradePointUpgrade2(player.stats.points.upgrades.upgrade2Amount);
       }
       CalculatePlayerPointGainBoosts();
-      document.getElementById("pointUpgrade2Effect").innerHTML="Effect: x"+ FormatCurrency(playerStatsCalculated.points.upgrades.upgrade2.effectForPoints.currentEffect)+" points"
-      document.getElementById("pointUpgrade2Cost").innerHTML="Cost: "+ FormatCurrency(playerStatsCalculated.points.upgrades.upgrade2.cost)+" points"
-    })
+      document.getElementById("pointUpgrade2Effect").innerHTML =
+        "Effect: x" +
+        FormatCurrency(
+          playerStatsCalculated.points.upgrades.upgrade2.effectForPoints
+            .currentEffect
+        ) +
+        " points";
+      document.getElementById("pointUpgrade2Cost").innerHTML =
+        "Cost: " +
+        FormatCurrency(playerStatsCalculated.points.upgrades.upgrade2.cost) +
+        " points";
+    });
   }
   //#endregion
-  let gain=setInterval(()=>{
-    if(player.stats.points.current!=Infinity){
-      player.stats.points.current+=Math.pow(
-        (((playerStatsCalculated.points.gain.base+playerStatsCalculated.points.gain.baseAdd)*playerStatsCalculated.points.gain.baseMult)+playerStatsCalculated.points.gain.Add)*playerStatsCalculated.points.gain.Mult
-      ,playerStatsCalculated.points.gain.Pow)/10;
-      if(mainMenuIndex==2){
-        currenyDisplay.innerHTML=
-        `${FormatCurrency(player.stats.points.current)} points <br>
-        You are gaining ${FormatCurrency(Math.pow(
-        (((playerStatsCalculated.points.gain.base+playerStatsCalculated.points.gain.baseAdd)*playerStatsCalculated.points.gain.baseMult)+playerStatsCalculated.points.gain.Add)*playerStatsCalculated.points.gain.Mult
-        ,playerStatsCalculated.points.gain.Pow))} points every second`;
+  let gain = setInterval(() => {
+    if (player.stats.points.current != Infinity) {
+      player.stats.points.current +=
+        Math.pow(
+          ((playerStatsCalculated.points.gain.base +
+            playerStatsCalculated.points.gain.baseAdd) *
+            playerStatsCalculated.points.gain.baseMult +
+            playerStatsCalculated.points.gain.Add) *
+            playerStatsCalculated.points.gain.Mult,
+          playerStatsCalculated.points.gain.Pow
+        ) / 10;
+      if (mainMenuIndex == 2) {
+        currenyDisplay.innerHTML = `${FormatCurrency(
+          player.stats.points.current
+        )} points <br>
+        You are gaining ${FormatCurrency(
+          Math.pow(
+            ((playerStatsCalculated.points.gain.base +
+              playerStatsCalculated.points.gain.baseAdd) *
+              playerStatsCalculated.points.gain.baseMult +
+              playerStatsCalculated.points.gain.Add) *
+              playerStatsCalculated.points.gain.Mult,
+            playerStatsCalculated.points.gain.Pow
+          )
+        )} points every second`;
       }
     }
-  }, 100)
+  }, 100);
 
-  const FormatCurrency =(currencyToFormat)=>{
-    let result=Math.floor(currencyToFormat).toString();
-    if(currencyToFormat > 1000000){
-      result= Math.floor(Math.pow(10, Math.log10(currencyToFormat)-Math.floor(Math.log10(currencyToFormat)))*100)/100+"e"+Math.floor(Math.log10(currencyToFormat));
+  const FormatCurrency = (currencyToFormat) => {
+    let result = Math.floor(currencyToFormat).toString();
+    if (currencyToFormat > 1000000) {
+      result =
+        Math.floor(
+          Math.pow(
+            10,
+            Math.log10(currencyToFormat) -
+              Math.floor(Math.log10(currencyToFormat))
+          ) * 100
+        ) /
+          100 +
+        "e" +
+        Math.floor(Math.log10(currencyToFormat));
     }
     return result;
-  }
+  };
 
+  const UpgradePointUpgrade1 = (currentAmount) => {
+    playerStatsCalculated.points.upgrades.upgrade1.cost *=
+      3 * Math.pow(1.5, Math.log2(currentAmount));
+    playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.currentEffect *=
+      playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.effectBase;
+  };
 
-  const UpgradePointUpgrade1= (currentAmount) =>{
-    playerStatsCalculated.points.upgrades.upgrade1.cost*=3*Math.pow(1.5, Math.log2(currentAmount));
-    playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.currentEffect*=playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.effectBase;
-  }
-
-  const UpgradePointUpgrade2= (currentAmount) =>{
-    playerStatsCalculated.points.upgrades.upgrade2.cost*=3*Math.pow(1.1, Math.log2(currentAmount));
-    playerStatsCalculated.points.upgrades.upgrade2.effectForPoints.currentEffect+=playerStatsCalculated.points.upgrades.upgrade2.effectForPoints.effectBase;
-  }
+  const UpgradePointUpgrade2 = (currentAmount) => {
+    playerStatsCalculated.points.upgrades.upgrade2.cost *= Math.pow(
+      1.1,
+      Math.log2(currentAmount)
+    );
+    playerStatsCalculated.points.upgrades.upgrade2.effectForPoints.currentEffect +=
+      playerStatsCalculated.points.upgrades.upgrade2.effectForPoints.effectBase;
+  };
 
   Load();
 });

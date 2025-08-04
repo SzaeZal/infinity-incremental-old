@@ -1,18 +1,21 @@
 #close-open{
     border: white 1px solid;
     background-color: rgb(32, 32, 32);
-    position: relative;
     height: fit-content;
+    position: absolute;
     float: left;
+    width: 50px;
 }
 #view{
     height: 100%;
+    bottom: 58px;
 }
-.subMenuInView{
+#subMenuInView{
     display: flex;
     flex-direction: row;
     justify-content: space-around;
     vertical-align: middle;
+    width: 100%;
 }
 .subMenuItemInView{
     border: 1px gray solid;
@@ -25,7 +28,14 @@
 .subMenuItemInView:hover{
     border: 1px rgb(160, 160, 160) solid;
 }
-
+.fixed-bottom{
+    position: sticky;
+    top: 100vh;
+    bottom: 58px;
+}
+.subMenuHidden{
+    opacity: 0;
+}
 .selectedSubMenuItemInView{
     border: 1px white solid;
 }
@@ -38,10 +48,43 @@
     padding: 20px;
     margin: auto;
     width: fit-content;
+    position: relative;
 }
-.settingView{
+.settingsView{
     display: flex;
     flex-direction: column;
+}
+.setting{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    font-size: x-large;
+    margin-top: 25px;
+}
+.settingOptions{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.option{
+    width: 100px;
+    border: 1px rgb(65, 65, 65) solid;
+    padding: 10px;
+    text-align: center;
+    font-size: xx-large;
+}
+.option:hover{
+    border: 1px rgb(200, 200, 200) solid;
+}
+.selectedOption{
+    border: 1px green solid;
+}
+.selectedOption:hover{
+    border: 1px green solid;
 }
 #currencyView{
     font-size: x-large;
