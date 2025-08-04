@@ -3,9 +3,10 @@ window.addEventListener("load", () => {
   let player = {
     stats: {
       points: {
-        current: 40,
+        current: 0,
         upgrades: {
-          upgrade1Amount: 10,
+          upgrade1Amount: 0,
+          upgrade2Amount: 0
         }
       },
     },
@@ -31,6 +32,13 @@ window.addEventListener("load", () => {
             currentEffect: 1,
             effectBase: 2
           }
+        },
+        upgrade2:{
+          cost: 100,
+          effectForPoints: {
+            currentEffect: 1,
+            effectBase: 1
+          }
         }
       }
     }
@@ -42,7 +50,9 @@ window.addEventListener("load", () => {
     CalculatePlayerPointGainBoosts();
   }
   const CalculatePlayerPointGainBoosts = ()=>{
-    playerStatsCalculated.points.gain.Mult=playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.currentEffect /*x other mult boosts */
+    playerStatsCalculated.points.gain.Mult=playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.currentEffect
+                                           *playerStatsCalculated.points.upgrades.upgrade2.effectForPoints.currentEffect
+                                           *10;//temp
   }
   let purchaseableUpgrades=[];
   let currenyDisplay=document.getElementById("currencyView");;
@@ -287,7 +297,7 @@ window.addEventListener("load", () => {
             <div class="pointUpgrade" id="pointUpgrade1">                            
                 <div class="upgradeText">
                     <div class="UpgradeTitle">
-                        Upgrade 1
+                        Upgrade 1 
                     </div>
                     <div class="upgradeDescription" >
                         Multiplies your point gain by 2
@@ -304,6 +314,26 @@ window.addEventListener("load", () => {
                   <div class="buyUpgradeItem buyMax" id="upgrade1BuyMax">Buy Max</div>
                 </div>
             </div>
+            <div class="pointUpgrade" id="pointUpgrade2">                            
+                <div class="upgradeText">
+                    <div class="UpgradeTitle">
+                        Upgrade 2
+                    </div>
+                    <div class="upgradeDescription" >
+                        Multiplies your point gain by +x1
+                    </div>
+                    <div id="pointUpgrade2Effect">
+                        Effect: x${FormatCurrency(playerStatsCalculated.points.upgrades.upgrade2.effectForPoints.currentEffect)} points
+                    </div>
+                    <div id="pointUpgrade2Cost">
+                        Cost: ${FormatCurrency(playerStatsCalculated.points.upgrades.upgrade2.cost)} points
+                    </div>
+                </div>
+                <div class="buyUpgrade">
+                  <div class="buyUpgradeItem buyOne" id="upgrade2BuyOne">Buy 1</div>
+                  <div class="buyUpgradeItem buyMax" id="upgrade2BuyMax">Buy Max</div>
+                </div>
+            </div>
         </div>
       </div>
     `;
@@ -315,7 +345,7 @@ window.addEventListener("load", () => {
         player.stats.points.upgrades.upgrade1Amount++;
         UpgradePointUpgrade1(player.stats.points.upgrades.upgrade1Amount);
         CalculatePlayerPointGainBoosts();
-        document.getElementById("pointUpgrade1Effect").innerHTML="Effect: x"+ FormatCurrency(playerStatsCalculated.points.upgrades.upgrade1.effect.effectMult)+" points"
+        document.getElementById("pointUpgrade1Effect").innerHTML="Effect: x"+ FormatCurrency(playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.currentEffect)+" points"
         document.getElementById("pointUpgrade1Cost").innerHTML="Cost: "+ FormatCurrency(playerStatsCalculated.points.upgrades.upgrade1.cost)+" points"
       }
    })
@@ -331,6 +361,27 @@ window.addEventListener("load", () => {
       document.getElementById("pointUpgrade1Cost").innerHTML="Cost: "+ FormatCurrency(playerStatsCalculated.points.upgrades.upgrade1.cost)+" points"
     })
 
+    document.getElementById("upgrade2BuyOne").addEventListener("click", ()=>{
+      if(player.stats.points.current>=playerStatsCalculated.points.upgrades.upgrade2.cost && player.stats.points.upgrades.upgrade2Amount<250){
+        player.stats.points.current-=playerStatsCalculated.points.upgrades.upgrade2.cost;
+        player.stats.points.upgrades.upgrade2Amount++;
+        UpgradePointUpgrade2(player.stats.points.upgrades.upgrade2Amount);
+        CalculatePlayerPointGainBoosts();
+        document.getElementById("pointUpgrade2Effect").innerHTML="Effect: x"+ FormatCurrency(playerStatsCalculated.points.upgrades.upgrade2.effectForPoints.currentEffect)+" points"
+        document.getElementById("pointUpgrade2Cost").innerHTML="Cost: "+ FormatCurrency(playerStatsCalculated.points.upgrades.upgrade2.cost)+" points"
+      }
+   })
+
+    document.getElementById("upgrade2BuyMax").addEventListener("click", ()=>{
+      while(player.stats.points.current>=playerStatsCalculated.points.upgrades.upgrade2.cost && player.stats.points.upgrades.upgrade2Amount<250){
+        player.stats.points.current-=playerStatsCalculated.points.upgrades.upgrade2.cost;
+        player.stats.points.upgrades.upgrade2Amount++;
+        UpgradePointUpgrade2(player.stats.points.upgrades.upgrade2Amount);
+      }
+      CalculatePlayerPointGainBoosts();
+      document.getElementById("pointUpgrade2Effect").innerHTML="Effect: x"+ FormatCurrency(playerStatsCalculated.points.upgrades.upgrade2.effectForPoints.currentEffect)+" points"
+      document.getElementById("pointUpgrade2Cost").innerHTML="Cost: "+ FormatCurrency(playerStatsCalculated.points.upgrades.upgrade2.cost)+" points"
+    })
   }
   //#endregion
   let gain=setInterval(()=>{
@@ -362,7 +413,10 @@ window.addEventListener("load", () => {
     playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.currentEffect*=playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.effectBase;
   }
 
-
+  const UpgradePointUpgrade2= (currentAmount) =>{
+    playerStatsCalculated.points.upgrades.upgrade2.cost*=3*Math.pow(3, Math.log2(currentAmount));
+    playerStatsCalculated.points.upgrades.upgrade2.effectForPoints.currentEffect+=playerStatsCalculated.points.upgrades.upgrade2.effectForPoints.effectBase;
+  }
 
   Load();
 });
