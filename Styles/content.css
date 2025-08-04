@@ -94,3 +94,6 @@
 .buyMax{
     border-bottom-right-radius: 7px;
 }
+.purchaseAble{
+    background-color: green;
+}
