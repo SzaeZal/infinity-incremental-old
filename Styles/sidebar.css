@@ -66,17 +66,6 @@
 .menuItemTitle:hover, .subMenuItem:hover, .layerMenuItemTitle:hover{
     background-color: rgb(100, 100, 100);
 }
-.hasSubMenu, .subMenuItems{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    z-index: 2;
-}
-.subMenuItem{
-    width: 58px;
-    height: 58px;
-    border: 1px rgb(78, 78, 78) solid;
-}
 .main-menu{
     width: 251px;
     font-size: 25px;

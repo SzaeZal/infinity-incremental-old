@@ -39,6 +39,10 @@
     margin: auto;
     width: fit-content;
 }
+.settingView{
+    display: flex;
+    flex-direction: column;
+}
 #currencyView{
     font-size: x-large;
     margin-bottom: 25px;

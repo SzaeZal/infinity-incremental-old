@@ -11,7 +11,9 @@ window.addEventListener("load", () => {
       },
     },
     options: {
-      ui: {},
+      ui: {
+
+      },
       save: {},
     },
   };
@@ -27,14 +29,14 @@ window.addEventListener("load", () => {
       },
       upgrades:{
         upgrade1:{
-          cost: 10,
+          cost: 5,
           effectForPoints: {
             currentEffect: 1,
             effectBase: 2
           }
         },
         upgrade2:{
-          cost: 100,
+          cost: 10,
           effectForPoints: {
             currentEffect: 1,
             effectBase: 1
@@ -61,11 +63,8 @@ window.addEventListener("load", () => {
   let sidebar=document.getElementById("sidebar")
   let closeOpenButton=document.getElementById("close-open")
   let options=document.getElementById("options")
-  let optionsSubMenu=document.getElementById("optionsSubMenu")
   let information=document.getElementById("information")
-  let informationSubMenu=document.getElementById("informationSubMenu")
   let points=document.getElementById("points")
-  let pointsSubMenu=document.getElementById("pointsSubMenu")
   document.getElementById("close-open").addEventListener("click", ()=>{
     if(isSidebarOpen){
       sidebar.classList.remove("openSidebar")
@@ -79,24 +78,6 @@ window.addEventListener("load", () => {
     }
     isSidebarOpen=!isSidebarOpen
   })
-  options.addEventListener("mouseover", ()=>{
-    optionsSubMenu.classList.remove("hidden")
-  })
-  options.addEventListener("mouseleave", ()=>{
-    optionsSubMenu.classList.add("hidden")
-  })
-  information.addEventListener("mouseover", ()=>{
-    informationSubMenu.classList.remove("hidden")
-  })
-  information.addEventListener("mouseleave", ()=>{
-    informationSubMenu.classList.add("hidden")
-  })
-  points.addEventListener("mouseover", ()=>{
-    pointsSubMenu.classList.remove("hidden")
-  })
-  points.addEventListener("mouseleave", ()=>{
-    pointsSubMenu.classList.add("hidden")
-  })
   //#endregion
   //#region Nagigation
   let mainMenuIndex = -1;
@@ -107,30 +88,8 @@ window.addEventListener("load", () => {
     mainMenuIndex=0;
     GoToOptions();
   });
-  document
-    .getElementById("GeneralOptionsMenuItem")
-    .addEventListener("click", () => {
-      subMenuIndex[0] = 0;
-      GoToUIOptions();
-    });
-  document
-    .getElementById("SaveOptionsMenuItem")
-    .addEventListener("click", () => {
-      subMenuIndex[0] = 1;
-      GoToSaveOptions();
-    });
   information.addEventListener("click", () => {
     GoToInformation();
-  });
-  document
-    .getElementById("NormalInformationMenuItem")
-    .addEventListener("click", () => {
-      subMenuIndex[1] = 0;
-      GoToNormalInformation();
-    });
-  document.getElementById("ChangelogMenuItem").addEventListener("click", () => {
-    subMenuIndex[1] = 1;
-    GoToChangelog();
   });
   points.addEventListener("click", ()=>{
     mainMenuIndex=2
@@ -202,6 +161,11 @@ window.addEventListener("load", () => {
               Save Options
           </div>
       </div>
+      <div class="mainView">
+        <div class="settingView">
+          
+        </div>
+      </div>
     `;
     document
       .getElementById("saveOptionsMenuItemInView")
@@ -220,6 +184,8 @@ window.addEventListener("load", () => {
           <div class="subMenuItemInView selectedSubMenuItemInView" >
               Save Options
           </div>
+      </div>
+      <div class="mainView">
       </div>
     `;
     document
@@ -409,12 +375,12 @@ window.addEventListener("load", () => {
 
 
   const UpgradePointUpgrade1= (currentAmount) =>{
-    playerStatsCalculated.points.upgrades.upgrade1.cost*=3*Math.pow(2, Math.log2(currentAmount));
+    playerStatsCalculated.points.upgrades.upgrade1.cost*=3*Math.pow(1.5, Math.log2(currentAmount));
     playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.currentEffect*=playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.effectBase;
   }
 
   const UpgradePointUpgrade2= (currentAmount) =>{
-    playerStatsCalculated.points.upgrades.upgrade2.cost*=3*Math.pow(3, Math.log2(currentAmount));
+    playerStatsCalculated.points.upgrades.upgrade2.cost*=3*Math.pow(1.1, Math.log2(currentAmount));
     playerStatsCalculated.points.upgrades.upgrade2.effectForPoints.currentEffect+=playerStatsCalculated.points.upgrades.upgrade2.effectForPoints.effectBase;
   }
 
