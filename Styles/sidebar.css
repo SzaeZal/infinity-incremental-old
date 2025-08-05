@@ -79,6 +79,7 @@
 #realms{
     width: 30%;
     border-right: 1px rgb(78, 78, 78) solid;
+    overflow-y: auto;
 }
 #realmMenuItems{
     display: flex;

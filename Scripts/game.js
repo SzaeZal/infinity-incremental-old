@@ -10,6 +10,11 @@ window.addEventListener("load", () => {
           upgrade3Amount: 0,
         },
       },
+      prestigePoints: {
+        unlocked: false,
+        current: 0,
+        upgrades: {},
+      },
     },
     options: {
       ui: {
@@ -52,19 +57,38 @@ window.addEventListener("load", () => {
         },
       },
     },
+    prestigePoints: {
+      gain: {
+        base: 1,
+        baseAdd: 0,
+        baseMult: 1,
+        Add: 0,
+        Mult: 1,
+        Pow: 1,
+      },
+      upgrades: {},
+    },
   };
   const Load = () => {
-    for (let i = 1; i <= player.stats.points.upgrades.upgrade3Amount; i++) {
-      UpgradePointUpgrade3(i);
-    }
-    for (let i = 1; i <= player.stats.points.upgrades.upgrade1Amount; i++) {
-      UpgradePointUpgrade1(i);
-    }
-    for (let i = 1; i <= player.stats.points.upgrades.upgrade2Amount; i++) {
-      UpgradePointUpgrade2(i);
-    }
+    let playerJson = DecodePartialJwt();
+    if (playerJson != null) {
+      player = JSON.parse(playerJson);
+      for (let i = 1; i <= player.stats.points.upgrades.upgrade3Amount; i++) {
+        UpgradePointUpgrade3(i);
+      }
+      for (let i = 1; i <= player.stats.points.upgrades.upgrade1Amount; i++) {
+        UpgradePointUpgrade1(i);
+      }
+      for (let i = 1; i <= player.stats.points.upgrades.upgrade2Amount; i++) {
+        UpgradePointUpgrade2(i);
+      }
 
-    CalculatePlayerPointGainBoosts();
+      if (player.stats.prestigePoints.unlocked == true) {
+        UnlockPrestigePoints();
+      }
+
+      CalculatePlayerPointGainBoosts();
+    }
   };
   const CalculatePlayerPointGainBoosts = () => {
     playerStatsCalculated.points.gain.Mult =
@@ -72,7 +96,6 @@ window.addEventListener("load", () => {
         .currentEffect *
       playerStatsCalculated.points.upgrades.upgrade2.effectForPoints
         .currentEffect;
-    /*10;*/
   };
   let purchaseableUpgrades = [];
   let currenyDisplay = document.getElementById("currencyView");
@@ -98,7 +121,7 @@ window.addEventListener("load", () => {
     isSidebarOpen = !isSidebarOpen;
   });
   //#endregion
-  //#region Nagigation
+  //#region UI
   let mainMenuIndex = -1;
   let subMenuIndex = [0, 0, 0];
   let subMenuLimits = [1, 1, 0];
@@ -545,6 +568,7 @@ window.addEventListener("load", () => {
     });
   }
   //#endregion
+  //#region gain
   let gain = setInterval(() => {
     if (player.stats.points.current != Infinity) {
       player.stats.points.current +=
@@ -572,12 +596,19 @@ window.addEventListener("load", () => {
         )} points every second`;
       }
     }
+    if (
+      player.stats.prestigePoints.unlocked == false &&
+      player.stats.points.current >= 5000
+    ) {
+      player.stats.prestigePoints.unlocked = true;
+      UnlockPrestigePoints();
+    }
   }, 25);
 
   const FormatCurrency = (currencyToFormat) => {
     let result = Math.floor(currencyToFormat).toString();
-    if(currencyToFormat<1){
-      result=(Math.floor(currencyToFormat*100)/100).toString();
+    if (currencyToFormat < 1) {
+      result = (Math.floor(currencyToFormat * 100) / 100).toString();
     }
     if (currencyToFormat > 1000000) {
       result =
@@ -594,7 +625,8 @@ window.addEventListener("load", () => {
     }
     return result;
   };
-
+  //#endregion
+  //#region upgrades
   const UpgradePointUpgrade1 = (currentAmount) => {
     playerStatsCalculated.points.upgrades.upgrade1.cost *=
       3 * Math.pow(1.5, Math.log2(currentAmount));
@@ -624,7 +656,12 @@ window.addEventListener("load", () => {
       playerStatsCalculated.points.upgrades.upgrade3.effectForPoints
         .currentEffect;
 
-    playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.currentEffect = Math.pow(playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.effectBase, player.stats.points.upgrades.upgrade1Amount)
+    playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.currentEffect =
+      Math.pow(
+        playerStatsCalculated.points.upgrades.upgrade1.effectForPoints
+          .effectBase,
+        player.stats.points.upgrades.upgrade1Amount
+      );
   };
 
   const UpdatePointUpgrade1Displays = () => {
@@ -684,6 +721,71 @@ window.addEventListener("load", () => {
       ) +
       " points";
   };
+
+  const UnlockPrestigePoints = () => {
+    document.getElementById("prestige").innerHTML = `
+            <div class="layerMenuItemTitle">
+                <p>Prestige</p>
+            </div>`;
+    document.getElementById("layerMenuItems").innerHTML += `
+        <div class="menuItem" id="superPrestige">
+            <div class="layerMenuItemTitle">
+                <p>Req idk PP</p>
+            </div>
+        </div>`;
+
+    document.getElementById("prestige").addEventListener("click", () => {
+      view.innerHTML = `
+      <div id="subMenuInView">
+          <div class="subMenuItemInView selectedSubMenuItemInView">
+              Upgrades
+          </div>
+      </div>
+      <div class="mainView">
+        <div id="currencyView">
+          ${FormatCurrency(player.stats.prestigePoints.current)}
+        </div>
+  
+      </div>
+      `;
+
+      if (player.options.ui.subMenuPosition == "Bottom") {
+        document.getElementById("subMenuInView").classList.add("fixed-bottom");
+      } else if (player.options.ui.subMenuPosition == "Hidden") {
+        document.getElementById("subMenuInView").classList.add("subMenuHidden");
+      }
+    });
+  };
+  //#region save
+
+  const Save = () => {
+    const playerParsedToJson = JSON.stringify(player);
+    let jwt = CreatePartialJWT(playerParsedToJson);
+    localStorage.setItem("infIncSave", jwt);
+  };
+
+  const CreatePartialJWT = (payloadInJson) => {
+    let payloadInBase64 = btoa(payloadInJson);
+    let signatureInBase64 = btoa(JSON.stringify("LeastObviousSignature"));
+
+    let jwt = payloadInBase64 + "." + signatureInBase64;
+    return jwt;
+  };
+
+  const DecodePartialJwt = () => {
+    let jwt = localStorage.getItem("infIncSave");
+    if (jwt != "") {
+      let [payload, signature] = jwt.split(".");
+      if (JSON.parse(atob(signature)) != "LeastObviousSignature") {
+        alert("Ey man how about you don't alter the localstorage aight?");
+        return null;
+      }
+      return atob(payload);
+    }
+    return null;
+  };
+
+  let SaveInterval = setInterval(Save, 5000);
 
   Load();
 });
