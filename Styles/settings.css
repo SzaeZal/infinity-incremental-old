@@ -1,0 +1,36 @@
+.settingsView{
+    display: flex;
+    flex-direction: column;
+}
+.setting{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    font-size: x-large;
+    margin-top: 25px;
+}
+.settingOptions{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.option{
+    width: fit-content;
+    border: 1px rgb(65, 65, 65) solid;
+    padding: 15px;
+    text-align: center;
+    font-size: xx-large;
+}
+.option:hover{
+    border: 1px rgb(200, 200, 200) solid;
+}
+.selectedOption{
+    border: 1px green solid;
+}
+.selectedOption:hover{
+    border: 1px green solid;
+}

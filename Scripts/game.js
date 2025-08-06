@@ -20,7 +20,9 @@ window.addEventListener("load", () => {
       ui: {
         subMenuPosition: "Top",
       },
-      save: {},
+      save: {
+        autoSaveInterval: 5000,
+      },
     },
   };
   let playerStatsCalculated = {
@@ -69,6 +71,38 @@ window.addEventListener("load", () => {
       upgrades: {},
     },
   };
+  //#region save
+
+  const Save = () => {
+    const playerParsedToJson = JSON.stringify(player);
+    let jwt = CreatePartialJWT(playerParsedToJson);
+    localStorage.setItem("infIncSave", jwt);
+    console.log("saved");
+  };
+
+  const CreatePartialJWT = (payloadInJson) => {
+    let payloadInBase64 = btoa(payloadInJson);
+    let signatureInBase64 = btoa(JSON.stringify("LeastObviousSignature"));
+
+    let jwt = payloadInBase64 + "." + signatureInBase64;
+    return jwt;
+  };
+
+  const DecodePartialJwt = () => {
+    let jwt = localStorage.getItem("infIncSave");
+    if (jwt != "") {
+      let [payload, signature] = jwt.split(".");
+      if (JSON.parse(atob(signature)) != "LeastObviousSignature") {
+        alert("Ey man how about you don't alter the localstorage aight?");
+        return null;
+      }
+      return atob(payload);
+    }
+    return null;
+  };
+
+  let SaveInterval = setInterval(Save, 5000);
+
   const Load = () => {
     let playerJson = DecodePartialJwt();
     if (playerJson != null) {
@@ -87,6 +121,13 @@ window.addEventListener("load", () => {
         UnlockPrestigePoints();
       }
 
+      if (player.options.save.autoSaveInterval == null) {
+        clearInterval(SaveInterval);
+      } else {
+        clearInterval(SaveInterval);
+        SaveInterval = setInterval(Save, player.options.save.autoSaveInterval);
+      }
+
       CalculatePlayerPointGainBoosts();
     }
   };
@@ -97,7 +138,6 @@ window.addEventListener("load", () => {
       playerStatsCalculated.points.upgrades.upgrade2.effectForPoints
         .currentEffect;
   };
-  let purchaseableUpgrades = [];
   let currenyDisplay = document.getElementById("currencyView");
   //#region sidebar
   let isSidebarOpen = true;
@@ -121,22 +161,29 @@ window.addEventListener("load", () => {
     isSidebarOpen = !isSidebarOpen;
   });
   //#endregion
-  //#region UI
+  //#region Navigation
   let mainMenuIndex = -1;
   let subMenuIndex = [0, 0, 0];
   let subMenuLimits = [1, 1, 0];
   let view = document.getElementById("view");
+
   options.addEventListener("click", () => {
     mainMenuIndex = 0;
-    GoToOptions();
+    GoToSettings();
   });
+
   information.addEventListener("click", () => {
+    console.log("here");
+    mainMenuIndex = 1;
     GoToInformation();
   });
+
   points.addEventListener("click", () => {
+    console.log("here");
     mainMenuIndex = 2;
     GoToPoints();
   });
+
   window.addEventListener("keydown", (e) => {
     if (e.key === "s" || e.key === "ArrowDown") {
       mainMenuIndex++;
@@ -165,42 +212,47 @@ window.addEventListener("load", () => {
   function NavigateMainMenu() {
     switch (mainMenuIndex) {
       case 0:
-        GoToOptions();
+        GoToSettings();
         break;
       case 1:
+        console.log(mainMenuIndex);
         GoToInformation();
         break;
       case 2:
         GoToPoints();
+        break;
+      case 3:
+        console.log(mainMenuIndex);
+        GoToPrestigePoints();
         break;
       default:
         console.log("navigation broke");
         break;
     }
   }
-
-  function GoToOptions() {
+  //#region Settings
+  function GoToSettings() {
     switch (subMenuIndex[0]) {
       case 0:
-        GoToUIOptions();
+        GoToUISettings();
         break;
       case 1:
-        GoToSaveOptions();
+        GoToSaveSettings();
         break;
       default:
-        console.log("Options navigation broke");
+        console.log("Settings navigation broke");
         break;
     }
   }
 
-  function GoToUIOptions() {
+  function GoToUISettings() {
     view.innerHTML = `
       <div id="subMenuInView">
           <div class="subMenuItemInView selectedSubMenuItemInView">
-              UI Options
+              UI Settings
           </div>
           <div class="subMenuItemInView" id="saveOptionsMenuItemInView">
-              Save Options
+              Save Settings
           </div>
       </div>
       <div class="mainView">
@@ -236,7 +288,7 @@ window.addEventListener("load", () => {
         .getElementById("saveOptionsMenuItemInView")
         .addEventListener("click", () => {
           subMenuIndex[0] = 1;
-          GoToSaveOptions();
+          GoToSaveSettings();
         });
     }
     let subMenuPositionTop = document.getElementById("subMenuPositionTop");
@@ -257,30 +309,50 @@ window.addEventListener("load", () => {
 
     subMenuPositionTop.addEventListener("click", () => {
       player.options.ui.subMenuPosition = "Top";
-      GoToUIOptions();
+      GoToUISettings();
     });
     subMenuPositionBottom.addEventListener("click", () => {
       player.options.ui.subMenuPosition = "Bottom";
-      GoToUIOptions();
+      GoToUISettings();
     });
     subMenuPositionHidden.addEventListener("click", () => {
       player.options.ui.subMenuPosition = "Hidden";
-      GoToUIOptions();
+      GoToUISettings();
     });
   }
 
-  function GoToSaveOptions() {
+  function GoToSaveSettings() {
     view.innerHTML = `
       <div id="subMenuInView">
           <div class="subMenuItemInView" id="UIOptionsMenuItemInView">
-              UI Options
+              UI Settings
           </div>
           <div class="subMenuItemInView selectedSubMenuItemInView" >
-              Save Options
+              Save Settings
           </div>
       </div>
       <div class="mainView">
-        Save options
+        <div class="settingsView">
+          <div class="setting">
+            <div class="settingTitle">
+              Auto Save Interval
+            </div>
+            <div class="settingOptions">
+              <div class="option" id="autoSave2Seconds">
+                2 seconds
+              </div>
+              <div class="option" id="autoSave5Seconds">
+                5 seconds
+              </div>
+              <div class="option" id="autoSave15Seconds">
+                15 seconds
+              </div>
+              <div class="option" id="autoSaveDisabled">
+                Disabled
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     `;
 
@@ -295,11 +367,51 @@ window.addEventListener("load", () => {
         .getElementById("UIOptionsMenuItemInView")
         .addEventListener("click", () => {
           subMenuIndex[0] = 0;
-          GoToUIOptions();
+          GoToUISettings();
         });
     }
-  }
 
+    let autoSave2Seconds = document.getElementById("autoSave2Seconds");
+    let autoSave5Seconds = document.getElementById("autoSave5Seconds");
+    let autoSave15Seconds = document.getElementById("autoSave15Seconds");
+    let autoSaveDisabled = document.getElementById("autoSaveDisabled");
+
+    if (player.options.save.autoSaveInterval == 2000) {
+      autoSave2Seconds.classList.add("selectedOption");
+    } else if (player.options.save.autoSaveInterval == 5000) {
+      autoSave5Seconds.classList.add("selectedOption");
+    } else if (player.options.save.autoSaveInterval == 15000) {
+      autoSave15Seconds.classList.add("selectedOption");
+    } else {
+      autoSaveDisabled.classList.add("selectedOption");
+    }
+
+    autoSave2Seconds.addEventListener("click", () => {
+      clearInterval(SaveInterval);
+      SaveInterval = setInterval(Save, 2000);
+      player.options.save.autoSaveInterval = 2000;
+      GoToSaveSettings();
+    });
+    autoSave5Seconds.addEventListener("click", () => {
+      clearInterval(SaveInterval);
+      SaveInterval = setInterval(Save, 5000);
+      player.options.save.autoSaveInterval = 5000;
+      GoToSaveSettings();
+    });
+    autoSave15Seconds.addEventListener("click", () => {
+      clearInterval(SaveInterval);
+      SaveInterval = setInterval(Save, 15000);
+      player.options.save.autoSaveInterval = 15000;
+      GoToSaveSettings();
+    });
+    autoSaveDisabled.addEventListener("click", () => {
+      clearInterval(SaveInterval);
+      player.options.save.autoSaveInterval = null;
+      GoToSaveSettings();
+    });
+  }
+  //#endregion
+  //#region Information
   function GoToInformation() {
     switch (subMenuIndex[1]) {
       case 0:
@@ -369,7 +481,8 @@ window.addEventListener("load", () => {
         });
     }
   }
-
+  //#endregion
+  //#region Points
   function GoToPoints() {
     view.innerHTML = `
       <div id="subMenuInView">
@@ -568,6 +681,85 @@ window.addEventListener("load", () => {
     });
   }
   //#endregion
+  //#region Prestige Points
+  function GoToPrestigePoints() {
+    switch (subMenuIndex[3]) {
+      case 0:
+        GoToPrestigePointsUpgrades();
+        break;
+      case 1:
+        GoToPrestigePointsMilestones();
+        break;
+      default:
+        console.warn("Prestige points navigation broke");
+        break;
+    }
+  }
+
+  function GoToPrestigePointsUpgrades() {
+    view.innerHTML = `
+      <div id="subMenuInView">
+          <div class="subMenuItemInView selectedSubMenuItemInView">
+              Upgrades
+          </div>
+          <div class="subMenuItemInView" id="prestigePointsMilestonesSubMenu">
+              Milestones
+          </div>
+      </div>
+      <div class="mainView">
+        <div id="currencyView">
+          ${FormatCurrency(player.stats.prestigePoints.current)}
+        </div>
+  
+      </div>
+      `;
+
+    if (player.options.ui.subMenuPosition == "Bottom") {
+      document.getElementById("subMenuInView").classList.add("fixed-bottom");
+    } else if (player.options.ui.subMenuPosition == "Hidden") {
+      document.getElementById("subMenuInView").classList.add("subMenuHidden");
+    }
+
+    if (player.options.ui.subMenuPosition != "Hidden") {
+      document
+        .getElementById("prestigePointsMilestonesSubMenu")
+        .addEventListener("click", () => {
+          subMenuIndex[3] = 1;
+          GoToPrestigePointsMilestones();
+        });
+    }
+  }
+
+  function GoToPrestigePointsMilestones() {
+    view.innerHTML = `
+      <div id="subMenuInView">
+          <div class="subMenuItemInView" id="prestigePointsUpgradesSubMenu">
+              Upgrades
+          </div>
+          <div class="subMenuItemInView selectedSubMenuItemInView" >
+              Milestones
+          </div>
+      </div>
+      <div class="mainView">
+        milestones
+      </div>
+      `;
+
+    if (player.options.ui.subMenuPosition == "Bottom") {
+      document.getElementById("subMenuInView").classList.add("fixed-bottom");
+    } else if (player.options.ui.subMenuPosition == "Hidden") {
+      document.getElementById("subMenuInView").classList.add("subMenuHidden");
+    }
+    if (player.options.ui.subMenuPosition != "Hidden") {
+      document
+        .getElementById("prestigePointsUpgradesSubMenu")
+        .addEventListener("click", () => {
+          subMenuIndex[3] = 0;
+          GoToPrestigePointsUpgrades();
+        });
+    }
+  }
+  //#endregion
   //#region gain
   let gain = setInterval(() => {
     if (player.stats.points.current != Infinity) {
@@ -734,58 +926,20 @@ window.addEventListener("load", () => {
             </div>
         </div>`;
 
-    document.getElementById("prestige").addEventListener("click", () => {
-      view.innerHTML = `
-      <div id="subMenuInView">
-          <div class="subMenuItemInView selectedSubMenuItemInView">
-              Upgrades
-          </div>
-      </div>
-      <div class="mainView">
-        <div id="currencyView">
-          ${FormatCurrency(player.stats.prestigePoints.current)}
-        </div>
-  
-      </div>
-      `;
-
-      if (player.options.ui.subMenuPosition == "Bottom") {
-        document.getElementById("subMenuInView").classList.add("fixed-bottom");
-      } else if (player.options.ui.subMenuPosition == "Hidden") {
-        document.getElementById("subMenuInView").classList.add("subMenuHidden");
-      }
+    document.getElementById("points").addEventListener("click", () => {
+      console.log("here");
+      mainMenuIndex = 2;
+      GoToPoints();
     });
+
+    document.getElementById("prestige").addEventListener("click", () => {
+      mainMenuIndex = 3;
+      GoToPrestigePoints();
+    });
+
+    subMenuIndex.push(0);
+    subMenuLimits.push(1);
   };
-  //#region save
-
-  const Save = () => {
-    const playerParsedToJson = JSON.stringify(player);
-    let jwt = CreatePartialJWT(playerParsedToJson);
-    localStorage.setItem("infIncSave", jwt);
-  };
-
-  const CreatePartialJWT = (payloadInJson) => {
-    let payloadInBase64 = btoa(payloadInJson);
-    let signatureInBase64 = btoa(JSON.stringify("LeastObviousSignature"));
-
-    let jwt = payloadInBase64 + "." + signatureInBase64;
-    return jwt;
-  };
-
-  const DecodePartialJwt = () => {
-    let jwt = localStorage.getItem("infIncSave");
-    if (jwt != "") {
-      let [payload, signature] = jwt.split(".");
-      if (JSON.parse(atob(signature)) != "LeastObviousSignature") {
-        alert("Ey man how about you don't alter the localstorage aight?");
-        return null;
-      }
-      return atob(payload);
-    }
-    return null;
-  };
-
-  let SaveInterval = setInterval(Save, 5000);
 
   Load();
 });
