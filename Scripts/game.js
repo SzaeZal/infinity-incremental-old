@@ -77,7 +77,6 @@ window.addEventListener("load", () => {
     const playerParsedToJson = JSON.stringify(player);
     let jwt = CreatePartialJWT(playerParsedToJson);
     localStorage.setItem("infIncSave", jwt);
-    console.log("saved");
   };
 
   const CreatePartialJWT = (payloadInJson) => {
@@ -90,7 +89,7 @@ window.addEventListener("load", () => {
 
   const DecodePartialJwt = () => {
     let jwt = localStorage.getItem("infIncSave");
-    if (jwt != "") {
+    if (jwt != null) {
       let [payload, signature] = jwt.split(".");
       if (JSON.parse(atob(signature)) != "LeastObviousSignature") {
         alert("Ey man how about you don't alter the localstorage aight?");
@@ -131,6 +130,12 @@ window.addEventListener("load", () => {
       CalculatePlayerPointGainBoosts();
     }
   };
+
+  const HardReset = () => {
+    localStorage.removeItem("infIncSave");
+    location.reload();
+  };
+
   const CalculatePlayerPointGainBoosts = () => {
     playerStatsCalculated.points.gain.Mult =
       playerStatsCalculated.points.upgrades.upgrade1.effectForPoints
@@ -160,6 +165,35 @@ window.addEventListener("load", () => {
     }
     isSidebarOpen = !isSidebarOpen;
   });
+  //#endregion
+  //#region dialog box
+  const ShowDialogBox = (dialogText, dialogType, confirmMethod) => {
+    document.getElementById("dialogBox").innerHTML = `
+      <div class="dialogText">
+        ${dialogText}
+      </div>
+      <div class="dialogOptions">
+        <div class="option" id="dialogNo">
+          Cancel
+        </div>
+        <div class="option" id="dialogYes">
+          Confirm
+        </div>
+      </div>
+    `;
+
+    document.getElementById("dialogBox").classList.add(dialogType);
+    document.getElementById("dialogBox").classList.remove("hidden");
+
+    document.getElementById("dialogNo").addEventListener("click", () => {
+      document.getElementById("dialogBox").innerHTML = ``;
+      document.getElementById("dialogBox").classList.add("hidden");
+    });
+
+    document.getElementById("dialogYes").addEventListener("click", () => {
+      confirmMethod();
+    });
+  };
   //#endregion
   //#region Navigation
   let mainMenuIndex = -1;
@@ -215,14 +249,12 @@ window.addEventListener("load", () => {
         GoToSettings();
         break;
       case 1:
-        console.log(mainMenuIndex);
         GoToInformation();
         break;
       case 2:
         GoToPoints();
         break;
       case 3:
-        console.log(mainMenuIndex);
         GoToPrestigePoints();
         break;
       default:
@@ -334,6 +366,22 @@ window.addEventListener("load", () => {
       <div class="mainView">
         <div class="settingsView">
           <div class="setting">
+            <div class="settingOptions">
+              <div class="option" id="save">
+                Save
+              </div>
+              <div class="option" id="exportToClipBoard">
+                Export save to clipboard
+              </div>
+              <div class="option" id="exportToFile">
+                Export save into file
+              </div>
+              <div class="option" id="hardReset">
+                Hard Reset
+              </div>
+            </div>
+          </div>
+          <div class="setting">
             <div class="settingTitle">
               Auto Save Interval
             </div>
@@ -385,6 +433,18 @@ window.addEventListener("load", () => {
     } else {
       autoSaveDisabled.classList.add("selectedOption");
     }
+
+    document.getElementById("save").addEventListener("click", ()=>{
+      Save();
+    })
+
+    document.getElementById("hardReset").addEventListener("click", () => {
+      ShowDialogBox(
+        "Are you sure you want to reset your save file?",
+        "dialogDanger",
+        HardReset
+      );
+    });
 
     autoSave2Seconds.addEventListener("click", () => {
       clearInterval(SaveInterval);

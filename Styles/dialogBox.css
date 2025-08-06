@@ -1,0 +1,30 @@
+#dialogBox{
+    position: absolute;
+    z-index: 1000;
+    top: 40%;
+    left: 50%;
+    translate: -50% -50%;
+    font-size: xx-large;
+    height: fit-content;
+    padding: 25px;
+    border-radius: 25px;
+    width: fit-content;
+    text-align: center;
+}
+
+.dialogOptions{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    margin-top: 25px;
+}
+
+.dialogDanger{
+    background-color: red;
+}
+.dialogWarning{
+    background-color: orange;
+}
+.dialogInfo{
+    background-color: aqua;
+}
