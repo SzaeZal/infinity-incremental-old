@@ -195,6 +195,32 @@ window.addEventListener("load", () => {
     });
   };
   //#endregion
+  //#region notifications
+  let notifications = document.getElementById("notifications");
+  let notificationId = 1;
+  const RemoveNotification = (id) => {
+    document.getElementById(id).classList.remove("shown");
+    document.getElementById(id).classList.add("hidden");
+  };
+
+  const AddNotification = (type, text) => {
+    let notification = document.createElement("div");
+    notification.id = "notificationId" + notificationId;
+    notification.classList = "notification shown";
+    notification.innerHTML += `
+        <div class="notificationType">
+            ${type}
+        </div>
+        <div class="notificationText">
+            ${text}
+        </div>
+    `;
+    notifications.appendChild(notification);
+
+    setTimeout(RemoveNotification, 5000, "notificationId" + notificationId);
+    notificationId++;
+  };
+  //#endregion
   //#region Navigation
   let mainMenuIndex = -1;
   let subMenuIndex = [0, 0, 0];
@@ -207,13 +233,11 @@ window.addEventListener("load", () => {
   });
 
   information.addEventListener("click", () => {
-    console.log("here");
     mainMenuIndex = 1;
     GoToInformation();
   });
 
   points.addEventListener("click", () => {
-    console.log("here");
     mainMenuIndex = 2;
     GoToPoints();
   });
@@ -434,9 +458,9 @@ window.addEventListener("load", () => {
       autoSaveDisabled.classList.add("selectedOption");
     }
 
-    document.getElementById("save").addEventListener("click", ()=>{
+    document.getElementById("save").addEventListener("click", () => {
       Save();
-    })
+    });
 
     document.getElementById("hardReset").addEventListener("click", () => {
       ShowDialogBox(
