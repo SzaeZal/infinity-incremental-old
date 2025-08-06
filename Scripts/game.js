@@ -397,8 +397,8 @@ window.addEventListener("load", () => {
               <div class="option" id="exportToClipBoard">
                 Export save to clipboard
               </div>
-              <div class="option" id="exportToFile">
-                Export save into file
+              <div class="option" id="importSave">
+                Import save from Text
               </div>
               <div class="option" id="hardReset">
                 Hard Reset
@@ -461,6 +461,12 @@ window.addEventListener("load", () => {
     document.getElementById("save").addEventListener("click", () => {
       Save();
     });
+
+    document.getElementById("exportToClipBoard").addEventListener("click", ()=>{
+      let save=localStorage.getItem("infIncSave");
+      navigator.clipboard.writeText(save);
+      AddNotification("Successful", "Copied To Clipboard")
+    })
 
     document.getElementById("hardReset").addEventListener("click", () => {
       ShowDialogBox(

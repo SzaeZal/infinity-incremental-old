@@ -29,7 +29,7 @@
     position: relative;
     width: 160px;
     padding: 10px;
-    height: 50px;
+    min-height: 50px;
     opacity: 0;
     font-size: larger;
     animation: notificationAnimation 5s linear;
