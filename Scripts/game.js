@@ -1153,7 +1153,7 @@ window.addEventListener("load", () => {
   //#region prestige point upgrades
   const UnlockPrestigePoints = () => {
     document.getElementById("prestige").innerHTML = `
-            <div class="layerMenuItemTitle">
+            <div class="layerMenuItemTitle prestigePoints">
                 <p>Prestige</p>
             </div>`;
     document.getElementById("layerMenuItems").innerHTML += `
