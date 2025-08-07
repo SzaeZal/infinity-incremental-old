@@ -656,7 +656,20 @@ window.addEventListener("load", () => {
           </div>
       </div>
       <div class="mainView">
-        Changelog
+        <div class="changelog">
+          <div class="changelogUpdate">
+            <div class="changelogVersion">
+              V0.1 - Beginnings
+            </div>
+            <div class="changelogChanges">
+              <ul>
+                <li>
+                  So far wrote 2k lines of code
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
     `;
 
