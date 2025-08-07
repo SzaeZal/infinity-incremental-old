@@ -527,7 +527,105 @@ window.addEventListener("load", () => {
           </div>
       </div>
       <div class="mainView">
-        Normal Information
+        <div class="gameRelatedMainInfo">
+          <div class="gameTitle">
+            Infinity Incremental 
+          </div>
+          <div class="gameVersion">
+            V0.1: Beginnings
+          </div>
+          <div class="gameAuthor">
+            Made by SzaeZal
+          </div>
+        </div>
+        <div class="gameInspirations">
+          <div class="inspirationsText">
+            Inspirations
+          </div>
+          <div class="inspiration">
+            <div class="inspirationTitle">
+              Antimatter Dimensions by Hevipelle & more
+            </div>
+            <div class="inspirationAvailabilitiesMultipleDevices">
+              <div class="inspirationAvailabilities">
+                <div class="inspirationAvailabilitiesDevice">
+                  PC
+                </div>
+                <div class="inspirationLinks">
+                  <a href="https://ivark.github.io/AntimatterDimensions" target="_blank">
+                    <div class="inspirationAvailability">
+                      Website
+                    </div>
+                  </a>
+                  <a href="https://store.steampowered.com/app/1399720/Antimatter_Dimensions" target="_blank">
+                    <div class="inspirationAvailability steam">
+                      Steam
+                    </div>
+                  </a>
+                  <a href="https://galaxy.click/play/24" target="_blank">
+                    <div class="inspirationAvailability galaxy">
+                      Galaxy
+                    </div>
+                  </a>
+                </div>
+              </div>
+              <div class="inspirationAvailabilities">
+                <div class="inspirationAvailabilitiesDevice">
+                  Mobile
+                </div>
+                <div class="inspirationLinks">
+                  <a href="https://play.google.com/store/apps/details?id=kajfosz.antimatterdimensions" target="_blank">
+                    <div class="inspirationAvailability">
+                      Google Play Store
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="inspiration">
+            <div class="inspirationTitle">
+              Celestial Incremental by Icecreamdude
+            </div>
+            <div class="inspirationAvailabilitiesMultipleDevices">
+              <div class="inspirationAvailabilities">
+                <div class="inspirationAvailabilitiesDevice">
+                  PC
+                </div>
+                <div class="inspirationLinks">
+                  <a href="https://icecreamdudes.github.io/celestial_incremental" target="_blank">
+                    <div class="inspirationAvailability">
+                      Website
+                    </div>
+                  </a>
+                  <a href="https://galaxy.click/play/470" target="_blank">
+                    <div class="inspirationAvailability galaxy">
+                      Galaxy
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="inspiration updateLeak">
+            <div class="inspirationTitle">
+              [redacted] by alexis_0005
+            </div>
+            <div class="inspirationAvailabilitiesMultipleDevices">
+              <div class="inspirationAvailabilities">
+                <div class="inspirationAvailabilitiesDevice">
+                  PC and Mobile
+                </div>
+                <div class="inspirationLinks">
+                  <a href="#">
+                    <div class="inspirationAvailability roblox">
+                      Roblox
+                    </div>
+                  </a>
+                </div>
+            </div>
+          </div>
+        </div>
       </div>
     `;
 
@@ -908,7 +1006,7 @@ window.addEventListener("load", () => {
     return result;
   };
   //#endregion
-  //#region upgrades
+  //#region point upgrades
   const UpgradePointUpgrade1 = (currentAmount) => {
     playerStatsCalculated.points.upgrades.upgrade1.cost *=
       3 * Math.pow(1.5, Math.log2(currentAmount));
@@ -1003,7 +1101,8 @@ window.addEventListener("load", () => {
       ) +
       " points";
   };
-
+  //#endregion
+  //#region prestige point upgrades
   const UnlockPrestigePoints = () => {
     document.getElementById("prestige").innerHTML = `
             <div class="layerMenuItemTitle">
@@ -1030,6 +1129,6 @@ window.addEventListener("load", () => {
     subMenuIndex.push(0);
     subMenuLimits.push(1);
   };
-
+  //#endregion
   Load();
 });

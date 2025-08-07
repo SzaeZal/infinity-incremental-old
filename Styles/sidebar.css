@@ -75,6 +75,7 @@
     text-align: center;
     display: flex;
     flex-direction: row;
+    max-height: calc(100% - 228px);
 }
 #realms{
     width: 30%;
@@ -91,7 +92,7 @@
 .realmMenuItem{
     background-color: blue;
     border-radius: 5px;
-    padding: 10px 15px 10px 15px;
+    padding: 10px 15px;
     width: fit-content;
     position: relative;
     border: 5px rgb(0, 0, 200) solid;
@@ -101,6 +102,9 @@
 }
 #layers{
     width: 70%;
+    max-height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 #layerMenuItems{
     width: 174px;
