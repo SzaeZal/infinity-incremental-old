@@ -25,6 +25,7 @@
     font-size: x-large;
     text-align: center;
     vertical-align: middle;
+    cursor: pointer;
 }
 .subMenuItemInView:hover{
     border: 1px rgb(160, 160, 160) solid;
@@ -36,6 +37,7 @@
 }
 .subMenuHidden{
     opacity: 0;
+    height: 55px;
 }
 .selectedSubMenuItemInView{
     border: 1px white solid;

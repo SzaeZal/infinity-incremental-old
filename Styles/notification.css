@@ -33,14 +33,15 @@
     opacity: 0;
     font-size: larger;
     animation: notificationAnimation 5s linear;
-    background-color: red;
-    border: brown 5px solid;
     text-align: center;
 }
 .notificationType{
-    font-weight: 600;
     border-bottom: 1px solid white;
 }
 .notificationText{
-    font-size: xx-large;
+    font-size: larger;
+}
+.notificationSuccess{
+    background-color: green;
+    border: rgb(0, 100, 0) 5px solid;
 }

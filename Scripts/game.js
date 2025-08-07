@@ -109,6 +109,7 @@ window.addEventListener("load", () => {
       for (let i = 1; i <= player.stats.points.upgrades.upgrade3Amount; i++) {
         UpgradePointUpgrade3(i);
       }
+      playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.currentEffect=1;
       for (let i = 1; i <= player.stats.points.upgrades.upgrade1Amount; i++) {
         UpgradePointUpgrade1(i);
       }
@@ -203,10 +204,10 @@ window.addEventListener("load", () => {
     document.getElementById(id).classList.add("hidden");
   };
 
-  const AddNotification = (type, text) => {
+  const AddNotification = (type, text, notificationType) => {
     let notification = document.createElement("div");
     notification.id = "notificationId" + notificationId;
-    notification.classList = "notification shown";
+    notification.classList = "notification shown " + notificationType;
     notification.innerHTML += `
         <div class="notificationType">
             ${type}
@@ -305,10 +306,18 @@ window.addEventListener("load", () => {
     view.innerHTML = `
       <div id="subMenuInView">
           <div class="subMenuItemInView selectedSubMenuItemInView">
-              UI Settings
+              ${
+                player.options.ui.subMenuPosition == "Hidden"
+                  ? ""
+                  : "UI Settings"
+              }
           </div>
           <div class="subMenuItemInView" id="saveOptionsMenuItemInView">
-              Save Settings
+              ${
+                player.options.ui.subMenuPosition == "Hidden"
+                  ? ""
+                  : "Save Settings"
+              }
           </div>
       </div>
       <div class="mainView">
@@ -380,11 +389,19 @@ window.addEventListener("load", () => {
   function GoToSaveSettings() {
     view.innerHTML = `
       <div id="subMenuInView">
-          <div class="subMenuItemInView" id="UIOptionsMenuItemInView">
-              UI Settings
+          <div class="subMenuItemInView" id="UIOptionsMenuItemInView"> 
+              ${
+                player.options.ui.subMenuPosition == "Hidden"
+                  ? ""
+                  : "UI Settings"
+              }
           </div>
           <div class="subMenuItemInView selectedSubMenuItemInView" >
-              Save Settings
+              ${
+                player.options.ui.subMenuPosition == "Hidden"
+                  ? ""
+                  : "Save Settings"
+              }
           </div>
       </div>
       <div class="mainView">
@@ -462,11 +479,17 @@ window.addEventListener("load", () => {
       Save();
     });
 
-    document.getElementById("exportToClipBoard").addEventListener("click", ()=>{
-      let save=localStorage.getItem("infIncSave");
-      navigator.clipboard.writeText(save);
-      AddNotification("Successful", "Copied To Clipboard")
-    })
+    document
+      .getElementById("exportToClipBoard")
+      .addEventListener("click", () => {
+        let save = localStorage.getItem("infIncSave");
+        navigator.clipboard.writeText(save);
+        AddNotification(
+          "Successful",
+          "Copied To Clipboard",
+          "notificationSuccess"
+        );
+      });
 
     document.getElementById("hardReset").addEventListener("click", () => {
       ShowDialogBox(
@@ -520,10 +543,16 @@ window.addEventListener("load", () => {
     view.innerHTML = `
       <div id="subMenuInView">
           <div class="subMenuItemInView selectedSubMenuItemInView" >
-              Information
+              ${
+                player.options.ui.subMenuPosition == "Hidden"
+                  ? ""
+                  : "Information"
+              }
           </div>
           <div class="subMenuItemInView" id="changelogMenuItemInView">
-              Changelog
+              ${
+                player.options.ui.subMenuPosition == "Hidden" ? "" : "Changelog"
+              }
           </div>
       </div>
       <div class="mainView">
@@ -649,10 +678,16 @@ window.addEventListener("load", () => {
     view.innerHTML = `
       <div id="subMenuInView">
           <div class="subMenuItemInView" id="normalInformationMenuItemInView">
-              Information
+              ${
+                player.options.ui.subMenuPosition == "Hidden"
+                  ? ""
+                  : "Information"
+              }
           </div>
           <div class="subMenuItemInView selectedSubMenuItemInView" >
-              Changelog
+              ${
+                player.options.ui.subMenuPosition == "Hidden" ? "" : "Changelog"
+              }
           </div>
       </div>
       <div class="mainView">
@@ -688,7 +723,7 @@ window.addEventListener("load", () => {
     view.innerHTML = `
       <div id="subMenuInView">
           <div class="subMenuItemInView selectedSubMenuItemInView">
-              Upgrades
+            ${player.options.ui.subMenuPosition == "Hidden" ? "" : "Upgrades"}
           </div>
       </div>
       <div class="mainView">
@@ -901,10 +936,10 @@ window.addEventListener("load", () => {
     view.innerHTML = `
       <div id="subMenuInView">
           <div class="subMenuItemInView selectedSubMenuItemInView">
-              Upgrades
+            ${player.options.ui.subMenuPosition == "Hidden" ? "" : "Upgrades"}
           </div>
           <div class="subMenuItemInView" id="prestigePointsMilestonesSubMenu">
-              Milestones
+            ${player.options.ui.subMenuPosition == "Hidden" ? "" : "Milestones"}
           </div>
       </div>
       <div class="mainView">
@@ -935,10 +970,10 @@ window.addEventListener("load", () => {
     view.innerHTML = `
       <div id="subMenuInView">
           <div class="subMenuItemInView" id="prestigePointsUpgradesSubMenu">
-              Upgrades
+            ${player.options.ui.subMenuPosition == "Hidden" ? "" : "Upgrades"}
           </div>
           <div class="subMenuItemInView selectedSubMenuItemInView" >
-              Milestones
+            ${player.options.ui.subMenuPosition == "Hidden" ? "" : "Milestones"}
           </div>
       </div>
       <div class="mainView">
@@ -1129,7 +1164,6 @@ window.addEventListener("load", () => {
         </div>`;
 
     document.getElementById("points").addEventListener("click", () => {
-      console.log("here");
       mainMenuIndex = 2;
       GoToPoints();
     });
