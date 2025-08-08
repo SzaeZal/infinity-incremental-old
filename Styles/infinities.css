@@ -1,0 +1,22 @@
+#InfinitiesMilestones{
+    max-width: 80%;
+    margin: auto;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+.lockedInfinityMilestone{
+    background-color: rgba(150,150,150, 0.5);
+    border: rgba(150,150,150, 0.25) 5px solid;
+}
+.milestone{
+    min-width: 100%;
+    padding: 5px;
+    text-align: center;
+}
+.info{
+    font-size: larger;
+    font-weight: bold;
+    max-width: 80%;
+    margin: auto;
+    text-align: center;
+}

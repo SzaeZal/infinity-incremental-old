@@ -45,3 +45,11 @@
     background-color: green;
     border: rgb(0, 100, 0) 5px solid;
 }
+.notificationInfinity{
+    background-color: gold;
+    border: goldenrod 5px solid;
+}
+.notificationPrestigeMilestone{
+    background-color: blue;
+    border: darkblue 5px solid;
+}

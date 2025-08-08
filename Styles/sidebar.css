@@ -38,7 +38,7 @@
     text-wrap: wrap;
     border-bottom: 1px white solid;
 }
-#infinities{
+#infinitiesText{
     padding: 10px;
 }
 #misc-menuItems{
@@ -51,6 +51,7 @@
     flex-direction: column;
     cursor: pointer;
 }
+
 .menuTitle{
     text-align: center;
     font-size: large;
@@ -64,7 +65,7 @@
     padding: 15px;
     border: 1px rgb(78, 78, 78) solid;
 }
-.menuItemTitle:hover, .subMenuItem:hover, .layerMenuItemTitle:hover{
+.menuItemTitle:hover, .layerMenuItemTitle:hover{
     background-color: rgb(100, 100, 100);
 }
 .main-menu{
@@ -121,6 +122,13 @@
     height: 28px;
     padding: 15px;
     border: 1px rgb(78, 78, 78) solid;
+}
+#options>.menuItemTitle, #information>.menuItemTitle, #infinities>.menuItemTitle{
+    max-height: 30px;
+    padding: 5px;
+}
+#infinities{
+    padding: 0;
 }
 .hidden{
     display: none;

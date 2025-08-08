@@ -2,6 +2,9 @@
 window.addEventListener("load", () => {
   let player = {
     stats: {
+      infinityMilestones: {
+        pointInfinity: false,
+      },
       points: {
         current: 0,
         upgrades: {
@@ -31,6 +34,10 @@ window.addEventListener("load", () => {
     },
   };
   let playerStatsCalculated = {
+    infinities: {
+      unique: 0,
+      total: 0,
+    },
     points: {
       gain: {
         base: 1,
@@ -109,7 +116,12 @@ window.addEventListener("load", () => {
   const Load = () => {
     let playerJson = DecodePartialJwt();
     if (playerJson != null) {
-      player = Object.assign(player, JSON.parse(playerJson));
+      let playerParsed = JSON.parse(playerJson);
+      for (let objectKey in playerParsed) {
+        if (objectKey in player) {
+          player[objectKey] = playerParsed[objectKey];
+        }
+      }
       for (let i = 1; i <= player.stats.points.upgrades.upgrade3Amount; i++) {
         UpgradePointUpgrade3(i);
       }
@@ -221,8 +233,8 @@ window.addEventListener("load", () => {
   //#endregion
   //#region Navigation
   let mainMenuIndex = -1;
-  let subMenuIndex = [0, 0, 0];
-  let subMenuLimits = [1, 1, 0];
+  let subMenuIndex = [0, 0, 0, 0];
+  let subMenuLimits = [1, 1, 0, 0];
   let view = document.getElementById("view");
 
   options.addEventListener("click", () => {
@@ -235,8 +247,13 @@ window.addEventListener("load", () => {
     GoToInformation();
   });
 
-  points.addEventListener("click", () => {
+  document.getElementById("infinities").addEventListener("click", () => {
     mainMenuIndex = 2;
+    GoToInfinities();
+  });
+
+  points.addEventListener("click", () => {
+    mainMenuIndex = 3;
     GoToPoints();
   });
 
@@ -274,9 +291,12 @@ window.addEventListener("load", () => {
         GoToInformation();
         break;
       case 2:
-        GoToPoints();
+        GoToInfinities();
         break;
       case 3:
+        GoToPoints();
+        break;
+      case 4:
         GoToPrestigePoints();
         break;
       default:
@@ -715,6 +735,36 @@ window.addEventListener("load", () => {
     }
   }
   //#endregion
+  //#region Infinities
+  function GoToInfinities() {
+    view.innerHTML = `
+      <div id="subMenuInView">
+          <div class="subMenuItemInView selectedSubMenuItemInView" >
+              ${
+                player.options.ui.subMenuPosition == "Hidden"
+                  ? ""
+                  : "Milestones"
+              }
+          </div>
+      </div>
+      <div class="mainView">
+        <div id="InfinitiesMilestones">
+          <div class="milestone ${
+            player.stats.infinityMilestones.pointInfinity == true
+              ? "pointInfinityMilestone"
+              : "lockedInfinityMilestone"
+          }">
+            <p class="milestoneReq">
+              Infinite Points
+            </p>
+            <p class="milestoneEffect">???</p>
+          </div>
+        </div>
+        <p class="info">These are the most important milestones in the game. Every single one of these are permanent and will provide boosts to layers below them</p>
+      </div>
+    `;
+  }
+  //#endregion
   //#region Points
   function GoToPoints() {
     view.innerHTML = `
@@ -925,7 +975,7 @@ window.addEventListener("load", () => {
   //#endregion
   //#region Prestige Points
   function GoToPrestigePoints() {
-    switch (subMenuIndex[3]) {
+    switch (subMenuIndex[4]) {
       case 0:
         GoToPrestigePointsUpgrades();
         break;
@@ -1018,7 +1068,7 @@ window.addEventListener("load", () => {
       document
         .getElementById("prestigePointsMilestonesSubMenu")
         .addEventListener("click", () => {
-          subMenuIndex[3] = 1;
+          subMenuIndex[4] = 1;
           GoToPrestigePointsMilestones();
         });
     }
@@ -1094,7 +1144,7 @@ window.addEventListener("load", () => {
       document
         .getElementById("prestigePointsUpgradesSubMenu")
         .addEventListener("click", () => {
-          subMenuIndex[3] = 0;
+          subMenuIndex[4] = 0;
           GoToPrestigePointsUpgrades();
         });
     }
@@ -1102,6 +1152,9 @@ window.addEventListener("load", () => {
   //#endregion
   //#region gain
   let gain = setInterval(() => {
+    document.getElementById(
+      "infinitiesText"
+    ).innerText = `You have ${playerStatsCalculated.infinities.unique} unique infinities (${playerStatsCalculated.infinities.total} total)`;
     if (player.stats.points.current != Infinity) {
       player.stats.points.current +=
         Math.pow(
@@ -1112,7 +1165,7 @@ window.addEventListener("load", () => {
             playerStatsCalculated.points.gain.Mult,
           playerStatsCalculated.points.gain.Pow
         ) / 40;
-      if (mainMenuIndex == 2) {
+      if (mainMenuIndex == 3) {
         currenyDisplay.innerHTML = `${FormatCurrency(
           player.stats.points.current
         )} points <br>
@@ -1142,7 +1195,7 @@ window.addEventListener("load", () => {
           playerStatsCalculated.prestigePoints.gain.passivePercent) /
         100;
       CalculatePrestigePointBoost();
-      if (mainMenuIndex == 3) {
+      if (mainMenuIndex == 4) {
         currenyDisplay.innerHTML = `
         You have ${FormatCurrency(
           player.stats.prestigePoints.current
@@ -1150,7 +1203,7 @@ window.addEventListener("load", () => {
           that multiply your points by x${FormatCurrency(
             playerStatsCalculated.prestigePoints.effectToPoints
           )}`;
-        if (subMenuIndex[3] == 0) {
+        if (subMenuIndex[4] == 0) {
           UpdatePrestigeDisplays();
         }
       }
@@ -1306,12 +1359,12 @@ window.addEventListener("load", () => {
         </div>`;
 
     document.getElementById("points").addEventListener("click", () => {
-      mainMenuIndex = 2;
+      mainMenuIndex = 3;
       GoToPoints();
     });
 
     document.getElementById("prestige").addEventListener("click", () => {
-      mainMenuIndex = 3;
+      mainMenuIndex = 4;
       GoToPrestigePoints();
     });
 
@@ -1358,14 +1411,14 @@ window.addEventListener("load", () => {
       player.stats.prestigePoints.current >= 1 &&
       player.stats.prestigePoints.milestones.milestone1Unlocked == false
     ) {
-      AddNotification("Milestone", "1 PP", "prestigeMilestone");
+      AddNotification("Milestone", "1 PP", "notificationPrestigeMilestone");
       player.stats.prestigePoints.milestones.milestone1Unlocked = true;
     }
     if (
       player.stats.prestigePoints.current >= 6 &&
       player.stats.prestigePoints.milestones.milestone2Unlocked != true
     ) {
-      AddNotification("Milestone", "6 PP", "prestigeMilestone");
+      AddNotification("Milestone", "6 PP", "notificationPrestigeMilestone");
       player.stats.prestigePoints.milestones.milestone2Unlocked = true;
     }
   };

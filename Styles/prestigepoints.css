@@ -7,13 +7,6 @@
 .prestigePointsText {
   color: rgb(0, 100, 255);
 }
-#prestogeMilestones {
-  display: flex;
-  flex-direction: column;
-  max-width: 80%;
-  margin: auto;
-  margin-top: 50px;
-}
 .lockedprestigeMilestone {
   background-color: rgb(50, 50, 50);
   border: rgb(40, 40, 40) 5px solid;
