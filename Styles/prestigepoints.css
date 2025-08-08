@@ -1,38 +1,65 @@
-.prestigePointsBackground{
-    background-color: rgba(0, 100, 255, 0.25);
+.prestigePointsBackground {
+  background-color: rgba(0, 100, 255, 0.25);
 }
-.prestigePointsBackground:hover{
-    background-color: rgba(0, 100, 255, 0.5);
+.prestigePointsBackground:hover {
+  background-color: rgba(0, 100, 255, 0.5);
 }
-.prestigePointsText{
-    color: rgb(0, 100, 255);
+.prestigePointsText {
+  color: rgb(0, 100, 255);
 }
-.prestigeMilestone{
-    background-color: rgb(0, 100, 255);
-    border: rgba(0, 100, 255, 0.5) 5px solid;
+#prestogeMilestones {
+  display: flex;
+  flex-direction: column;
+  max-width: 80%;
+  margin: auto;
+  margin-top: 50px;
 }
-.resetAmount{
-    font-size: x-large;
+.lockedprestigeMilestone {
+  background-color: rgb(50, 50, 50);
+  border: rgb(40, 40, 40) 5px solid;
+  max-width: 100%;
+  text-align: center;
+  padding: 5px;
+}
+.unlockedprestigeMilestone {
+  background-color: rgb(0, 100, 255);
+  border: rgba(0, 150, 255, 0.5) 5px solid;
+  max-width: 100%;
+  text-align: center; 
+  padding: 5px;
+}
+.milestoneReq{
+    font-weight: bold;
+    font-size: larger;
+    border-bottom: 1px gray solid;
     margin-bottom: 5px;
+    padding-bottom: 5px;
 }
-#prestigeResetButton{
-    text-align: center;
-    max-width: fit-content;
-    padding: 20px;
-    margin: auto;
-    border-radius: 10px;
+.milestoneEffect{
+    font-size: large;
 }
-.cantReset{
-    background-color: rgb(50,50,50);
-    border: rgb(40, 40,40) 5px solid;
+.resetAmount {
+  font-size: x-large;
+  margin-bottom: 5px;
 }
-.cantReset:hover{
-    background-color: rgb(40,40,40);
+#prestigeResetButton {
+  text-align: center;
+  max-width: fit-content;
+  padding: 20px;
+  margin: auto;
+  border-radius: 10px;
 }
-.canResetPrestige{
-    background-color: rgb(0, 75, 255);
-    border: rgba(0, 50, 255, 0.5) 5px solid;
+.cantReset {
+  background-color: rgb(50, 50, 50);
+  border: rgb(40, 40, 40) 5px solid;
 }
-.canResetPrestige:hover{
-    background-color: rgba(0, 75, 255, 0.75);
+.cantReset:hover {
+  background-color: rgb(40, 40, 40);
+}
+.canResetPrestige {
+  background-color: rgb(0, 75, 255);
+  border: rgba(0, 50, 255, 0.5) 5px solid;
+}
+.canResetPrestige:hover {
+  background-color: rgba(0, 75, 255, 0.75);
 }

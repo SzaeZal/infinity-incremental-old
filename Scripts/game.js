@@ -16,6 +16,8 @@ window.addEventListener("load", () => {
         upgrades: {},
         milestones: {
           milestone1Unlocked: false,
+          milestone2Unlocked: false,
+          milestone3Unlocked: false,
         },
       },
     },
@@ -107,7 +109,7 @@ window.addEventListener("load", () => {
   const Load = () => {
     let playerJson = DecodePartialJwt();
     if (playerJson != null) {
-      player = JSON.parse(playerJson);
+      player = Object.assign(player, JSON.parse(playerJson));
       for (let i = 1; i <= player.stats.points.upgrades.upgrade3Amount; i++) {
         UpgradePointUpgrade3(i);
       }
@@ -1007,15 +1009,7 @@ window.addEventListener("load", () => {
     document
       .getElementById("prestigeResetButton")
       .addEventListener("click", () => {
-        if (
-          Math.floor(
-            Math.pow(
-              Math.floor(Math.pow(player.stats.points.current / 1e4, 0.5)) *
-                playerStatsCalculated.prestigePoints.gain.Mult,
-              playerStatsCalculated.prestigePoints.gain.Pow
-            )
-          ) >= 1
-        ) {
+        if (player.stats.points.current >= 1e4) {
           PrestigeReset();
         }
       });
@@ -1048,6 +1042,44 @@ window.addEventListener("load", () => {
           that multiply your points by x${FormatCurrency(
             playerStatsCalculated.prestigePoints.effectToPoints
           )}
+        </div>
+        <div id="prestigeMilestones">
+          <div class="${
+            player.stats.prestigePoints.milestones.milestone1Unlocked == true
+              ? "unlockedprestigeMilestone"
+              : "lockedprestigeMilestone"
+          }">
+            <p class="milestoneReq">1 Prestige Point</p>
+            <p class="milestoneEffect">Unlock a 3rd point upgrade</p>
+          </div>
+          ${
+            player.stats.prestigePoints.milestones.milestone1Unlocked == true
+              ? `
+            <div class="${
+              player.stats.prestigePoints.milestones.milestone2Unlocked == true
+                ? "unlockedprestigeMilestone"
+                : "lockedprestigeMilestone"
+            }">
+            <p class="milestoneReq">6 Prestige Points</p>
+            <p class="milestoneEffect">Unlock the 1st row of prestige point upgrades</p>
+          </div>
+            `
+              : ""
+          }
+          ${
+            player.stats.prestigePoints.milestones.milestone2Unlocked == true
+              ? `
+            <div class="${
+              player.stats.prestigePoints.milestones.milestone3Unlocked == true
+                ? "unlockedprestigeMilestone"
+                : "lockedprestigeMilestone"
+            }">
+            <p class="milestoneReq">?? Prestige Points</p>
+            <p class="milestoneEffect">Keep the 2nd point upgrade on prestige resets</p>
+          </div>
+            `
+              : ""
+          }
         </div>
       </div>
       `;
@@ -1329,6 +1361,13 @@ window.addEventListener("load", () => {
       AddNotification("Milestone", "1 PP", "prestigeMilestone");
       player.stats.prestigePoints.milestones.milestone1Unlocked = true;
     }
+    if (
+      player.stats.prestigePoints.current >= 6 &&
+      player.stats.prestigePoints.milestones.milestone2Unlocked != true
+    ) {
+      AddNotification("Milestone", "6 PP", "prestigeMilestone");
+      player.stats.prestigePoints.milestones.milestone2Unlocked = true;
+    }
   };
 
   const UpdatePrestigeDisplays = () => {
@@ -1370,20 +1409,14 @@ window.addEventListener("load", () => {
               : ""
           }`;
 
-    if (
-      Math.floor(
-        Math.pow(
-          Math.floor(Math.pow(player.stats.points.current / 1e4, 0.5)) *
-            playerStatsCalculated.prestigePoints.gain.Mult,
-          playerStatsCalculated.prestigePoints.gain.Pow
-        )
-      ) >= 1
-    ) {
+    if (player.stats.points.current >= 1e4) {
       document
         .getElementById("prestigeResetButton")
         .classList.add("canResetPrestige");
     } else {
-      document.getElementById("prestigeResetButton").classList.add("cantReset");
+      document
+        .getElementById("prestigeResetButton")
+        .classList.remove("canResetPrestige");
     }
   };
   //#endregion
