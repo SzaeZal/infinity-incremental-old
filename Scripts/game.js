@@ -1241,7 +1241,7 @@ window.addEventListener("load", () => {
             playerStatsCalculated.points.gain.Add) *
             playerStatsCalculated.points.gain.Mult,
           playerStatsCalculated.points.gain.Pow
-        ) / 1;
+        ) / 40;
       if (mainMenuIndex == 3) {
         currenyDisplay.innerHTML = `${FormatCurrency(
           player.stats.points.current
