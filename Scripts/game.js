@@ -11,11 +11,12 @@ window.addEventListener("load", () => {
           upgrade1Amount: 0,
           upgrade2Amount: 0,
           upgrade3Amount: 0,
+          upgrade4Amount: 0,
         },
       },
       prestigePoints: {
         unlocked: false,
-        current: 0,
+        current: 0.0,
         upgrades: {},
         milestones: {
           milestone1Unlocked: false,
@@ -64,6 +65,13 @@ window.addEventListener("load", () => {
         },
         upgrade3: {
           cost: 1000,
+          effectForPrestigePoints: {
+            currentEffect: 1,
+            effectBase: 1.5,
+          },
+        },
+        upgrade4: {
+          cost: 5000,
           effectForPoints: {
             currentEffect: 0,
             effectBase: 0.01,
@@ -117,13 +125,10 @@ window.addEventListener("load", () => {
     let playerJson = DecodePartialJwt();
     if (playerJson != null) {
       let playerParsed = JSON.parse(playerJson);
-      for (let objectKey in playerParsed) {
-        if (objectKey in player) {
-          player[objectKey] = playerParsed[objectKey];
-        }
-      }
-      for (let i = 1; i <= player.stats.points.upgrades.upgrade3Amount; i++) {
-        UpgradePointUpgrade3(i);
+      player = Object.assign({}, player, playerParsed);
+      console.log(player);
+      for (let i = 1; i <= player.stats.points.upgrades.upgrade4Amount; i++) {
+        UpgradePointUpgrade4(i);
       }
       playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.currentEffect = 1;
       for (let i = 1; i <= player.stats.points.upgrades.upgrade1Amount; i++) {
@@ -131,6 +136,9 @@ window.addEventListener("load", () => {
       }
       for (let i = 1; i <= player.stats.points.upgrades.upgrade2Amount; i++) {
         UpgradePointUpgrade2(i);
+      }
+      for (let i = 1; i <= player.stats.points.upgrades.upgrade3Amount; i++) {
+        UpgradePointUpgrade3(i);
       }
 
       if (player.stats.prestigePoints.unlocked == true) {
@@ -145,6 +153,8 @@ window.addEventListener("load", () => {
       }
 
       CalculatePlayerPointGainBoosts();
+      CalculatePlayerPrestigePointGainBoosts();
+      CalculatePrestigePointBoost();
     }
   };
 
@@ -838,20 +848,20 @@ window.addEventListener("load", () => {
               player.stats.prestigePoints.milestones.milestone1Unlocked == true
                 ? `<div class="pointUpgrade" id="pointUpgrade3">                            
                 <div id="pointUpgrade3Limit">
-                  ${player.stats.points.upgrades.upgrade3Amount} / 50
+                  ${player.stats.points.upgrades.upgrade3Amount} / 100
                 </div>
                 <div class="upgradeText">
                     <div class="UpgradeTitle">
                         Upgrade 3
                     </div>
                     <div class="upgradeDescription" >
-                        Add +0.01 to Upgrade 1 base
+                        Multiplies your Prestige Point gain by 1.5
                     </div>
                     <div id="pointUpgrade3Effect">
-                        Effect: +${FormatCurrency(
+                        Effect: x${FormatCurrency(
                           playerStatsCalculated.points.upgrades.upgrade3
-                            .effectForPoints.currentEffect
-                        )} to Upgrade 1 base
+                            .effectForPrestigePoints.currentEffect
+                        )} Prestige Points
                     </div>
                     <div id="pointUpgrade3Cost">
                         Cost: ${FormatCurrency(
@@ -862,6 +872,38 @@ window.addEventListener("load", () => {
                 <div class="buyUpgrade">
                   <div class="buyUpgradeItem buyOne" id="upgrade3BuyOne">Buy 1</div>
                   <div class="buyUpgradeItem buyMax" id="upgrade3BuyMax">Buy Max</div>
+                </div>
+            </div>`
+                : ""
+            }
+            ${
+              player.stats.prestigePoints.milestones.milestone3Unlocked == true
+                ? `<div class="pointUpgrade" id="pointUpgrade4">                            
+                <div id="pointUpgrade4Limit">
+                  ${player.stats.points.upgrades.upgrade4Amount} / 50
+                </div>
+                <div class="upgradeText">
+                    <div class="UpgradeTitle">
+                        Upgrade 3
+                    </div>
+                    <div class="upgradeDescription" >
+                        Add +0.01 to Upgrade 1 base
+                    </div>
+                    <div id="pointUpgrade3Effect">
+                        Effect: +${FormatCurrency(
+                          playerStatsCalculated.points.upgrades.upgrade4
+                            .effectForPoints.currentEffect
+                        )} to Upgrade 1 base
+                    </div>
+                    <div id="pointUpgrade3Cost">
+                        Cost: ${FormatCurrency(
+                          playerStatsCalculated.points.upgrades.upgrade4.cost
+                        )} points
+                    </div>
+                </div>
+                <div class="buyUpgrade">
+                  <div class="buyUpgradeItem buyOne" id="upgrade4BuyOne">Buy 1</div>
+                  <div class="buyUpgradeItem buyMax" id="upgrade4BuyMax">Buy Max</div>
                 </div>
             </div>`
                 : ""
@@ -943,7 +985,7 @@ window.addEventListener("load", () => {
           if (
             player.stats.points.current >=
               playerStatsCalculated.points.upgrades.upgrade3.cost &&
-            player.stats.points.upgrades.upgrade2Amount < 50
+            player.stats.points.upgrades.upgrade3Amount < 100
           ) {
             player.stats.points.current -=
               playerStatsCalculated.points.upgrades.upgrade3.cost;
@@ -960,15 +1002,50 @@ window.addEventListener("load", () => {
           while (
             player.stats.points.current >=
               playerStatsCalculated.points.upgrades.upgrade3.cost &&
-            player.stats.points.upgrades.upgrade2Amount < 50
+            player.stats.points.upgrades.upgrade3Amount < 100
           ) {
             player.stats.points.current -=
-              playerStatsCalculated.points.upgrades.upgrade2.cost;
+              playerStatsCalculated.points.upgrades.upgrade3.cost;
             player.stats.points.upgrades.upgrade3Amount++;
             UpgradePointUpgrade3(player.stats.points.upgrades.upgrade3Amount);
           }
           CalculatePlayerPointGainBoosts();
           UpdatePointUpgrade3Displays();
+        });
+    }
+    if (player.stats.prestigePoints.milestones.milestone3Unlocked == true) {
+      document
+        .getElementById("upgrade4BuyOne")
+        .addEventListener("click", () => {
+          if (
+            player.stats.points.current >=
+              playerStatsCalculated.points.upgrades.upgrade4.cost &&
+            player.stats.points.upgrades.upgrade4Amount < 100
+          ) {
+            player.stats.points.current -=
+              playerStatsCalculated.points.upgrades.upgrade4.cost;
+            player.stats.points.upgrades.upgrade4Amount++;
+            UpgradePointUpgrade4(player.stats.points.upgrades.upgrade4Amount);
+            CalculatePlayerPointGainBoosts();
+            UpdatePointUpgrade4Displays();
+          }
+        });
+
+      document
+        .getElementById("upgrade4BuyMax")
+        .addEventListener("click", () => {
+          while (
+            player.stats.points.current >=
+              playerStatsCalculated.points.upgrades.upgrade4.cost &&
+            player.stats.points.upgrades.upgrade4Amount < 100
+          ) {
+            player.stats.points.current -=
+              playerStatsCalculated.points.upgrades.upgrade4.cost;
+            player.stats.points.upgrades.upgrade4Amount++;
+            UpgradePointUpgrade4(player.stats.points.upgrades.upgrade4Amount);
+          }
+          CalculatePlayerPointGainBoosts();
+          UpdatePointUpgrade4Displays();
         });
     }
   }
@@ -1164,7 +1241,7 @@ window.addEventListener("load", () => {
             playerStatsCalculated.points.gain.Add) *
             playerStatsCalculated.points.gain.Mult,
           playerStatsCalculated.points.gain.Pow
-        ) / 40;
+        ) / 1;
       if (mainMenuIndex == 3) {
         currenyDisplay.innerHTML = `${FormatCurrency(
           player.stats.points.current
@@ -1248,6 +1325,11 @@ window.addEventListener("load", () => {
       playerStatsCalculated.prestigePoints.effectToPoints;
   };
 
+  const CalculatePlayerPrestigePointGainBoosts = () => {
+    playerStatsCalculated.prestigePoints.gain.Mult =
+      playerStatsCalculated.points.upgrades.upgrade3.effectForPrestigePoints.currentEffect;
+  };
+
   //#endregion
   //#region point upgrades
   const UpgradePointUpgrade1 = (currentAmount) => {
@@ -1269,14 +1351,23 @@ window.addEventListener("load", () => {
   const UpgradePointUpgrade3 = (currentAmount) => {
     playerStatsCalculated.points.upgrades.upgrade3.cost *= Math.pow(
       2,
+      Math.floor(Math.log2(currentAmount))
+    );
+    playerStatsCalculated.points.upgrades.upgrade3.effectForPrestigePoints.currentEffect *=
+      playerStatsCalculated.points.upgrades.upgrade3.effectForPrestigePoints.effectBase;
+  };
+
+  const UpgradePointUpgrade4 = (currentAmount) => {
+    playerStatsCalculated.points.upgrades.upgrade4.cost *= Math.pow(
+      2,
       currentAmount
     );
-    playerStatsCalculated.points.upgrades.upgrade3.effectForPoints.currentEffect +=
-      playerStatsCalculated.points.upgrades.upgrade3.effectForPoints.effectBase;
+    playerStatsCalculated.points.upgrades.upgrade4.effectForPoints.currentEffect +=
+      playerStatsCalculated.points.upgrades.upgrade4.effectForPoints.effectBase;
 
     playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.effectBase =
       2 +
-      playerStatsCalculated.points.upgrades.upgrade3.effectForPoints
+      playerStatsCalculated.points.upgrades.upgrade4.effectForPoints
         .currentEffect;
 
     playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.currentEffect =
@@ -1322,18 +1413,37 @@ window.addEventListener("load", () => {
 
   const UpdatePointUpgrade3Displays = () => {
     document.getElementById("pointUpgrade3Limit").innerHTML =
-      player.stats.points.upgrades.upgrade3Amount + " / 50";
+      player.stats.points.upgrades.upgrade3Amount + " / 100";
 
     document.getElementById("pointUpgrade3Effect").innerHTML =
-      "Effect: +" +
+      "Effect: x" +
       FormatCurrency(
-        playerStatsCalculated.points.upgrades.upgrade3.effectForPoints
+        playerStatsCalculated.points.upgrades.upgrade3.effectForPrestigePoints
           .currentEffect
       ) +
-      " to Upgrade 1 base";
+      " Prestige Points";
     document.getElementById("pointUpgrade3Cost").innerHTML =
       "Cost: " +
       FormatCurrency(playerStatsCalculated.points.upgrades.upgrade3.cost) +
+      " points";
+
+    CalculatePlayerPrestigePointGainBoosts();
+  };
+
+  const UpdatePointUpgrade4Displays = () => {
+    document.getElementById("pointUpgrade4Limit").innerHTML =
+      player.stats.points.upgrades.upgrade4Amount + " / 50";
+
+    document.getElementById("pointUpgrade4Effect").innerHTML =
+      "Effect: +" +
+      FormatCurrency(
+        playerStatsCalculated.points.upgrades.upgrade4.effectForPoints
+          .currentEffect
+      ) +
+      " to Upgrade 1 base";
+    document.getElementById("pointUpgrade4Cost").innerHTML =
+      "Cost: " +
+      FormatCurrency(playerStatsCalculated.points.upgrades.upgrade4.cost) +
       " points";
 
     document.getElementById("pointUpgrade1Effect").innerHTML =
@@ -1396,8 +1506,10 @@ window.addEventListener("load", () => {
     playerStatsCalculated.points.upgrades.upgrade2.effectForPoints.currentEffect = 1;
     player.stats.points.upgrades.upgrade3Amount = 0;
     playerStatsCalculated.points.upgrades.upgrade3.cost = 1000;
-    playerStatsCalculated.points.upgrades.upgrade3.effectForPoints
-      .currentEffect;
+    playerStatsCalculated.points.upgrades.upgrade3.effectForPrestigePoints.currentEffect = 1;
+    player.stats.points.upgrades.upgrade4Amount = 0;
+    playerStatsCalculated.points.upgrades.upgrade4.cost = 5000;
+    playerStatsCalculated.points.upgrades.upgrade4.effectForPoints.currentEffect = 0;
     CalculatePlayerPointGainBoosts();
   };
 

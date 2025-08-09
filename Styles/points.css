@@ -3,6 +3,7 @@
   flex-direction: row;
   flex-wrap: wrap;
   justify-content: space-evenly;
+  align-items: center;
   gap: 50px;
 }
 .pointUpgrade {
@@ -13,6 +14,8 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  max-width: 300px;
+  max-height: fit-content;
   gap: 10px;
   border: 5px rgb(65, 65, 65) solid;
 }

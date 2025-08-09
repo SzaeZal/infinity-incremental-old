@@ -2,7 +2,6 @@
     position: absolute;
     left: calc(100% - 250px);
     top: 10%;
-    z-index: 999;
     height: 90%;
     width: 200px;
     display: flex;
@@ -27,6 +26,7 @@
 }
 .notification{
     position: relative;
+    z-index: 999;
     width: 160px;
     padding: 10px;
     min-height: 50px;

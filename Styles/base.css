@@ -1,6 +1,7 @@
 *{
     margin: 0;
     padding: 0;
+    user-select: none
 }
 .theme-dark{
     background-color: rgb(32, 32, 32);
