@@ -17,7 +17,23 @@ window.addEventListener("load", () => {
       prestigePoints: {
         unlocked: false,
         current: 0.0,
-        upgrades: {},
+        upgrades: {
+          upgrade11: {
+            bought: false,
+          },
+          upgrade12: {
+            bought: false,
+          },
+          upgrade13: {
+            bought: false,
+          },
+          upgrade14: {
+            bought: false,
+          },
+          upgrade15: {
+            bought: false,
+          },
+        },
         milestones: {
           milestone1Unlocked: false,
           milestone2Unlocked: false,
@@ -85,8 +101,24 @@ window.addEventListener("load", () => {
         Pow: 1,
         passivePercent: 0,
       },
-      effectToPoints: 1,
-      upgrades: {},
+      effectForPoints: 1,
+      upgrades: {
+        upgrade11: {
+          effectForPoints: 1,
+        },
+        upgrade12: {
+          effectForPrestigePoints: 1,
+        },
+        upgrade13: {
+          effectForPoints: 1,
+        },
+        upgrade14: {
+          effectForPrestigePoints: 1,
+        },
+        upgrade15: {
+          effectForPoints: 1,
+        },
+      },
       milestones: {},
     },
   };
@@ -126,7 +158,6 @@ window.addEventListener("load", () => {
     if (playerJson != null) {
       let playerParsed = JSON.parse(playerJson);
       player = Object.assign({}, player, playerParsed);
-      console.log(player);
       for (let i = 1; i <= player.stats.points.upgrades.upgrade4Amount; i++) {
         UpgradePointUpgrade4(i);
       }
@@ -332,33 +363,22 @@ window.addEventListener("load", () => {
   function GoToUISettings() {
     view.innerHTML = `
       <div id="subMenuInView">
-          <div class="subMenuItemInView selectedSubMenuItemInView">
-              ${
-                player.options.ui.subMenuPosition == "Hidden"
-                  ? ""
-                  : "UI Settings"
-              }
-          </div>
-          <div class="subMenuItemInView" id="saveOptionsMenuItemInView">
-              ${
-                player.options.ui.subMenuPosition == "Hidden"
-                  ? ""
-                  : "Save Settings"
-              }
-          </div>
-      </div>
+        <div class="subMenuItemInView selectedSubMenuItemInView">
+        ${player.options.ui.subMenuPosition != "Top" ? "" : "UI Settings"}
+        </div>
+        <div class="subMenuItemInView" id="saveOptionsMenuItemInView">
+            ${player.options.ui.subMenuPosition != "Top" ? "" : "Save Settings"}
+        </div>
+      </div> 
       <div class="mainView">
         <div class="settingsView">
           <div class="setting">
             <div class="settingTitle">
-              Sub menu items position
+              Sub menu items display
             </div>
             <div class="settingOptions">
               <div class="option" id="subMenuPositionTop">
-                Top
-              </div>
-              <div class="option" id="subMenuPositionBottom">
-                Bottom
+                Shown
               </div>
               <div class="option" id="subMenuPositionHidden">
                 Hidden
@@ -366,16 +386,12 @@ window.addEventListener("load", () => {
             </div>
           </div>
         </div>
-      </div>
+      </div>  
     `;
 
-    if (player.options.ui.subMenuPosition == "Bottom") {
-      document.getElementById("subMenuInView").classList.add("fixed-bottom");
-    } else if (player.options.ui.subMenuPosition == "Hidden") {
+    if (player.options.ui.subMenuPosition == "Hidden") {
       document.getElementById("subMenuInView").classList.add("subMenuHidden");
-    }
-
-    if (player.options.ui.subMenuPosition != "Hidden") {
+    } else {
       document
         .getElementById("saveOptionsMenuItemInView")
         .addEventListener("click", () => {
@@ -383,28 +399,20 @@ window.addEventListener("load", () => {
           GoToSaveSettings();
         });
     }
+
     let subMenuPositionTop = document.getElementById("subMenuPositionTop");
-    let subMenuPositionBottom = document.getElementById(
-      "subMenuPositionBottom"
-    );
     let subMenuPositionHidden = document.getElementById(
       "subMenuPositionHidden"
     );
 
     if (player.options.ui.subMenuPosition == "Top") {
       subMenuPositionTop.classList.add("selectedOption");
-    } else if (player.options.ui.subMenuPosition == "Bottom") {
-      subMenuPositionBottom.classList.add("selectedOption");
     } else {
       subMenuPositionHidden.classList.add("selectedOption");
     }
 
     subMenuPositionTop.addEventListener("click", () => {
       player.options.ui.subMenuPosition = "Top";
-      GoToUISettings();
-    });
-    subMenuPositionBottom.addEventListener("click", () => {
-      player.options.ui.subMenuPosition = "Bottom";
       GoToUISettings();
     });
     subMenuPositionHidden.addEventListener("click", () => {
@@ -472,13 +480,9 @@ window.addEventListener("load", () => {
       </div>
     `;
 
-    if (player.options.ui.subMenuPosition == "Bottom") {
-      document.getElementById("subMenuInView").classList.add("fixed-bottom");
-    } else if (player.options.ui.subMenuPosition == "Hidden") {
+    if (player.options.ui.subMenuPosition == "Hidden") {
       document.getElementById("subMenuInView").classList.add("subMenuHidden");
-    }
-
-    if (player.options.ui.subMenuPosition != "Hidden") {
+    } else {
       document
         .getElementById("UIOptionsMenuItemInView")
         .addEventListener("click", () => {
@@ -685,13 +689,9 @@ window.addEventListener("load", () => {
       </div>
     `;
 
-    if (player.options.ui.subMenuPosition == "Bottom") {
-      document.getElementById("subMenuInView").classList.add("fixed-bottom");
-    } else if (player.options.ui.subMenuPosition == "Hidden") {
+    if (player.options.ui.subMenuPosition == "Hidden") {
       document.getElementById("subMenuInView").classList.add("subMenuHidden");
-    }
-
-    if (player.options.ui.subMenuPosition != "Hidden") {
+    } else {
       document
         .getElementById("changelogMenuItemInView")
         .addEventListener("click", () => {
@@ -735,7 +735,9 @@ window.addEventListener("load", () => {
       </div>
     `;
 
-    if (player.options.ui.subMenuPosition != "Hidden") {
+    if (player.options.ui.subMenuPosition == "Hidden") {
+      document.getElementById("subMenuInView").classList.add("subMenuHidden");
+    } else {
       document
         .getElementById("normalInformationMenuItemInView")
         .addEventListener("click", () => {
@@ -773,6 +775,10 @@ window.addEventListener("load", () => {
         <p class="info">These are the most important milestones in the game. Every single one of these are permanent and will provide boosts to layers below them</p>
       </div>
     `;
+
+    if (player.options.ui.subMenuPosition == "Hidden") {
+      document.getElementById("subMenuInView").classList.add("subMenuHidden");
+    }
   }
   //#endregion
   //#region Points
@@ -912,9 +918,7 @@ window.addEventListener("load", () => {
       </div>
     `;
 
-    if (player.options.ui.subMenuPosition == "Bottom") {
-      document.getElementById("subMenuInView").classList.add("fixed-bottom");
-    } else if (player.options.ui.subMenuPosition == "Hidden") {
+    if (player.options.ui.subMenuPosition == "Hidden") {
       document.getElementById("subMenuInView").classList.add("subMenuHidden");
     }
 
@@ -1081,7 +1085,7 @@ window.addEventListener("load", () => {
             player.stats.prestigePoints.current
           )} <span class="prestigePointsText"> Prestige Points </span>
           that multiply your points by x${FormatCurrency(
-            playerStatsCalculated.prestigePoints.effectToPoints
+            playerStatsCalculated.prestigePoints.effectForPoints
           )}
         </div>
         <div class="cantReset" id="prestigeResetButton">
@@ -1089,7 +1093,7 @@ window.addEventListener("load", () => {
             <p class="resetAmount">+${FormatCurrency(
               Math.floor(
                 Math.pow(
-                  Math.floor(Math.pow(player.stats.points.current / 1e4, 0.5)) *
+                  Math.pow(player.stats.points.current / 1e4, 0.5) *
                     playerStatsCalculated.prestigePoints.gain.Mult,
                   playerStatsCalculated.prestigePoints.gain.Pow
                 )
@@ -1106,13 +1110,11 @@ window.addEventListener("load", () => {
                 ? `<p class="nextAmount">+1 at ${
                     Math.pow(
                       Math.pow(
-                        Math.floor(
-                          Math.pow(
-                            Math.floor(
-                              Math.pow(player.stats.points.current / 1e4, 0.5)
-                            ) * playerStatsCalculated.prestigePoints.gain.Mult,
-                            playerStatsCalculated.prestigePoints.gain.Pow
-                          )
+                        Math.pow(
+                          Math.floor(
+                            Math.pow(player.stats.points.current / 1e4, 0.5)
+                          ) * playerStatsCalculated.prestigePoints.gain.Mult,
+                          playerStatsCalculated.prestigePoints.gain.Pow
                         ) + 1,
                         1 / playerStatsCalculated.prestigePoints.gain.Pow
                       ) / playerStatsCalculated.prestigePoints.gain.Mult,
@@ -1123,14 +1125,87 @@ window.addEventListener("load", () => {
             }
           </div>
         </div>
+        <div class="prestigeUpgrades">
+          ${
+            player.stats.prestigePoints.milestones.milestone2Unlocked == true
+              ? `
+              <div class="upgradeRow">
+                <div class="prestigeUpgrade" id="prestigeUpgrade11">
+                  <div class="prestigeUpgradeTitle">
+                    Upgrade 1-1
+                  </div>
+                  <div class="upgradeDecription">
+                    x2.5 points
+                  </div>
+                  <div class="upgradeCost">
+                    10 PP
+                  </div>
+                </div>
+                <div class="prestigeUpgrade" id="prestigeUpgrade12">
+                  <div class="prestigeUpgradeTitle">
+                    Upgrade 1-2
+                  </div>
+                  <div class="upgradeDecription">
+                    x2 Prestige points
+                  </div>
+                  <div class="upgradeCost">
+                    10 PP
+                  </div>
+                </div>
+                <div class="prestigeUpgrade" id="prestigeUpgrade13">
+                  <div class="prestigeUpgradeTitle">
+                    Upgrade 1-3
+                  </div>
+                  <div class="upgradeDecription">
+                    x5 points
+                  </div>
+                  <div class="upgradeCost">
+                    25 PP
+                  </div>
+                </div>
+                <div class="prestigeUpgrade" id="prestigeUpgrade14">
+                  <div class="prestigeUpgradeTitle">
+                    Upgrade 1-4
+                  </div>
+                  <div class="upgradeDecription">
+                    x5 Prestige points
+                  </div>
+                  <div class="upgradeCost">
+                    75 PP
+                  </div>
+                </div>
+                <div class="prestigeUpgrade" id="prestigeUpgrade15">
+                  <div class="prestigeUpgradeTitle">
+                    Upgrade 1-5
+                  </div>
+                  <div class="upgradeDecription">
+                    <p>Your points boost themselves </p>
+                    <p>log<sub>10</sub>(points)</p>
+                    <p id="prestigeUpgrade15Effect">Currently x${playerStatsCalculated.prestigePoints.upgrades.upgrade15.effectForPoints} points</p>
+                  </div>
+                  <div class="upgradeCost">
+                    250 PP
+                  </div>
+                </div>
+              </div>
+            `
+              : ``
+          }
+        </div>
       </div>
       `;
 
     currenyDisplay = document.getElementById("currencyView");
-    if (player.options.ui.subMenuPosition == "Bottom") {
-      document.getElementById("subMenuInView").classList.add("fixed-bottom");
-    } else if (player.options.ui.subMenuPosition == "Hidden") {
+
+    if (player.options.ui.subMenuPosition == "Hidden") {
       document.getElementById("subMenuInView").classList.add("subMenuHidden");
+    } else {
+      document
+        .getElementById("prestigePointsMilestonesSubMenu")
+        .addEventListener("click", () => {
+          subMenuIndex[4] = 1;
+          GoToPrestigePointsMilestones();
+        });
     }
 
     document
@@ -1140,15 +1215,6 @@ window.addEventListener("load", () => {
           PrestigeReset();
         }
       });
-
-    if (player.options.ui.subMenuPosition != "Hidden") {
-      document
-        .getElementById("prestigePointsMilestonesSubMenu")
-        .addEventListener("click", () => {
-          subMenuIndex[4] = 1;
-          GoToPrestigePointsMilestones();
-        });
-    }
   }
 
   function GoToPrestigePointsMilestones() {
@@ -1167,7 +1233,7 @@ window.addEventListener("load", () => {
             player.stats.prestigePoints.current
           )} <span class="prestigePointsText"> Prestige Points </span>
           that multiply your points by x${FormatCurrency(
-            playerStatsCalculated.prestigePoints.effectToPoints
+            playerStatsCalculated.prestigePoints.effectForPoints
           )}
         </div>
         <div id="prestigeMilestones">
@@ -1214,10 +1280,7 @@ window.addEventListener("load", () => {
     currenyDisplay = document.getElementById("currencyView");
     if (player.options.ui.subMenuPosition == "Bottom") {
       document.getElementById("subMenuInView").classList.add("fixed-bottom");
-    } else if (player.options.ui.subMenuPosition == "Hidden") {
-      document.getElementById("subMenuInView").classList.add("subMenuHidden");
-    }
-    if (player.options.ui.subMenuPosition != "Hidden") {
+    } else {
       document
         .getElementById("prestigePointsUpgradesSubMenu")
         .addEventListener("click", () => {
@@ -1234,14 +1297,16 @@ window.addEventListener("load", () => {
     ).innerText = `You have ${playerStatsCalculated.infinities.unique} unique infinities (${playerStatsCalculated.infinities.total} total)`;
     if (player.stats.points.current != Infinity) {
       player.stats.points.current +=
-        Math.pow(
+        (Math.pow(
           ((playerStatsCalculated.points.gain.base +
             playerStatsCalculated.points.gain.baseAdd) *
             playerStatsCalculated.points.gain.baseMult +
             playerStatsCalculated.points.gain.Add) *
             playerStatsCalculated.points.gain.Mult,
           playerStatsCalculated.points.gain.Pow
-        ) / 40;
+        ) *
+          40) /
+        1000;
       if (mainMenuIndex == 3) {
         currenyDisplay.innerHTML = `${FormatCurrency(
           player.stats.points.current
@@ -1278,7 +1343,7 @@ window.addEventListener("load", () => {
           player.stats.prestigePoints.current
         )} <span class="prestigePointsText"> Prestige Points </span>
           that multiply your points by x${FormatCurrency(
-            playerStatsCalculated.prestigePoints.effectToPoints
+            playerStatsCalculated.prestigePoints.effectForPoints
           )}`;
         if (subMenuIndex[4] == 0) {
           UpdatePrestigeDisplays();
@@ -1322,7 +1387,7 @@ window.addEventListener("load", () => {
         .currentEffect *
       playerStatsCalculated.points.upgrades.upgrade2.effectForPoints
         .currentEffect *
-      playerStatsCalculated.prestigePoints.effectToPoints;
+      playerStatsCalculated.prestigePoints.effectForPoints;
   };
 
   const CalculatePlayerPrestigePointGainBoosts = () => {
@@ -1485,7 +1550,7 @@ window.addEventListener("load", () => {
   const PrestigeReset = () => {
     player.stats.prestigePoints.current += Math.floor(
       Math.pow(
-        Math.floor(Math.pow(player.stats.points.current / 1e4, 0.5)) *
+        Math.pow(player.stats.points.current / 1e4, 0.5) *
           playerStatsCalculated.prestigePoints.gain.Mult,
         playerStatsCalculated.prestigePoints.gain.Pow
       )
@@ -1514,7 +1579,7 @@ window.addEventListener("load", () => {
   };
 
   const CalculatePrestigePointBoost = () => {
-    playerStatsCalculated.prestigePoints.effectToPoints =
+    playerStatsCalculated.prestigePoints.effectForPoints =
       1 + Math.pow(player.stats.prestigePoints.current, 0.5);
   };
 
@@ -1541,7 +1606,7 @@ window.addEventListener("load", () => {
     ).innerHTML = `<p class="resetAmount">+${FormatCurrency(
       Math.floor(
         Math.pow(
-          Math.floor(Math.pow(player.stats.points.current / 1e4, 0.5)) *
+          Math.pow(player.stats.points.current / 1e4, 0.5) *
             playerStatsCalculated.prestigePoints.gain.Mult,
           playerStatsCalculated.prestigePoints.gain.Pow
         )
@@ -1550,19 +1615,18 @@ window.addEventListener("load", () => {
           ${
             Math.floor(
               Math.pow(
-                Math.floor(Math.pow(player.stats.points.current / 1e4, 0.5)) *
+                Math.pow(player.stats.points.current / 1e4, 0.5) *
                   playerStatsCalculated.prestigePoints.gain.Mult,
                 playerStatsCalculated.prestigePoints.gain.Pow
               )
             ) < 1000
-              ? `<p class="nextAmount">+1 at ${
+              ? `<p class="nextAmount">+1 at ${FormatCurrency(
                   Math.pow(
                     Math.pow(
                       Math.floor(
                         Math.pow(
-                          Math.floor(
-                            Math.pow(player.stats.points.current / 1e4, 0.5)
-                          ) * playerStatsCalculated.prestigePoints.gain.Mult,
+                          Math.pow(player.stats.points.current / 1e4, 0.5) *
+                            playerStatsCalculated.prestigePoints.gain.Mult,
                           playerStatsCalculated.prestigePoints.gain.Pow
                         )
                       ) + 1,
@@ -1570,7 +1634,7 @@ window.addEventListener("load", () => {
                     ) / playerStatsCalculated.prestigePoints.gain.Mult,
                     2
                   ) * 1e4
-                } points</p>`
+                )} points</p>`
               : ""
           }`;
 

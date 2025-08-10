@@ -56,3 +56,31 @@
 .canResetPrestige:hover {
   background-color: rgba(0, 75, 255, 0.75);
 }
+.prestigeUpgrades{
+  margin-top: 50px;
+  display: flex;
+  flex-direction: column;
+  max-width: fit-content;
+}
+.upgradeRow{
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: space-around;
+}
+.prestigeUpgrade{
+  width: 150px;
+  height: 125px;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgb(50, 50, 50);
+  border: rgb(40, 40, 40) 5px solid;
+  border-radius: 5px;
+}
+.upgradeDecription{
+  text-align: center;
+}

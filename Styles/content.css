@@ -20,7 +20,7 @@
 }
 .subMenuItemInView{
     border: 1px gray solid;
-    width: 100%;
+    flex: 1;
     padding: 13px;
     font-size: x-large;
     text-align: center;
@@ -29,11 +29,6 @@
 }
 .subMenuItemInView:hover{
     border: 1px rgb(160, 160, 160) solid;
-}
-.fixed-bottom{
-    position: sticky;
-    top: 100vh;
-    bottom: 58px;
 }
 .subMenuHidden{
     opacity: 0;
