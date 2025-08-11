@@ -38,6 +38,8 @@ window.addEventListener("load", () => {
           milestone1Unlocked: false,
           milestone2Unlocked: false,
           milestone3Unlocked: false,
+          milestone4Unlocked: false,
+          milestone5Unlocked: false,
         },
       },
     },
@@ -158,6 +160,12 @@ window.addEventListener("load", () => {
     if (playerJson != null) {
       let playerParsed = JSON.parse(playerJson);
       player = Object.assign({}, player, playerParsed);
+      if (
+        player.stats.prestigePoints.milestones.milestone5Unlocked == undefined
+      ) {
+        player.stats.prestigePoints.milestones.milestone5Unlocked = false;
+      }
+
       for (let i = 1; i <= player.stats.points.upgrades.upgrade4Amount; i++) {
         UpgradePointUpgrade4(i);
       }
@@ -190,8 +198,10 @@ window.addEventListener("load", () => {
       }
       if (player.stats.prestigePoints.upgrades.upgrade15.bought == true) {
         playerStatsCalculated.prestigePoints.upgrades.upgrade15.effectForPoints =
-          Math.log10(player.stats.points.current);
+          Math.log10(10 + player.stats.points.current);
       }
+
+      CheckForPrestigeMilestones();
 
       if (player.options.save.autoSaveInterval == null) {
         clearInterval(SaveInterval);
@@ -819,8 +829,11 @@ window.addEventListener("load", () => {
                     <div class="UpgradeTitle">
                         Upgrade 1 
                     </div>
-                    <div class="upgradeDescription" >
-                        Multiplies your point gain by 2
+                    <div class="upgradeDescription" id="pointUpgrade1Description">
+                        Multiplies your point gain by ${FormatCurrency(
+                          playerStatsCalculated.points.upgrades.upgrade1
+                            .effectForPoints.effectBase
+                        )}
                     </div>
                     <div id="pointUpgrade1Effect">
                         Effect: x${FormatCurrency(
@@ -900,25 +913,25 @@ window.addEventListener("load", () => {
                 : ""
             }
             ${
-              player.stats.prestigePoints.milestones.milestone3Unlocked == true
+              player.stats.prestigePoints.milestones.milestone4Unlocked == true
                 ? `<div class="pointUpgrade" id="pointUpgrade4">                            
                 <div id="pointUpgrade4Limit">
                   ${player.stats.points.upgrades.upgrade4Amount} / 50
                 </div>
                 <div class="upgradeText">
                     <div class="UpgradeTitle">
-                        Upgrade 3
+                        Upgrade 4
                     </div>
                     <div class="upgradeDescription" >
                         Add +0.01 to Upgrade 1 base
                     </div>
-                    <div id="pointUpgrade3Effect">
+                    <div id="pointUpgrade4Effect">
                         Effect: +${FormatCurrency(
                           playerStatsCalculated.points.upgrades.upgrade4
                             .effectForPoints.currentEffect
                         )} to Upgrade 1 base
                     </div>
-                    <div id="pointUpgrade3Cost">
+                    <div id="pointUpgrade4Cost">
                         Cost: ${FormatCurrency(
                           playerStatsCalculated.points.upgrades.upgrade4.cost
                         )} points
@@ -1034,7 +1047,7 @@ window.addEventListener("load", () => {
           UpdatePointUpgrade3Displays();
         });
     }
-    if (player.stats.prestigePoints.milestones.milestone3Unlocked == true) {
+    if (player.stats.prestigePoints.milestones.milestone4Unlocked == true) {
       document
         .getElementById("upgrade4BuyOne")
         .addEventListener("click", () => {
@@ -1204,7 +1217,7 @@ window.addEventListener("load", () => {
                     x5 Prestige points
                   </div>
                   <div class="upgradeCost">
-                    75 PP
+                    500 PP
                   </div>
                 </div>
                 <div class="prestigeUpgrade ${
@@ -1224,7 +1237,7 @@ window.addEventListener("load", () => {
                     } points</p>
                   </div>
                   <div class="upgradeCost">
-                    250 PP
+                    2500 PP
                   </div>
                 </div>
               </div>
@@ -1325,8 +1338,36 @@ window.addEventListener("load", () => {
                 ? "unlockedprestigeMilestone"
                 : "lockedprestigeMilestone"
             }">
-            <p class="milestoneReq">?? Prestige Points</p>
+            <p class="milestoneReq">1000 Prestige Points</p>
             <p class="milestoneEffect">Keep the 2nd point upgrade on prestige resets</p>
+          </div>
+            `
+              : ""
+          }
+          ${
+            player.stats.prestigePoints.milestones.milestone3Unlocked == true
+              ? `
+            <div class="${
+              player.stats.prestigePoints.milestones.milestone4Unlocked == true
+                ? "unlockedprestigeMilestone"
+                : "lockedprestigeMilestone"
+            }">
+            <p class="milestoneReq">1e6 Prestige Points</p>
+            <p class="milestoneEffect">Unlock the 4th point upgrade</p>
+          </div>
+            `
+              : ""
+          }
+          ${
+            player.stats.prestigePoints.milestones.milestone4Unlocked == true
+              ? `
+            <div class="${
+              player.stats.prestigePoints.milestones.milestone5Unlocked == true
+                ? "unlockedprestigeMilestone"
+                : "lockedprestigeMilestone"
+            }">
+            <p class="milestoneReq">1e10 Prestige Points</p>
+            <p class="milestoneEffect">Unlock the next layer</p>
           </div>
             `
               : ""
@@ -1423,7 +1464,7 @@ window.addEventListener("load", () => {
   const FormatCurrency = (currencyToFormat) => {
     let result = Math.floor(currencyToFormat).toString();
     if (currencyToFormat < 10) {
-      result = (Math.floor(currencyToFormat * 10) / 10).toString();
+      result = (Math.floor(currencyToFormat * 100) / 100).toString();
     }
     if (currencyToFormat > 1000000) {
       result =
@@ -1590,6 +1631,12 @@ window.addEventListener("load", () => {
           .currentEffect
       ) +
       " points";
+
+    document.getElementById(
+      "pointUpgrade1Description"
+    ).innerText = `Multiplies your point gain by ${FormatCurrency(
+      playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.effectBase
+    )}`;
   };
   //#endregion
   //#region prestige point upgrades
@@ -1601,7 +1648,7 @@ window.addEventListener("load", () => {
     document.getElementById("layerMenuItems").innerHTML += `
         <div class="menuItem" id="superPrestige">
             <div class="layerMenuItemTitle">
-                <p>Req idk PP</p>
+                <p>1e10 PP</p>
             </div>
         </div>`;
 
@@ -1620,7 +1667,6 @@ window.addEventListener("load", () => {
   };
 
   const PrestigeReset = () => {
-    console.log(player.stats.prestigePoints.current);
     player.stats.prestigePoints.current += Math.floor(
       Math.pow(
         Math.pow(player.stats.points.current / 1e4, 0.5) *
@@ -1628,12 +1674,6 @@ window.addEventListener("load", () => {
         playerStatsCalculated.prestigePoints.gain.Pow
       )
     );
-    console.log(
-      player.stats.points.current,
-      playerStatsCalculated.prestigePoints.gain.Mult,
-      playerStatsCalculated.prestigePoints.gain.Pow
-    );
-    console.log(player.stats.prestigePoints.current);
     ResetPointsLayer();
     CalculatePrestigePointBoost();
     CheckForPrestigeMilestones();
@@ -1645,9 +1685,11 @@ window.addEventListener("load", () => {
     playerStatsCalculated.points.upgrades.upgrade1.cost = 5;
     playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.currentEffect = 1;
     playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.effectBase = 2;
-    player.stats.points.upgrades.upgrade2Amount = 0;
-    playerStatsCalculated.points.upgrades.upgrade2.cost = 10;
-    playerStatsCalculated.points.upgrades.upgrade2.effectForPoints.currentEffect = 1;
+    if (player.stats.prestigePoints.milestones.milestone3Unlocked == false) {
+      player.stats.points.upgrades.upgrade2Amount = 0;
+      playerStatsCalculated.points.upgrades.upgrade2.cost = 10;
+      playerStatsCalculated.points.upgrades.upgrade2.effectForPoints.currentEffect = 1;
+    }
     player.stats.points.upgrades.upgrade3Amount = 0;
     playerStatsCalculated.points.upgrades.upgrade3.cost = 1000;
     playerStatsCalculated.points.upgrades.upgrade3.effectForPrestigePoints.currentEffect = 1;
@@ -1677,6 +1719,28 @@ window.addEventListener("load", () => {
       AddNotification("Milestone", "6 PP", "notificationPrestigeMilestone");
       player.stats.prestigePoints.milestones.milestone2Unlocked = true;
       GoToPrestigePointsUpgrades();
+    }
+    if (
+      player.stats.prestigePoints.current >= 1000 &&
+      player.stats.prestigePoints.milestones.milestone3Unlocked != true
+    ) {
+      AddNotification("Milestone", "1000 PP", "notificationPrestigeMilestone");
+      player.stats.prestigePoints.milestones.milestone3Unlocked = true;
+    }
+    if (
+      player.stats.prestigePoints.current >= 1e6 &&
+      player.stats.prestigePoints.milestones.milestone4Unlocked != true
+    ) {
+      AddNotification("Milestone", "1e6 PP", "notificationPrestigeMilestone");
+      player.stats.prestigePoints.milestones.milestone4Unlocked = true;
+    }
+    if (
+      player.stats.prestigePoints.current >= 1e10 &&
+      player.stats.prestigePoints.milestones.milestone5Unlocked != true
+    ) {
+      AddNotification("Milestone", "1e10 PP", "notificationPrestigeMilestone");
+      player.stats.prestigePoints.milestones.milestone5Unlocked = true;
+      UnlockSuperPrestige();
     }
   };
 
@@ -1720,8 +1784,8 @@ window.addEventListener("load", () => {
   };
 
   const PurchasePrestigeUpgrade14 = () => {
-    if (player.stats.prestigePoints.current >= 75) {
-      player.stats.prestigePoints.current -= 75;
+    if (player.stats.prestigePoints.current >= 500) {
+      player.stats.prestigePoints.current -= 500;
       player.stats.prestigePoints.upgrades.upgrade14.bought = true;
       document
         .getElementById("prestigeUpgrade14")
@@ -1733,8 +1797,8 @@ window.addEventListener("load", () => {
   };
 
   const PurchasePrestigeUpgrade15 = () => {
-    if (player.stats.prestigePoints.current >= 250) {
-      player.stats.prestigePoints.current -= 250;
+    if (player.stats.prestigePoints.current >= 2500) {
+      player.stats.prestigePoints.current -= 2500;
       player.stats.prestigePoints.upgrades.upgrade15.bought = true;
       document
         .getElementById("prestigeUpgrade15")
@@ -1835,7 +1899,7 @@ window.addEventListener("load", () => {
       }
 
       if (
-        player.stats.prestigePoints.current >= 75 &&
+        player.stats.prestigePoints.current >= 500 &&
         player.stats.prestigePoints.upgrades.upgrade14.bought == false
       ) {
         document
@@ -1848,7 +1912,7 @@ window.addEventListener("load", () => {
       }
 
       if (
-        player.stats.prestigePoints.current >= 250 &&
+        player.stats.prestigePoints.current >= 2500 &&
         player.stats.prestigePoints.upgrades.upgrade15.bought == false
       ) {
         document
@@ -1870,6 +1934,11 @@ window.addEventListener("load", () => {
       }
     }
   };
+  //#endregion
+  //#region Super Prestige Upgrades
+  const UnlockSuperPrestige =()=>{
+    
+  }
   //#endregion
   Load();
 });
