@@ -53,3 +53,7 @@
     background-color: blue;
     border: darkblue 5px solid;
 }
+.notificationSuperPrestigeMilestone{
+    background-color: rgb(0, 100, 150);
+    border: rgb(0, 50, 150);
+}

@@ -15,8 +15,6 @@
     display: flex;
     flex-direction: row;
     justify-content: space-around;
-    vertical-align: middle;
-    width: 100%;
 }
 .subMenuItemInView{
     border: 1px gray solid;

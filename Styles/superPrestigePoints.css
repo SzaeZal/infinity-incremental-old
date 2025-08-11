@@ -1,0 +1,39 @@
+.superPrestigePointsBackground {
+  background-color: rgba(0, 100, 150, 0.25);
+}
+.superPrestigePointsBackground:hover {
+  background-color: rgba(0, 100, 150, 0.5);
+}
+.superPrestigePointsText {
+  color: rgb(0, 100, 150);
+}
+.unlockedSuperPrestigeMilestone {
+  background-color: rgb(0, 100, 150);
+  border: rgba(0, 100, 150, 0.5) 5px solid;
+  max-width: 700px;
+  margin: auto;
+  text-align: center;
+}
+#superPrestigeResetButton {
+  text-align: center;
+  padding: 20px;
+  margin: auto;
+  border-radius: 10px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 250px;
+  height: 50px;
+}
+.canResetSuperPrestige {
+  background-color: rgb(0, 75, 150);
+  border: rgba(0, 50, 150, 0.5) 5px solid;
+}
+.canResetSuperPrestige:hover {
+  background-color: rgb(0, 50, 150);
+  border: rgba(0, 25, 150, 0.5) 5px solid;
+}
+#superPrestigeResetButtonInner {
+  z-index: 0;
+}
