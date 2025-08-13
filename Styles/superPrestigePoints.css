@@ -8,8 +8,8 @@
   color: rgb(0, 100, 150);
 }
 .unlockedSuperPrestigeMilestone {
-  background-color: rgb(0, 100, 150);
-  border: rgba(0, 100, 150, 0.5) 5px solid;
+  background-color: rgba(0, 100, 150, 1);
+  border: rgba(0, 50, 150, 0.5) 5px solid;
   max-width: 700px;
   margin: auto;
   text-align: center;
@@ -36,4 +36,38 @@
 }
 #superPrestigeResetButtonInner {
   z-index: 0;
+}
+#superPrestigeChallenges{
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: space-around;
+  margin-top: 50px;
+}
+.challenge{
+  width: 250px;
+  background-color: gray;
+  border: 5px rgb(50, 50, 50) solid;
+  border-radius: 15px;
+  font-size: larger;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+.challenge>div{
+  padding: 7px;
+}
+.challengeName{
+  font-weight: bold;
+}
+.enterExitChallenge{
+  background-color: rgb(75, 75, 75);
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  cursor: pointer;
+}
+.completedSuperPrestigeChallenge{
+  background-color: rgb(0, 75, 150);
+  border: rgba(0, 50, 150, 0.5) 5px solid;
 }

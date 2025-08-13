@@ -84,6 +84,8 @@ window.addEventListener("load", () => {
         Add: 0,
         Mult: 1,
         Pow: 1,
+        ChallengeDivisor: 1,
+        ChallengeRoot: 1,
       },
       upgrades: {
         upgrade1: {
@@ -120,6 +122,8 @@ window.addEventListener("load", () => {
       gain: {
         Mult: 1,
         Pow: 1,
+        ChallengeDivisor: 1,
+        ChallengeRoot: 1,
         passivePercent: 0,
       },
       effectForPoints: 1,
@@ -153,7 +157,6 @@ window.addEventListener("load", () => {
       challenges: {},
       milestones: {},
     },
-    currentlyInChallenge: false,
   };
   //#region save
 
@@ -238,6 +241,21 @@ window.addEventListener("load", () => {
       } else {
         clearInterval(SaveInterval);
         SaveInterval = setInterval(Save, player.options.save.autoSaveInterval);
+      }
+
+      if (
+        player.stats.superPrestigePoints.challenges.challenge1.entered == true
+      ) {
+        playerStatsCalculated.points.gain.ChallengeDivisor = 50;
+        playerStatsCalculated.prestigePoints.gain.ChallengeDivisor = 10;
+        challengeChecker = setInterval(
+          CheckForSuperPrestigeChallenge1Completion,
+          1000
+        );
+      } else if (
+        player.stats.superPrestigePoints.challenges.challenge2.entered == true
+      ) {
+        //y know what to do
       }
 
       CheckForSuperPrestigeMilestones();
@@ -334,7 +352,7 @@ window.addEventListener("load", () => {
   //#region Navigation
   let mainMenuIndex = -1;
   let subMenuIndex = [0, 0, 0, 0];
-  let subMenuLimits = [1, 1, 0, 0];
+  let subMenuLimits = [1, 2, 0, 0];
   let view = document.getElementById("view");
 
   options.addEventListener("click", () => {
@@ -625,6 +643,9 @@ window.addEventListener("load", () => {
       case 1:
         GoToChangelog();
         break;
+      case 2:
+        GoToInspirations();
+        break;
       default:
         console.log("Options navigation broke");
         break;
@@ -646,6 +667,13 @@ window.addEventListener("load", () => {
                 player.options.ui.subMenuPosition == "Hidden" ? "" : "Changelog"
               }
           </div>
+          <div class="subMenuItemInView" id="inspirationsMenuItemInView">
+              ${
+                player.options.ui.subMenuPosition == "Hidden"
+                  ? ""
+                  : "Inspirations"
+              }
+          </div>
       </div>
       <div class="mainView">
         <div class="gameRelatedMainInfo">
@@ -659,6 +687,110 @@ window.addEventListener("load", () => {
             Made by SzaeZal
           </div>
         </div>
+      </div>
+    `;
+
+    if (player.options.ui.subMenuPosition == "Hidden") {
+      document.getElementById("subMenuInView").classList.add("subMenuHidden");
+    } else {
+      document
+        .getElementById("changelogMenuItemInView")
+        .addEventListener("click", () => {
+          subMenuIndex[1] = 1;
+          GoToChangelog();
+        });
+      document
+        .getElementById("inspirationsMenuItemInView")
+        .addEventListener("click", () => {
+          subMenuIndex[1] = 2;
+          GoToInspirations();
+        });
+    }
+  }
+
+  function GoToChangelog() {
+    view.innerHTML = `
+      <div id="subMenuInView">
+          <div class="subMenuItemInView" id="normalInformationMenuItemInView">
+              ${
+                player.options.ui.subMenuPosition == "Hidden"
+                  ? ""
+                  : "Information"
+              }
+          </div>
+          <div class="subMenuItemInView selectedSubMenuItemInView" >
+              ${
+                player.options.ui.subMenuPosition == "Hidden" ? "" : "Changelog"
+              }
+          </div>
+          <div class="subMenuItemInView" id="inspirationsMenuItemInView">
+              ${
+                player.options.ui.subMenuPosition == "Hidden"
+                  ? ""
+                  : "Inspirations"
+              }
+          </div>
+      </div>
+      <div class="mainView">
+        <div class="changelog">
+          <div class="changelogUpdate">
+            <div class="changelogVersion">
+              V0.1 - Beginnings
+            </div>
+            <div class="changelogChanges">
+              <ul>
+                <li>
+                  So far wrote 3k lines of code
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    if (player.options.ui.subMenuPosition == "Hidden") {
+      document.getElementById("subMenuInView").classList.add("subMenuHidden");
+    } else {
+      document
+        .getElementById("normalInformationMenuItemInView")
+        .addEventListener("click", () => {
+          subMenuIndex[1] = 0;
+          GoToNormalInformation();
+        });
+      document
+        .getElementById("inspirationsMenuItemInView")
+        .addEventListener("click", () => {
+          subMenuIndex[1] = 2;
+          GoToInspirations();
+        });
+    }
+  }
+
+  function GoToInspirations() {
+    view.innerHTML = `
+      <div id="subMenuInView">
+          <div class="subMenuItemInView" id="normalInformationMenuItemInView">
+              ${
+                player.options.ui.subMenuPosition == "Hidden"
+                  ? ""
+                  : "Information"
+              }
+          </div>
+          <div class="subMenuItemInView" id="changelogMenuItemInView">
+              ${
+                player.options.ui.subMenuPosition == "Hidden" ? "" : "Changelog"
+              }
+          </div>
+          <div class="subMenuItemInView selectedSubMenuItemInView" >
+              ${
+                player.options.ui.subMenuPosition == "Hidden"
+                  ? ""
+                  : "Inspirations"
+              }
+          </div>
+      </div>
+      <div class="mainView">
         <div class="gameInspirations">
           <div class="inspirationsText">
             Inspirations
@@ -759,46 +891,6 @@ window.addEventListener("load", () => {
           subMenuIndex[1] = 1;
           GoToChangelog();
         });
-    }
-  }
-
-  function GoToChangelog() {
-    view.innerHTML = `
-      <div id="subMenuInView">
-          <div class="subMenuItemInView" id="normalInformationMenuItemInView">
-              ${
-                player.options.ui.subMenuPosition == "Hidden"
-                  ? ""
-                  : "Information"
-              }
-          </div>
-          <div class="subMenuItemInView selectedSubMenuItemInView" >
-              ${
-                player.options.ui.subMenuPosition == "Hidden" ? "" : "Changelog"
-              }
-          </div>
-      </div>
-      <div class="mainView">
-        <div class="changelog">
-          <div class="changelogUpdate">
-            <div class="changelogVersion">
-              V0.1 - Beginnings
-            </div>
-            <div class="changelogChanges">
-              <ul>
-                <li>
-                  So far wrote 3k lines of code
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
-
-    if (player.options.ui.subMenuPosition == "Hidden") {
-      document.getElementById("subMenuInView").classList.add("subMenuHidden");
-    } else {
       document
         .getElementById("normalInformationMenuItemInView")
         .addEventListener("click", () => {
@@ -1157,34 +1249,60 @@ window.addEventListener("load", () => {
             <p class="resetAmount">+${FormatCurrency(
               Math.floor(
                 Math.pow(
-                  Math.pow(player.stats.points.current / 1e4, 0.5) *
-                    playerStatsCalculated.prestigePoints.gain.Mult,
-                  playerStatsCalculated.prestigePoints.gain.Pow
+                  Math.pow(
+                    Math.pow(player.stats.points.current / 1e4, 0.5) *
+                      playerStatsCalculated.prestigePoints.gain.Mult,
+                    playerStatsCalculated.prestigePoints.gain.Pow
+                  ) /
+                    playerStatsCalculated.prestigePoints.gain.ChallengeDivisor,
+                  playerStatsCalculated.prestigePoints.gain.ChallengeRoot
                 )
               )
             )} Prestige Points<p>
             ${
               Math.floor(
                 Math.pow(
-                  Math.floor(Math.pow(player.stats.points.current / 1e4, 0.5)) *
-                    playerStatsCalculated.prestigePoints.gain.Mult,
-                  playerStatsCalculated.prestigePoints.gain.Pow
+                  Math.pow(
+                    Math.pow(player.stats.points.current / 1e4, 0.5) *
+                      playerStatsCalculated.prestigePoints.gain.Mult,
+                    playerStatsCalculated.prestigePoints.gain.Pow
+                  ) /
+                    playerStatsCalculated.prestigePoints.gain.ChallengeDivisor,
+                  playerStatsCalculated.prestigePoints.gain.ChallengeRoot
                 )
               ) < 1000
-                ? `<p class="nextAmount">+1 at ${
+                ? `<p class="nextAmount">+1 at ${FormatCurrency(
                     Math.pow(
                       Math.pow(
                         Math.pow(
-                          Math.floor(
-                            Math.pow(player.stats.points.current / 1e4, 0.5)
-                          ) * playerStatsCalculated.prestigePoints.gain.Mult,
-                          playerStatsCalculated.prestigePoints.gain.Pow
-                        ) + 1,
+                          (Math.floor(
+                            Math.pow(
+                              Math.pow(
+                                Math.pow(
+                                  player.stats.points.current / 1e4,
+                                  0.5
+                                ) *
+                                  playerStatsCalculated.prestigePoints.gain
+                                    .Mult,
+                                playerStatsCalculated.prestigePoints.gain.Pow
+                              ) /
+                                playerStatsCalculated.prestigePoints.gain
+                                  .ChallengeDivisor,
+                              playerStatsCalculated.prestigePoints.gain
+                                .ChallengeRoot
+                            )
+                          ) +
+                            1) *
+                            playerStatsCalculated.prestigePoints.gain
+                              .ChallengeDivisor,
+                          playerStatsCalculated.prestigePoints.gain
+                            .ChallengeRoot
+                        ) / playerStatsCalculated.prestigePoints.gain.Mult,
                         1 / playerStatsCalculated.prestigePoints.gain.Pow
-                      ) / playerStatsCalculated.prestigePoints.gain.Mult,
+                      ),
                       2
                     ) * 1e4
-                  } points</p>`
+                  )} points</p>`
                 : ""
             }
           </div>
@@ -1298,7 +1416,19 @@ window.addEventListener("load", () => {
     document
       .getElementById("prestigeResetButton")
       .addEventListener("click", () => {
-        if (player.stats.points.current >= 1e4) {
+        if (
+          player.stats.points.current >= 1e4 &&
+          Math.floor(
+            Math.pow(
+              Math.pow(
+                Math.pow(player.stats.points.current / 1e4, 0.5) *
+                  playerStatsCalculated.prestigePoints.gain.Mult,
+                playerStatsCalculated.prestigePoints.gain.Pow
+              ) / playerStatsCalculated.prestigePoints.gain.ChallengeDivisor,
+              playerStatsCalculated.prestigePoints.gain.ChallengeRoot
+            )
+          ) >= 1
+        ) {
           PrestigeReset();
         }
       });
@@ -1501,7 +1631,7 @@ window.addEventListener("load", () => {
             }
           </div>
         </div>
-        <div class="superPrestigeChallenges">
+        <div id="superPrestigeChallenges">
           <div class="challenge ${
             player.stats.superPrestigePoints.challenges.challenge1.completed ==
             true
@@ -1512,7 +1642,7 @@ window.addEventListener("load", () => {
               Super Prestige Challenge 1
             </div>
             <div class="challengeEffects">
-              Effect: /50 points, /25 <span class="prestigePointsText">prestige points</span>
+              Effect: /50 points <br> /10 <span class="prestigePointsText">prestige points</span>
             </div>
             <div class="challengeGoal">
               Goal: 1e10 <span class="prestigePointsText">prestige points</span>
@@ -1520,7 +1650,7 @@ window.addEventListener("load", () => {
             <div class="challengeGoal">
               Reward: Unlock a 2nd row of <span class="prestigePointsText">prestige point upgrades</span>
             </div>
-            <div class="enterExitChallenge">
+            <div class="enterExitChallenge" id="superPrestigeChallenge1EnterExit">
               <p id="superPrestigeChallenge1EnterExitText">Locked (2nd SP milestone)</p>
             </div>
           </div>
@@ -1548,6 +1678,36 @@ window.addEventListener("load", () => {
           SuperPrestigeReset();
         }
       });
+
+    if (
+      player.stats.superPrestigePoints.challenges.challenge1.completed == true
+    ) {
+      document.getElementById(
+        "superPrestigeChallenge1EnterExitText"
+      ).innerText = "Completed";
+    } else if (
+      player.stats.superPrestigePoints.challenges.challenge1.entered == true
+    ) {
+      document.getElementById(
+        "superPrestigeChallenge1EnterExitText"
+      ).innerText = "Exit Challenge";
+      document
+        .getElementById("superPrestigeChallenge1EnterExit")
+        .addEventListener("click", ExitSuperPrestigeChallenge1);
+    } else if (
+      player.stats.superPrestigePoints.milestones.milestone2Unlocked == true
+    ) {
+      document.getElementById(
+        "superPrestigeChallenge1EnterExitText"
+      ).innerText = "Enter Challenge";
+      document
+        .getElementById("superPrestigeChallenge1EnterExit")
+        .addEventListener("click", EnterSuperPrestigeChallenge1);
+    } else {
+      document.getElementById(
+        "superPrestigeChallenge1EnterExitText"
+      ).innerText = "Locked (2nd SP milestone)";
+    }
   }
 
   function GoToSuperPrestigePointsMilestones() {
@@ -1623,12 +1783,15 @@ window.addEventListener("load", () => {
     if (player.stats.points.current != Infinity) {
       player.stats.points.current +=
         (Math.pow(
-          ((playerStatsCalculated.points.gain.base +
-            playerStatsCalculated.points.gain.baseAdd) *
-            playerStatsCalculated.points.gain.baseMult +
-            playerStatsCalculated.points.gain.Add) *
-            playerStatsCalculated.points.gain.Mult,
-          playerStatsCalculated.points.gain.Pow
+          Math.pow(
+            ((playerStatsCalculated.points.gain.base +
+              playerStatsCalculated.points.gain.baseAdd) *
+              playerStatsCalculated.points.gain.baseMult +
+              playerStatsCalculated.points.gain.Add) *
+              playerStatsCalculated.points.gain.Mult,
+            playerStatsCalculated.points.gain.Pow
+          ) / playerStatsCalculated.points.gain.ChallengeDivisor,
+          1 / playerStatsCalculated.points.gain.ChallengeRoot
         ) *
           40) /
         1000;
@@ -1638,12 +1801,15 @@ window.addEventListener("load", () => {
         )} points <br>
         You are gaining ${FormatCurrency(
           Math.pow(
-            ((playerStatsCalculated.points.gain.base +
-              playerStatsCalculated.points.gain.baseAdd) *
-              playerStatsCalculated.points.gain.baseMult +
-              playerStatsCalculated.points.gain.Add) *
-              playerStatsCalculated.points.gain.Mult,
-            playerStatsCalculated.points.gain.Pow
+            Math.pow(
+              ((playerStatsCalculated.points.gain.base +
+                playerStatsCalculated.points.gain.baseAdd) *
+                playerStatsCalculated.points.gain.baseMult +
+                playerStatsCalculated.points.gain.Add) *
+                playerStatsCalculated.points.gain.Mult,
+              playerStatsCalculated.points.gain.Pow
+            ) / playerStatsCalculated.points.gain.ChallengeDivisor,
+            1 / playerStatsCalculated.points.gain.ChallengeRoot
           )
         )} points every second`;
       }
@@ -1663,9 +1829,12 @@ window.addEventListener("load", () => {
         player.stats.points.current != Infinity
           ? ((Math.floor(
               Math.pow(
-                Math.pow(player.stats.points.current / 1e4, 0.5) *
-                  playerStatsCalculated.prestigePoints.gain.Mult,
-                playerStatsCalculated.prestigePoints.gain.Pow
+                Math.pow(
+                  Math.pow(player.stats.points.current / 1e4, 0.5) *
+                    playerStatsCalculated.prestigePoints.gain.Mult,
+                  playerStatsCalculated.prestigePoints.gain.Pow
+                ) / playerStatsCalculated.prestigePoints.gain.ChallengeDivisor,
+                playerStatsCalculated.prestigePoints.gain.ChallengeRoot
               )
             ) /
               40) *
@@ -1819,40 +1988,40 @@ window.addEventListener("load", () => {
   };
 
   const UpdatePointUpgrade1Displays = () => {
-    document.getElementById("pointUpgrade1Limit").innerHTML =
+    document.getElementById("pointUpgrade1Limit").innerText =
       player.stats.points.upgrades.upgrade1Amount + " / 250";
-    document.getElementById("pointUpgrade1Effect").innerHTML =
+    document.getElementById("pointUpgrade1Effect").innerText =
       "Effect: x" +
       FormatCurrency(
         playerStatsCalculated.points.upgrades.upgrade1.effectForPoints
           .currentEffect
       ) +
       " points";
-    document.getElementById("pointUpgrade1Cost").innerHTML =
+    document.getElementById("pointUpgrade1Cost").innerText =
       "Cost: " +
       FormatCurrency(playerStatsCalculated.points.upgrades.upgrade1.cost) +
       " points";
   };
 
   const UpdatePointUpgrade2Displays = () => {
-    document.getElementById("pointUpgrade2Limit").innerHTML =
+    document.getElementById("pointUpgrade2Limit").innerText =
       player.stats.points.upgrades.upgrade2Amount + " / 250";
 
-    document.getElementById("pointUpgrade2Effect").innerHTML =
+    document.getElementById("pointUpgrade2Effect").innerText =
       "Effect: x" +
       FormatCurrency(
         playerStatsCalculated.points.upgrades.upgrade2.effectForPoints
           .currentEffect
       ) +
       " points";
-    document.getElementById("pointUpgrade2Cost").innerHTML =
+    document.getElementById("pointUpgrade2Cost").innerText =
       "Cost: " +
       FormatCurrency(playerStatsCalculated.points.upgrades.upgrade2.cost) +
       " points";
   };
 
   const UpdatePointUpgrade3Displays = () => {
-    document.getElementById("pointUpgrade3Limit").innerHTML =
+    document.getElementById("pointUpgrade3Limit").innerText =
       player.stats.points.upgrades.upgrade3Amount + " / 100";
 
     document.getElementById("pointUpgrade3Effect").innerHTML =
@@ -1862,7 +2031,7 @@ window.addEventListener("load", () => {
           .currentEffect
       ) +
       " Prestige Points";
-    document.getElementById("pointUpgrade3Cost").innerHTML =
+    document.getElementById("pointUpgrade3Cost").innerText =
       "Cost: " +
       FormatCurrency(playerStatsCalculated.points.upgrades.upgrade3.cost) +
       " points";
@@ -1871,22 +2040,22 @@ window.addEventListener("load", () => {
   };
 
   const UpdatePointUpgrade4Displays = () => {
-    document.getElementById("pointUpgrade4Limit").innerHTML =
+    document.getElementById("pointUpgrade4Limit").innerText =
       player.stats.points.upgrades.upgrade4Amount + " / 50";
 
-    document.getElementById("pointUpgrade4Effect").innerHTML =
+    document.getElementById("pointUpgrade4Effect").innerText =
       "Effect: +" +
       FormatCurrency(
         playerStatsCalculated.points.upgrades.upgrade4.effectForPoints
           .currentEffect
       ) +
       " to Upgrade 1 base";
-    document.getElementById("pointUpgrade4Cost").innerHTML =
+    document.getElementById("pointUpgrade4Cost").innerText =
       "Cost: " +
       FormatCurrency(playerStatsCalculated.points.upgrades.upgrade4.cost) +
       " points";
 
-    document.getElementById("pointUpgrade1Effect").innerHTML =
+    document.getElementById("pointUpgrade1Effect").innerText =
       "Effect: x" +
       FormatCurrency(
         playerStatsCalculated.points.upgrades.upgrade1.effectForPoints
@@ -1931,9 +2100,12 @@ window.addEventListener("load", () => {
   const PrestigeReset = () => {
     player.stats.prestigePoints.current += Math.floor(
       Math.pow(
-        Math.pow(player.stats.points.current / 1e4, 0.5) *
-          playerStatsCalculated.prestigePoints.gain.Mult,
-        playerStatsCalculated.prestigePoints.gain.Pow
+        Math.pow(
+          Math.pow(player.stats.points.current / 1e4, 0.5) *
+            playerStatsCalculated.prestigePoints.gain.Mult,
+          playerStatsCalculated.prestigePoints.gain.Pow
+        ) / playerStatsCalculated.prestigePoints.gain.ChallengeDivisor,
+        playerStatsCalculated.prestigePoints.gain.ChallengeRoot
       )
     );
     ResetPointsLayer(1);
@@ -1942,15 +2114,15 @@ window.addEventListener("load", () => {
   };
 
   const ResetPointsLayer = (layerReset) => {
-    player.stats.points.current = 0;
     if (
-      player.stats.superPrestigePoints.milestones.milestone1Unlocked == true &&
-      layerReset == 1
+      !(
+        player.stats.superPrestigePoints.milestones.milestone1Unlocked ==
+          true && layerReset == 1
+      )
     ) {
       player.stats.points.upgrades.upgrade1Amount = 0;
       playerStatsCalculated.points.upgrades.upgrade1.cost = 5;
       playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.currentEffect = 1;
-      playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.effectBase = 2;
     }
     if (player.stats.prestigePoints.milestones.milestone3Unlocked == false) {
       player.stats.points.upgrades.upgrade2Amount = 0;
@@ -1963,6 +2135,14 @@ window.addEventListener("load", () => {
     player.stats.points.upgrades.upgrade4Amount = 0;
     playerStatsCalculated.points.upgrades.upgrade4.cost = 5000;
     playerStatsCalculated.points.upgrades.upgrade4.effectForPoints.currentEffect = 0;
+    playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.effectBase = 2;
+    playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.currentEffect =
+      Math.pow(
+        playerStatsCalculated.points.upgrades.upgrade1.effectForPoints
+          .effectBase,
+        player.stats.points.upgrades.upgrade1Amount
+      );
+    player.stats.points.current = 0;
     CalculatePlayerPointGainBoosts();
   };
 
@@ -2007,8 +2187,10 @@ window.addEventListener("load", () => {
     ) {
       AddNotification("Milestone", "1e10 PP", "notificationPrestigeMilestone");
       player.stats.prestigePoints.milestones.milestone5Unlocked = true;
-      player.stats.superPrestigePoints.unlocked = true;
-      UnlockSuperPrestige();
+      if (player.stats.superPrestigePoints.unlocked == false) {
+        player.stats.superPrestigePoints.unlocked = true;
+        UnlockSuperPrestige();
+      }
     }
   };
 
@@ -2084,39 +2266,69 @@ window.addEventListener("load", () => {
     ).innerHTML = `<p class="resetAmount">+${FormatCurrency(
       Math.floor(
         Math.pow(
-          Math.pow(player.stats.points.current / 1e4, 0.5) *
-            playerStatsCalculated.prestigePoints.gain.Mult,
-          playerStatsCalculated.prestigePoints.gain.Pow
+          Math.pow(
+            Math.pow(player.stats.points.current / 1e4, 0.5) *
+              playerStatsCalculated.prestigePoints.gain.Mult,
+            playerStatsCalculated.prestigePoints.gain.Pow
+          ) / playerStatsCalculated.prestigePoints.gain.ChallengeDivisor,
+          playerStatsCalculated.prestigePoints.gain.ChallengeRoot
         )
       )
     )} Prestige Points<p>
           ${
             Math.floor(
               Math.pow(
-                Math.pow(player.stats.points.current / 1e4, 0.5) *
-                  playerStatsCalculated.prestigePoints.gain.Mult,
-                playerStatsCalculated.prestigePoints.gain.Pow
+                Math.pow(
+                  Math.pow(player.stats.points.current / 1e4, 0.5) *
+                    playerStatsCalculated.prestigePoints.gain.Mult,
+                  playerStatsCalculated.prestigePoints.gain.Pow
+                ) / playerStatsCalculated.prestigePoints.gain.ChallengeDivisor,
+                playerStatsCalculated.prestigePoints.gain.ChallengeRoot
               )
             ) < 1000
               ? `<p class="nextAmount">+1 at ${FormatCurrency(
                   Math.pow(
                     Math.pow(
-                      Math.floor(
-                        Math.pow(
-                          Math.pow(player.stats.points.current / 1e4, 0.5) *
-                            playerStatsCalculated.prestigePoints.gain.Mult,
-                          playerStatsCalculated.prestigePoints.gain.Pow
-                        )
-                      ) + 1,
+                      Math.pow(
+                        (Math.floor(
+                          Math.pow(
+                            Math.pow(
+                              Math.pow(player.stats.points.current / 1e4, 0.5) *
+                                playerStatsCalculated.prestigePoints.gain.Mult,
+                              playerStatsCalculated.prestigePoints.gain.Pow
+                            ) /
+                              playerStatsCalculated.prestigePoints.gain
+                                .ChallengeDivisor,
+                            playerStatsCalculated.prestigePoints.gain
+                              .ChallengeRoot
+                          )
+                        ) +
+                          1) *
+                          playerStatsCalculated.prestigePoints.gain
+                            .ChallengeDivisor,
+                        playerStatsCalculated.prestigePoints.gain.ChallengeRoot
+                      ) / playerStatsCalculated.prestigePoints.gain.Mult,
                       1 / playerStatsCalculated.prestigePoints.gain.Pow
-                    ) / playerStatsCalculated.prestigePoints.gain.Mult,
+                    ),
                     2
                   ) * 1e4
                 )} points</p>`
               : ""
           }`;
 
-    if (player.stats.points.current >= 1e4) {
+    if (
+      player.stats.points.current >= 1e4 &&
+      Math.floor(
+        Math.pow(
+          Math.pow(
+            Math.pow(player.stats.points.current / 1e4, 0.5) *
+              playerStatsCalculated.prestigePoints.gain.Mult,
+            playerStatsCalculated.prestigePoints.gain.Pow
+          ) / playerStatsCalculated.prestigePoints.gain.ChallengeDivisor,
+          playerStatsCalculated.prestigePoints.gain.ChallengeRoot
+        )
+      ) >= 1
+    ) {
       document
         .getElementById("prestigeResetButton")
         .classList.add("canResetPrestige");
@@ -2266,7 +2478,7 @@ window.addEventListener("load", () => {
         "notificationSuperPrestigeMilestone"
       );
       player.stats.superPrestigePoints.milestones.milestone2Unlocked = true;
-      GoToPrestigePointsUpgrades();
+      GoToSuperPrestigeChallenges();
     }
   };
 
@@ -2325,9 +2537,12 @@ window.addEventListener("load", () => {
   const SuperPrestigeReset = () => {
     player.stats.superPrestigePoints.current += Math.floor(
       Math.pow(
-        Math.pow(player.stats.prestigePoints.current / 1e10, 0.25) *
-          playerStatsCalculated.superPrestigePoints.gain.Mult,
-        playerStatsCalculated.superPrestigePoints.gain.Pow
+        Math.pow(
+          Math.pow(player.stats.points.current / 1e4, 0.5) *
+            playerStatsCalculated.prestigePoints.gain.Mult,
+          playerStatsCalculated.prestigePoints.gain.Pow
+        ) / playerStatsCalculated.prestigePoints.gain.ChallengeDivisor,
+        playerStatsCalculated.prestigePoints.gain.ChallengeRoot
       )
     );
 
@@ -2355,6 +2570,54 @@ window.addEventListener("load", () => {
     playerStatsCalculated.prestigePoints.upgrades.upgrade14.effectForPrestigePoints = 1;
     ResetPointsLayer(2);
     CalculatePlayerPrestigePointGainBoosts();
+  };
+
+  let challengeChecker;
+
+  const EnterSuperPrestigeChallenge1 = () => {
+    player.stats.superPrestigePoints.challenges.challenge1.entered = true;
+    playerStatsCalculated.points.gain.ChallengeDivisor = 50;
+    playerStatsCalculated.prestigePoints.gain.ChallengeDivisor = 10;
+    challengeChecker = setInterval(
+      CheckForSuperPrestigeChallenge1Completion,
+      1000
+    );
+    document.getElementById("superPrestigeChallenge1EnterExitText").innerText =
+      "Exit Challenge";
+    document
+      .getElementById("superPrestigeChallenge1EnterExit")
+      .addEventListener("click", ExitSuperPrestigeChallenge1);
+    ResetPrestigeLayer();
+  };
+
+  const CheckForSuperPrestigeChallenge1Completion = () => {
+    if (player.stats.prestigePoints.current >= 1e10) {
+      player.stats.superPrestigePoints.challenges.challenge1.completed = true;
+      ExitSuperPrestigeChallenge1();
+      AddNotification(
+        "Challenge complete",
+        "SP Challenge 1",
+        "notificationSuperPrestigeMilestone"
+      );
+      GoToPrestigePointsUpgrades();
+    }
+  };
+
+  const ExitSuperPrestigeChallenge1 = () => {
+    player.stats.superPrestigePoints.challenges.challenge1.entered = false;
+    playerStatsCalculated.points.gain.ChallengeDivisor = 1;
+    playerStatsCalculated.prestigePoints.gain.ChallengeDivisor = 1;
+    challengeChecker = clearInterval();
+    if (
+      player.stats.superPrestigePoints.challenges.challenge1.completed != true
+    ) {
+      document.getElementById(
+        "superPrestigeChallenge1EnterExitText"
+      ).innerText = "Enter Challenge";
+      document
+        .getElementById("superPrestigeChallenge1EnterExit")
+        .addEventListener("click", EnterSuperPrestigeChallenge1);
+    }
   };
   //#endregion
   Load();
