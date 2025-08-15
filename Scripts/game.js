@@ -399,7 +399,7 @@ window.addEventListener("load", () => {
   //#region Navigation
   let mainMenuIndex = -1;
   let subMenuIndex = [0, 0, 0, 0];
-  let subMenuLimits = [1, 2, 0, 0];
+  let subMenuLimits = [2, 2, 0, 0];
   let view = document.getElementById("view");
 
   options.addEventListener("click", () => {
@@ -480,6 +480,9 @@ window.addEventListener("load", () => {
       case 1:
         GoToSaveSettings();
         break;
+      case 2:
+        GoToSaveBankSettings();
+        break;
       default:
         console.log("Settings navigation broke");
         break;
@@ -495,6 +498,11 @@ window.addEventListener("load", () => {
         <div class="subMenuItemInView" id="saveOptionsMenuItemInView">
             ${player.options.ui.subMenuPosition != "Top" ? "" : "Save Settings"}
         </div>
+        <div class="subMenuItemInView" id="saveBankOptionsMenuItemInView">
+              ${
+                player.options.ui.subMenuPosition == "Hidden" ? "" : "Save Bank"
+              }
+          </div>
       </div> 
       <div class="mainView">
         <div class="settingsView">
@@ -523,6 +531,12 @@ window.addEventListener("load", () => {
         .addEventListener("click", () => {
           subMenuIndex[0] = 1;
           GoToSaveSettings();
+        });
+      document
+        .getElementById("saveBankOptionsMenuItemInView")
+        .addEventListener("click", () => {
+          subMenuIndex[0] = 2;
+          GoToSaveBankSettings();
         });
     }
 
@@ -562,6 +576,11 @@ window.addEventListener("load", () => {
                 player.options.ui.subMenuPosition == "Hidden"
                   ? ""
                   : "Save Settings"
+              }
+          </div>
+          <div class="subMenuItemInView" id="saveBankOptionsMenuItemInView">
+              ${
+                player.options.ui.subMenuPosition == "Hidden" ? "" : "Save Bank"
               }
           </div>
       </div>
@@ -614,6 +633,12 @@ window.addEventListener("load", () => {
         .addEventListener("click", () => {
           subMenuIndex[0] = 0;
           GoToUISettings();
+        });
+      document
+        .getElementById("saveBankOptionsMenuItemInView")
+        .addEventListener("click", () => {
+          subMenuIndex[0] = 2;
+          GoToSaveBankSettings();
         });
     }
 
@@ -680,6 +705,110 @@ window.addEventListener("load", () => {
       GoToSaveSettings();
     });
   }
+
+  const GoToSaveBankSettings = () => {
+    view.innerHTML = `
+      <div id="subMenuInView">
+          <div class="subMenuItemInView" id="UIOptionsMenuItemInView"> 
+              ${
+                player.options.ui.subMenuPosition == "Hidden"
+                  ? ""
+                  : "UI Settings"
+              }
+          </div>
+          <div class="subMenuItemInView" id="saveOptionsMenuItemInView">
+              ${
+                player.options.ui.subMenuPosition == "Hidden"
+                  ? ""
+                  : "Save Settings"
+              }
+          </div>
+          <div class="subMenuItemInView selectedSubMenuItemInView" >
+              ${
+                player.options.ui.subMenuPosition == "Hidden" ? "" : "Save Bank"
+              }
+          </div>
+      </div>
+      <div class="mainView">
+        <div class="saveBank">
+          <div class="setting">
+              <p> Notes: </p>
+              <ul>
+                <li>Obviously contains spoilers for the game</li>
+                <li>I highly recommend exporting your save file first</li>
+              </ul>
+          </div>
+          <div class="chapters">
+              <div class="chapterOption ch1Save" id="ch1Beginnings">
+                Chapter 1: Beginnings
+              </div>
+              <div class="chapterOption" id="ch2LandOfButtons">
+                Chapter 2: ???
+              </div>
+              <div class="chapterOption" id="ch3ReturnToPrestige">
+                Chapter 3: ???
+              </div>
+              <div class="chapterOption" id="ch4Money">
+                Chapter 4: ???
+              </div>
+          </div>
+          <div id="chapterSaves">
+          </div>
+        </div>
+      </div>
+    `;
+
+    if (player.options.ui.subMenuPosition == "Hidden") {
+      document.getElementById("subMenuInView").classList.add("subMenuHidden");
+    } else {
+      document
+        .getElementById("UIOptionsMenuItemInView")
+        .addEventListener("click", () => {
+          subMenuIndex[0] = 0;
+          GoToUISettings();
+        });
+      document
+        .getElementById("saveOptionsMenuItemInView")
+        .addEventListener("click", () => {
+          subMenuIndex[0] = 1;
+          GoToSaveSettings();
+        });
+    }
+
+    document
+      .getElementById("ch1Beginnings")
+      .addEventListener("click", ShowChapter1Saves);
+
+    ShowChapter1Saves();
+  };
+  //#endregion
+  //#region save bank saves
+  const ShowChapter1Saves = () => {
+    document.getElementById("chapterSaves").innerHTML = `
+      <div class="chapterSave ch1Save" id="ch1save1">
+        First Super Prestige Reset
+      </div>
+      <div class="chapterSave ch1Save" id="ch1save2">
+        SP challenge 2 complete
+      </div>
+    `;
+
+    document.getElementById("ch1save1").addEventListener("click", () => {
+      ShowDialogBox(
+        "Are you sure you want to import 'First Super Prestige Reset' save?",
+        "dialogInfo",
+        ImportChapter1Save1
+      );
+    });
+  };
+
+  const ImportChapter1Save1 = () => {
+    localStorage.setItem(
+      "infIncSave",
+      "eyJzdGF0cyI6eyJpbmZpbml0eU1pbGVzdG9uZXMiOnsicG9pbnRJbmZpbml0eSI6ZmFsc2V9LCJwb2ludHMiOnsiY3VycmVudCI6NDQ5MjQ5NDg2Ny40MTY4ODcsInVwZ3JhZGVzIjp7InVwZ3JhZGUxQW1vdW50IjowLCJ1cGdyYWRlMkFtb3VudCI6NjksInVwZ3JhZGUzQW1vdW50IjowLCJ1cGdyYWRlNEFtb3VudCI6MH19LCJwcmVzdGlnZVBvaW50cyI6eyJ1bmxvY2tlZCI6dHJ1ZSwiY3VycmVudCI6MTAxNDM3NzU3MTUsInVwZ3JhZGVzIjp7InVwZ3JhZGUxMSI6eyJib3VnaHQiOnRydWV9LCJ1cGdyYWRlMTIiOnsiYm91Z2h0Ijp0cnVlfSwidXBncmFkZTEzIjp7ImJvdWdodCI6dHJ1ZX0sInVwZ3JhZGUxNCI6eyJib3VnaHQiOnRydWV9LCJ1cGdyYWRlMTUiOnsiYm91Z2h0Ijp0cnVlfSwidXBncmFkZTIxIjp7ImJvdWdodCI6ZmFsc2V9LCJ1cGdyYWRlMjIiOnsiYm91Z2h0IjpmYWxzZX0sInVwZ3JhZGUyMyI6eyJib3VnaHQiOmZhbHNlfSwidXBncmFkZTI0Ijp7ImJvdWdodCI6ZmFsc2V9LCJ1cGdyYWRlMjUiOnsiYm91Z2h0IjpmYWxzZX19LCJtaWxlc3RvbmVzIjp7Im1pbGVzdG9uZTFVbmxvY2tlZCI6dHJ1ZSwibWlsZXN0b25lMlVubG9ja2VkIjp0cnVlLCJtaWxlc3RvbmUzVW5sb2NrZWQiOnRydWUsIm1pbGVzdG9uZTRVbmxvY2tlZCI6dHJ1ZSwibWlsZXN0b25lNVVubG9ja2VkIjp0cnVlfX0sInN1cGVyUHJlc3RpZ2VQb2ludHMiOnsidW5sb2NrZWQiOnRydWUsImN1cnJlbnQiOjAsImNoYWxsZW5nZXMiOnsiY2hhbGxlbmdlMSI6eyJjb21wbGV0ZWQiOmZhbHNlLCJlbnRlcmVkIjpmYWxzZX0sImNoYWxsZW5nZTIiOnsiY29tcGxldGVkIjpmYWxzZSwiZW50ZXJlZCI6ZmFsc2V9fSwibWlsZXN0b25lcyI6eyJtaWxlc3RvbmUxVW5sb2NrZWQiOmZhbHNlLCJtaWxlc3RvbmUyVW5sb2NrZWQiOmZhbHNlfX19LCJvcHRpb25zIjp7InVpIjp7InN1Yk1lbnVQb3NpdGlvbiI6IlRvcCJ9LCJzYXZlIjp7ImF1dG9TYXZlSW50ZXJ2YWwiOjUwMDB9fX0=.IkxlYXN0T2J2aW91c1NpZ25hdHVyZSI="
+    );
+    location.reload();
+  };
   //#endregion
   //#region Information
   function GoToInformation() {
@@ -1637,7 +1766,8 @@ window.addEventListener("load", () => {
             <p class="milestoneEffect">Unlock a 3rd point upgrade</p>
           </div>
           ${
-            player.stats.prestigePoints.milestones.milestone1Unlocked == true
+            player.stats.prestigePoints.milestones.milestone1Unlocked == true ||
+            player.stats.superPrestigePoints.unlocked == true
               ? `
             <div class="${
               player.stats.prestigePoints.milestones.milestone2Unlocked == true
@@ -1651,7 +1781,8 @@ window.addEventListener("load", () => {
               : ""
           }
           ${
-            player.stats.prestigePoints.milestones.milestone2Unlocked == true
+            player.stats.prestigePoints.milestones.milestone2Unlocked == true ||
+            player.stats.superPrestigePoints.unlocked == true
               ? `
             <div class="${
               player.stats.prestigePoints.milestones.milestone3Unlocked == true
@@ -1665,7 +1796,8 @@ window.addEventListener("load", () => {
               : ""
           }
           ${
-            player.stats.prestigePoints.milestones.milestone3Unlocked == true
+            player.stats.prestigePoints.milestones.milestone3Unlocked == true ||
+            player.stats.superPrestigePoints.unlocked == true
               ? `
             <div class="${
               player.stats.prestigePoints.milestones.milestone4Unlocked == true
@@ -1679,10 +1811,12 @@ window.addEventListener("load", () => {
               : ""
           }
           ${
-            player.stats.prestigePoints.milestones.milestone4Unlocked == true
+            player.stats.prestigePoints.milestones.milestone4Unlocked == true ||
+            player.stats.superPrestigePoints.unlocked == true
               ? `
             <div class="${
-              player.stats.prestigePoints.milestones.milestone5Unlocked == true
+              player.stats.prestigePoints.milestones.milestone5Unlocked ==
+                true || player.stats.superPrestigePoints.unlocked == true
                 ? "unlockedprestigeMilestone"
                 : "lockedprestigeMilestone"
             }">
@@ -2088,6 +2222,8 @@ window.addEventListener("load", () => {
       playerStatsCalculated.prestigePoints.upgrades.upgrade11.effectForPoints *
       playerStatsCalculated.prestigePoints.upgrades.upgrade13.effectForPoints *
       playerStatsCalculated.prestigePoints.upgrades.upgrade15.effectForPoints *
+      playerStatsCalculated.prestigePoints.upgrades.upgrade21.effectForPoints *
+      playerStatsCalculated.prestigePoints.upgrades.upgrade24.effectForPoints *
       playerStatsCalculated.superPrestigePoints.effectForPoints;
   };
 
@@ -2359,7 +2495,8 @@ window.addEventListener("load", () => {
     }
     if (
       player.stats.prestigePoints.current >= 1e10 &&
-      player.stats.prestigePoints.milestones.milestone5Unlocked != true
+      player.stats.prestigePoints.milestones.milestone5Unlocked != true &&
+      player.stats.superPrestigePoints.unlocked != true
     ) {
       AddNotification("Milestone", "1e10 PP", "notificationPrestigeMilestone");
       player.stats.prestigePoints.milestones.milestone5Unlocked = true;
