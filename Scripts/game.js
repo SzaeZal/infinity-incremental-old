@@ -55,6 +55,7 @@ window.addEventListener("load", () => {
           milestone3Unlocked: false,
           milestone4Unlocked: false,
           milestone5Unlocked: false,
+          milestone6Unlocked: false,
         },
       },
       superPrestigePoints: {
@@ -73,6 +74,8 @@ window.addEventListener("load", () => {
         milestones: {
           milestone1Unlocked: false,
           milestone2Unlocked: false,
+          milestone3Unlocked: false,
+          milestone4Unlocked: false,
         },
       },
     },
@@ -225,6 +228,8 @@ window.addEventListener("load", () => {
       let playerParsed = JSON.parse(playerJson);
       player = Object.assign({}, player, playerParsed);
 
+      CheckForMissingData()
+
       for (let i = 1; i <= player.stats.points.upgrades.upgrade4Amount; i++) {
         UpgradePointUpgrade4(i);
       }
@@ -312,6 +317,14 @@ window.addEventListener("load", () => {
       CalculatePlayerPrestigePointGainBoosts();
     }
   };
+
+  const CheckForMissingData = ()=>{
+    if(!('milestone6Unlocked' in player.stats.prestigePoints.milestones)){
+      player.stats.prestigePoints.milestones.milestone6Unlocked=false;
+      player.stats.superPrestigePoints.milestones.milestone3Unlocked=false
+      player.stats.superPrestigePoints.milestones.milestone4Unlocked=false
+    }
+  }
 
   const HardReset = () => {
     localStorage.removeItem("infIncSave");
@@ -1826,6 +1839,21 @@ window.addEventListener("load", () => {
             `
               : ""
           }
+          ${
+            player.stats.prestigePoints.milestones.milestone5Unlocked == true ||
+            player.stats.superPrestigePoints.unlocked == true
+              ? `
+            <div class="${
+              player.stats.prestigePoints.milestones.milestone6Unlocked == true
+                ? "unlockedprestigeMilestone"
+                : "lockedprestigeMilestone"
+            }">
+            <p class="milestoneReq">1e50 Prestige Points</p>
+            <p class="milestoneEffect">Keep the 4th point upgrade on prestige resets</p>
+          </div>
+            `
+              : ""
+          }
         </div>
       </div>
       `;
@@ -2048,6 +2076,38 @@ window.addEventListener("load", () => {
             }">
             <p class="milestoneReq">5 Super Prestige Points</p>
             <p class="milestoneEffect">You can now enter the 1st challenge</p>
+          </div>
+            `
+              : ""
+          }
+          ${
+            player.stats.superPrestigePoints.milestones.milestone2Unlocked ==
+            true
+              ? `
+            <div class="${
+              player.stats.superPrestigePoints.milestones.milestone3Unlocked ==
+              true
+                ? "unlockedSuperPrestigeMilestone"
+                : "lockedprestigeMilestone"
+            }">
+            <p class="milestoneReq">1e6 Super Prestige Points</p>
+            <p class="milestoneEffect">Keep Prestige milestones on Super Prestige Resets</p>
+          </div>
+            `
+              : ""
+          }
+          ${
+            player.stats.superPrestigePoints.milestones.milestone3Unlocked ==
+            true
+              ? `
+            <div class="${
+              player.stats.superPrestigePoints.milestones.milestone4Unlocked ==
+              true
+                ? "unlockedSuperPrestigeMilestone"
+                : "lockedprestigeMilestone"
+            }">
+            <p class="milestoneReq">1e10 Super Prestige Points</p>
+            <p class="milestoneEffect">Keep the 1st row of Prestige upgrades on Super Prestige Resets</p>
           </div>
             `
               : ""
@@ -2436,7 +2496,12 @@ window.addEventListener("load", () => {
       playerStatsCalculated.points.upgrades.upgrade1.cost = 5;
       playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.currentEffect = 1;
     }
-    if (player.stats.prestigePoints.milestones.milestone3Unlocked == false) {
+    if (
+      !(
+        player.stats.superPrestigePoints.milestones.milestone3Unlocked ==
+          true && layerReset == 1
+      )
+    ) {
       player.stats.points.upgrades.upgrade2Amount = 0;
       playerStatsCalculated.points.upgrades.upgrade2.cost = 10;
       playerStatsCalculated.points.upgrades.upgrade2.effectForPoints.currentEffect = 1;
@@ -2444,16 +2509,24 @@ window.addEventListener("load", () => {
     player.stats.points.upgrades.upgrade3Amount = 0;
     playerStatsCalculated.points.upgrades.upgrade3.cost = 1000;
     playerStatsCalculated.points.upgrades.upgrade3.effectForPrestigePoints.currentEffect = 1;
-    player.stats.points.upgrades.upgrade4Amount = 0;
-    playerStatsCalculated.points.upgrades.upgrade4.cost = 5000;
-    playerStatsCalculated.points.upgrades.upgrade4.effectForPoints.currentEffect = 0;
-    playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.effectBase = 2;
-    playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.currentEffect =
-      Math.pow(
-        playerStatsCalculated.points.upgrades.upgrade1.effectForPoints
-          .effectBase,
-        player.stats.points.upgrades.upgrade1Amount
-      );
+    if (
+      !(
+        player.stats.prestigePoints.milestones.milestone6Unlocked ==
+          true && layerReset == 1
+      )
+    ) {
+      player.stats.points.upgrades.upgrade4Amount = 0;
+      playerStatsCalculated.points.upgrades.upgrade4.cost = 5000;
+      playerStatsCalculated.points.upgrades.upgrade4.effectForPoints.currentEffect = 0;
+      playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.effectBase = 2;
+      playerStatsCalculated.points.upgrades.upgrade1.effectForPoints.currentEffect =
+        Math.pow(
+          playerStatsCalculated.points.upgrades.upgrade1.effectForPoints
+            .effectBase,
+          player.stats.points.upgrades.upgrade1Amount
+        );
+    }
+
     CalculatePlayerPointGainBoosts();
     player.stats.points.current = 0;
   };
@@ -2504,6 +2577,13 @@ window.addEventListener("load", () => {
         player.stats.superPrestigePoints.unlocked = true;
         UnlockSuperPrestige();
       }
+    }
+    if (
+      player.stats.prestigePoints.current >= 1e50 &&
+      player.stats.prestigePoints.milestones.milestone6Unlocked != true
+    ) {
+      AddNotification("Milestone", "1e50 PP", "notificationPrestigeMilestone");
+      player.stats.prestigePoints.milestones.milestone6Unlocked = true;
     }
   };
 
@@ -2937,6 +3017,28 @@ window.addEventListener("load", () => {
       player.stats.superPrestigePoints.milestones.milestone2Unlocked = true;
       GoToSuperPrestigeChallenges();
     }
+    if (
+      player.stats.superPrestigePoints.current >= 1e6 &&
+      player.stats.superPrestigePoints.milestones.milestone3Unlocked != true
+    ) {
+      AddNotification(
+        "Milestone",
+        "1e6 SP",
+        "notificationSuperPrestigeMilestone"
+      );
+      player.stats.superPrestigePoints.milestones.milestone3Unlocked = true;
+    }
+    if (
+      player.stats.superPrestigePoints.current >= 1e10 &&
+      player.stats.superPrestigePoints.milestones.milestone4Unlocked != true
+    ) {
+      AddNotification(
+        "Milestone",
+        "1e10 SP",
+        "notificationSuperPrestigeMilestone"
+      );
+      player.stats.superPrestigePoints.milestones.milestone4Unlocked = true;
+    }
   };
 
   const UpdateSuperPrestigeDisplays = () => {
@@ -3000,34 +3102,48 @@ window.addEventListener("load", () => {
       )
     );
     clearInterval(gain);
-    ResetPrestigeLayer();
+    ResetPrestigeLayer(2);
     CalculateSuperPrestigePointBoost();
     CheckForSuperPrestigeMilestones();
     gain = setInterval(GainMethod(), 25);
   };
 
-  const ResetPrestigeLayer = () => {
+  const ResetPrestigeLayer = (layerReset) => {
     player.stats.prestigePoints.current = 0;
-    player.stats.prestigePoints.upgrades.upgrade11.bought = false;
-    player.stats.prestigePoints.upgrades.upgrade12.bought = false;
-    player.stats.prestigePoints.upgrades.upgrade13.bought = false;
-    player.stats.prestigePoints.upgrades.upgrade14.bought = false;
-    player.stats.prestigePoints.upgrades.upgrade15.bought = false;
+    if (
+      !(
+        layerReset == 2 &&
+        player.stats.superPrestigePoints.milestones.milestone3Unlocked == true
+      )
+    ) {
+      player.stats.prestigePoints.milestones.milestone1Unlocked = false;
+      player.stats.prestigePoints.milestones.milestone2Unlocked = false;
+      player.stats.prestigePoints.milestones.milestone3Unlocked = false;
+      player.stats.prestigePoints.milestones.milestone4Unlocked = false;
+    }
+
+    if (
+      !(
+        layerReset == 2 &&
+        player.stats.superPrestigePoints.milestones.milestone4Unlocked == true
+      )
+    ) {
+      player.stats.prestigePoints.upgrades.upgrade11.bought = false;
+      player.stats.prestigePoints.upgrades.upgrade12.bought = false;
+      player.stats.prestigePoints.upgrades.upgrade13.bought = false;
+      player.stats.prestigePoints.upgrades.upgrade14.bought = false;
+      player.stats.prestigePoints.upgrades.upgrade15.bought = false;
+      playerStatsCalculated.prestigePoints.upgrades.upgrade11.effectForPoints = 1;
+      playerStatsCalculated.prestigePoints.upgrades.upgrade13.effectForPoints = 1;
+      playerStatsCalculated.prestigePoints.upgrades.upgrade15.effectForPoints = 1;
+      playerStatsCalculated.prestigePoints.upgrades.upgrade12.effectForPrestigePoints = 1;
+      playerStatsCalculated.prestigePoints.upgrades.upgrade14.effectForPrestigePoints = 1;
+    }
     player.stats.prestigePoints.upgrades.upgrade21.bought = false;
     player.stats.prestigePoints.upgrades.upgrade22.bought = false;
     player.stats.prestigePoints.upgrades.upgrade23.bought = false;
     player.stats.prestigePoints.upgrades.upgrade24.bought = false;
     player.stats.prestigePoints.upgrades.upgrade25.bought = false;
-    player.stats.prestigePoints.milestones.milestone1Unlocked = false;
-    player.stats.prestigePoints.milestones.milestone2Unlocked = false;
-    player.stats.prestigePoints.milestones.milestone3Unlocked = false;
-    player.stats.prestigePoints.milestones.milestone4Unlocked = false;
-    player.stats.prestigePoints.milestones.milestone5Unlocked = false;
-    playerStatsCalculated.prestigePoints.upgrades.upgrade11.effectForPoints = 1;
-    playerStatsCalculated.prestigePoints.upgrades.upgrade13.effectForPoints = 1;
-    playerStatsCalculated.prestigePoints.upgrades.upgrade15.effectForPoints = 1;
-    playerStatsCalculated.prestigePoints.upgrades.upgrade12.effectForPrestigePoints = 1;
-    playerStatsCalculated.prestigePoints.upgrades.upgrade14.effectForPrestigePoints = 1;
     playerStatsCalculated.prestigePoints.upgrades.upgrade21.effectForPoints = 1;
     playerStatsCalculated.prestigePoints.upgrades.upgrade24.effectForPoints = 1;
     playerStatsCalculated.prestigePoints.upgrades.upgrade22.effectForPrestigePoints = 1;
