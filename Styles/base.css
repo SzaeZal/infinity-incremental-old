@@ -1,0 +1,29 @@
+*{
+    margin: 0;
+    padding: 0;
+    user-select: none
+}
+.theme-dark{
+    background-color: rgb(32, 32, 32);
+    color: white;
+}
+.container{
+    width: 100vw;
+    height: 100vh;
+}
+.row{
+    display: flex;
+    flex-direction: row;
+}
+#sidebar{
+    height: 100%;  
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid white;
+}
+.content{
+    height: 100%;
+    z-index: 1;
+    width: 100vw;
+    overflow-y: auto;
+}

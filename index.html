@@ -1,11 +1,83 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Infinty Incremental</title>
-</head>
-<body>
-    inf inc
-</body>
+    <link rel="stylesheet" href="./Styles/base.css" />
+    <link rel="stylesheet" href="./Styles/sidebar.css" />
+    <link rel="stylesheet" href="./Styles/content.css" />
+    <link rel="stylesheet" href="./Styles/settings.css" />
+    <link rel="stylesheet" href="./Styles/points.css" />
+    <link rel="stylesheet" href="./Styles/dialogBox.css" />
+    <link rel="stylesheet" href="./Styles/notification.css">
+    <link rel="stylesheet" href="./Styles/information.css">
+    <link rel="stylesheet" href="./Styles/prestigepoints.css">
+    <link rel="stylesheet" href="./Styles/infinities.css">
+    <link rel="stylesheet" href="./Styles/superPrestigePoints.css">
+    <script src="Scripts/game.js"></script>
+  </head>
+  <body id="body" class="theme-dark">
+    <div class="container row">
+      <div id="sidebar">
+        <div id="sidebar-top">
+          <p id="infinitiesText">You have x unique infinities (x total)</p>
+        </div>
+        <div class="misc-menu">
+          <div class="menuTitle">Miscellaneous</div>
+          <div id="misc-menuItems">
+            <div id="options">
+              <div class="menuItemTitle">Settings</div>
+            </div>
+            <div id="information">
+              <div class="menuItemTitle">Information</div>
+            </div>
+            <div id="infinities">
+              <div class="menuItemTitle">Infinities</div>
+            </div>
+          </div>
+        </div>
+        <div class="main-menu">
+          <div id="realms">
+            <div class="menuTitle">Realms</div>
+            <div id="realmMenuItems">
+              <div class="realmMenuItem">1</div>
+            </div>
+          </div>
+          <div id="layers">
+            <div class="menuTitle">Layers</div>
+            <div id="layerMenuItems">
+              <div class="menuItem" id="points">
+                <div class="layerMenuItemTitle">
+                  <p>Points</p>
+                </div>
+              </div>
+              <div class="menuItem" id="prestige">
+                <div class="layerMenuItemTitle">
+                  <p>Req 5k points</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="content">
+        <div id="close-open">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            height="50px"
+            viewBox="0 -960 960 960"
+            width="50px"
+            fill="#e3e3e3"
+          >
+            <path d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z" />
+          </svg>
+        </div>
+        <div id="view"></div>
+      </div>
+    </div>
+    <div class="hidden" id="dialogBox"></div>
+    <div id="notifications">
+    </div>
+  </body>
 </html>

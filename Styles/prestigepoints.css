@@ -1,0 +1,112 @@
+.prestigePointsBackground {
+  background-color: rgba(0, 100, 255, 0.25);
+}
+.prestigePointsBackground:hover {
+  background-color: rgba(0, 100, 255, 0.5);
+}
+.prestigePointsText {
+  color: rgb(0, 100, 255);
+}
+.lockedprestigeMilestone {
+  background-color: rgb(50, 50, 50);
+  border: rgb(40, 40, 40) 5px solid;
+  max-width: 700px;
+  margin: auto;
+  text-align: center;
+  padding: 5px;
+}
+.unlockedprestigeMilestone {
+  background-color: rgb(0, 100, 255);
+  border: rgba(0, 150, 255, 0.5) 5px solid;
+  max-width: 700px;
+  margin: auto;
+  text-align: center; 
+  padding: 5px;
+}
+.milestoneReq{
+    font-weight: bold;
+    font-size: larger;
+    border-bottom: 1px gray solid;
+    margin-bottom: 5px;
+    padding-bottom: 5px;
+}
+.milestoneEffect{
+    font-size: large;
+}
+.resetAmount {
+  font-size: x-large;
+  margin-bottom: 5px;
+}
+#prestigeResetButton {
+  text-align: center;
+  padding: 20px;
+  margin: auto;
+  border-radius: 10px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 250px;
+  height: 50px;
+}
+#prestigeResetButtonInner{
+  z-index: 0;
+}
+.cantReset {
+  background-color: rgb(50, 50, 50);
+  border: rgb(40, 40, 40) 5px solid;
+}
+.cantReset:hover {
+  background-color: rgb(40, 40, 40);
+}
+.canResetPrestige {
+  background-color: rgb(0, 75, 255);
+  border: rgba(0, 50, 255, 0.5) 5px solid;
+}
+.canResetPrestige:hover {
+  background-color: rgba(0, 75, 255, 0.75);
+}
+.prestigeUpgrades{
+  margin-top: 50px;
+  display: flex;
+  flex-direction: column;
+  max-width: fit-content;
+  gap: 10px;
+}
+.upgradeRow{
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: space-around;
+}
+.prestigeUpgrade{
+  width: 150px;
+  height: 125px;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgb(50, 50, 50);
+  border: rgb(40, 40, 40) 5px solid;
+  border-radius: 5px;
+}
+.upgradeDecription{
+  text-align: center;
+}
+.purchaseablePrestigeUpgrade{
+  background-color: rgb(0, 75, 255);
+  border: rgba(0, 50, 255, 0.5) 5px solid;
+}
+.purchaseablePrestigeUpgrade:hover {
+  background-color: rgba(0, 75, 255, 0.75);
+}
+.boughtUpgrade{
+  background-color: green;
+  border: darkgreen 5px solid;
+}
+.boughtUpgrade:hover{
+  background-color: green;
+  border: darkgreen 5px solid;
+}

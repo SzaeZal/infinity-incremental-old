@@ -1,0 +1,54 @@
+#close-open{
+    border: white 1px solid;
+    background-color: rgb(32, 32, 32);
+    height: fit-content;
+    position: absolute;
+    float: left;
+    width: 50px;
+    z-index: 999;
+}
+#view{
+    height: 100%;
+    bottom: 58px;
+}
+#subMenuInView{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+.subMenuItemInView{
+    border: 1px gray solid;
+    flex: 1;
+    padding: 13px;
+    font-size: x-large;
+    text-align: center;
+    vertical-align: middle;
+    cursor: pointer;
+}
+.subMenuItemInView:hover{
+    border: 1px rgb(160, 160, 160) solid;
+}
+.subMenuHidden{
+    opacity: 0;
+    height: 55px;
+}
+.selectedSubMenuItemInView{
+    border: 1px white solid;
+}
+.selectedSubMenuItemInView:hover{
+    font-size: x-large;
+    border: 1px white solid;
+    padding: 13px;
+}
+.mainView{
+    padding: 20px;
+    margin: auto;
+    width: fit-content;
+    position: relative;
+}
+#currencyView{
+    font-size: x-large;
+    margin-bottom: 25px;
+    text-align: center;
+    line-height: 150%;
+}

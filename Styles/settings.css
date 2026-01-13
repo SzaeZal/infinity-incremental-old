@@ -1,0 +1,95 @@
+.settingsView{
+    display: flex;
+    flex-direction: column;
+}
+.setting{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    font-size: x-large;
+    margin-top: 25px;
+}
+.settingOptions{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: fit-content;
+    margin: auto;
+}
+.option{
+    width: 150px;
+    border: 1px rgb(65, 65, 65) solid;
+    padding: 15px;
+    text-align: center;
+    font-size: xx-large;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.option:hover{
+    border: 1px rgb(200, 200, 200) solid;
+}
+.selectedOption{
+    border: 1px green solid;
+}
+.selectedOption:hover{
+    border: 1px green solid;
+}
+#hardReset:hover{
+    border: 1px red solid;
+}
+.setting>ul{
+    margin-left: 15px;
+    list-style-type: "- ";
+}
+.chapters{
+    margin-top: 50px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: scroll;
+    overflow-y: hidden;
+    max-width: 100%;
+}
+.saveBank{
+    display: flex;
+    max-width: calc(100vw - 350px);
+    flex-direction: column;
+    align-items: center;
+}
+.chapterOption{
+    min-width: 250px;
+    height: 50px;
+    font-size: x-large;
+    border: 1px rgb(65, 65, 65) solid;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#chapterSaves{
+    padding: 15px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: calc(100vw - 380px);
+    background-color: gray;
+    justify-content: space-around;
+    gap: 15px;
+}
+.chapterSave{
+    max-width: fit-content;
+    font-size: larger;
+    border-radius: 10px;
+    border: white 2px solid;
+    padding: 10px;
+}
+.ch1Save{
+    background-color: rgba(0, 255, 0, 0.15);
+}
+.ch1Save:hover{
+    background-color: rgba(0, 255, 0, 0.07);
+}

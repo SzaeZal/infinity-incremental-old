@@ -1,0 +1,80 @@
+.gameRelatedMainInfo{
+    max-width: fit-content;
+    margin: auto;
+    text-align: center;
+}
+.gameTitle{
+    font-size: xx-large;
+    font-weight: 700;
+    margin-top: 25px;
+}
+.gameVersion{
+    font-size: larger;
+    font-weight: 500;
+}
+.gameInspirations{
+    margin-top: 50px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+.inspirationsText, .inspirationTitle, .inspirationAvailabilities{
+    font-size: x-large;
+    font-weight: 700;
+}
+.inspiration, .inspirationAvailabilitiesMultipleDevices{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: fit-content;
+    margin: auto;
+}
+.inspirationAvailabilities, .inspirationLinks{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    
+}
+.inspirationAvailabilitiesDevice{
+    margin-right: 50px;
+}
+.inspirationLinks>a{
+    text-decoration: none;
+    color: white;
+}
+.inspirationLinks>a>div{
+    padding: 10px;
+    border: rgb(200, 200, 200) 1px solid;
+}
+.inspirationLinks>a>div:hover{
+    padding: 10px;
+    border: rgb(255, 255, 255) 1px solid;
+}
+.galaxy:hover{
+    background-color: rgba(200,0,200, 0.25);
+}
+.steam:hover{
+    background-color: rgba(0,100,200, 0.25);
+}
+.roblox:hover{
+    background-color: rgba(100,100,100, 0.25);
+}
+.updateLeak{
+    opacity: 0;
+}
+.changelog{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 25px;
+    align-items: center;
+    text-align: center;
+}
+.changelogVersion{
+    margin-bottom: 15px;
+    font-size: x-large;
+}
+.changelogChanges{
+    font-size: larger;
+}
